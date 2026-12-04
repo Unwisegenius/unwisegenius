@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Jared Russell | UnwiseGenius</title>
-    <meta name="description" content="Ten case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University: UI/UX, branding, motion and graphic design.">
+    <meta name="description" content="Eleven case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University: UI/UX, branding, motion and graphic design.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/faviconbrain.png">
     <link rel="apple-touch-icon" href="assets/faviconbrain.png">
@@ -477,6 +477,12 @@
            - caseStudy: the page the card + title link to (omit for no link)
            ================================================================== */
         const PROJECTS = {
+            artbeaut: {
+                title: "Art Beaut – A Variable Display Typeface",
+                img: "assets/Art%20Beaut%20Portfolio%20Card.png", tile: "#2B4C9B", ink: "#ffffff",
+                desc: "An art deco display typeface for my Advanced Typography class: 256 characters with an inline and a 3D twist, and two variable axes, Weight and Oblique. Focused on Type Design, Glyphs &amp; 3D.",
+                caseStudy: "artbeaut.html"
+            },
             sugar: {
                 title: "The Anatomy of Sugar",
                 img: "assets/theanatomyofsugar.png", tile: "#D96BD8", ink: "#111111",
@@ -541,7 +547,7 @@
 
         // "All" view: grouped by year, in this order
         const GROUPS = [
-            { key: "2026", label: "2026",         ids: ["sugar", "bite", "shining", "mousepad"] },
+            { key: "2026", label: "2026",         ids: ["artbeaut", "sugar", "bite", "shining", "mousepad"] },
             { key: "2025", label: "2025",         ids: ["orion", "grub", "scran", "ava", "xp", "pioneers"] }
         ];
 
@@ -549,7 +555,7 @@
         // Every project above is a full case study, so every card gets the pink "Case Study" label.
         const FILTERS = {
             "digital-design": ["orion", "grub", "scran", "ava", "xp"],
-            "graphic-design": ["sugar", "bite", "shining", "mousepad", "pioneers"],
+            "graphic-design": ["artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"],
             "favourites":     ["xp", "grub", "bite", "shining", "scran"]
         };
 

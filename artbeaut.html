@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Art Beaut: A Variable Display Typeface | Case Study | Jared Russell</title>
-    <meta name="description" content="Case study: Art Beaut, an art deco variable display typeface with Width and Slant axes, drawn in Illustrator and built in Glyphs. By Jared Russell.">
+    <meta name="description" content="Case study: Art Beaut, an art deco variable display typeface with Weight and Oblique axes, drawn in Illustrator and built in Glyphs. By Jared Russell.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/faviconbrain.png">
     <link rel="apple-touch-icon" href="assets/faviconbrain.png">
@@ -726,6 +726,9 @@
         }
         @media (max-width: 640px) { .cs-pair-media { grid-template-columns: 1fr; } }
 
+        /* A second grid row straight under the first (the inspiration images: 3 portrait, then 2 landscape) */
+        .cs-grid--follow { margin-top: clamp(20px, 2.4vw, 36px); }
+
         .cs-actions {
             display: flex;
             flex-wrap: wrap;
@@ -734,81 +737,129 @@
             margin-top: clamp(24px, 3vw, 40px);
         }
 
-        /* DRAFT ONLY: anything in a red box still needs your answer. Delete before uploading. */
-        .todo {
-            background: #ff2a2a;
-            color: #ffffff;
-            font-weight: 700;
-            padding: 0.1em 0.4em;
-            border-radius: 4px;
-        }
-
-        /* --- TRY ART BEAUT: live type tester (the Width and Slant axes, in the browser) --- */
-        @font-face {
-            font-family: "Art Beaut";
-            src: url("assets/ArtBeaut-Variable.ttf") format("truetype");
-            font-display: swap;
-        }
-
+        /* --- HERO TYPE TESTER: Art Beaut itself, live. Type, resize, change weight and oblique --- */
         .ab-tester {
-            background: #111111;
-            color: #ffffff;
+            background: #CFFF04;
+            color: #111111;
             border-radius: clamp(10px, 1.2vw, 18px);
-            padding: clamp(20px, 3vw, 44px);
-            margin-top: clamp(20px, 3vw, 40px);
+            padding: clamp(18px, 3vw, 40px);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
         }
 
+        .ab-tester[hidden], .ab-fallback[hidden], .ab-download[hidden] { display: none !important; }
+
+        .ab-stage {
+            min-height: clamp(160px, 22vw, 300px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            border-bottom: 2px dashed rgba(17, 17, 17, 0.35);
+            margin-bottom: clamp(18px, 2.6vw, 32px);
+            padding-bottom: clamp(10px, 1.4vw, 18px);
+        }
+
+        /* The text you can type into: Art Beaut at the chosen size, wrapping instead of running off the edge */
         .ab-sample {
-            display: block;
             width: 100%;
-            min-height: 1.3em;
-            margin: 0 0 clamp(20px, 3vw, 36px);
-            background: none;
-            border: 0;
-            border-bottom: 2px dashed rgba(255, 255, 255, 0.35);
-            color: #ffffff;
             font-family: "Art Beaut", "Space Grotesk", sans-serif;
-            font-size: clamp(3rem, 9vw, 8rem);
+            font-size: 96pt;
             line-height: 1.15;
             text-align: center;
-            font-variation-settings: "wdth" var(--ab-wdth, 100), "slnt" var(--ab-slnt, 0);
+            overflow-wrap: anywhere;
+            color: #111111;
+            caret-color: #4D04FF;
+            outline: none;
+            cursor: text;
         }
-        .ab-sample:focus-visible { outline: 3px solid #CFFF04; outline-offset: 6px; }
+        .ab-sample:focus-visible { outline: 3px solid #4D04FF; outline-offset: 6px; border-radius: 6px; }
+
+        .ab-hint {
+            margin: 0 0 clamp(14px, 2vw, 22px);
+            font-family: "Rajdhani", sans-serif;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-size: clamp(0.85rem, 1.1vw, 1rem);
+            color: rgba(17, 17, 17, 0.75);
+            text-align: center;
+        }
 
         .ab-controls {
             display: grid;
-            grid-template-columns: 1fr 1fr auto;
+            grid-template-columns: repeat(3, 1fr) auto;
             gap: clamp(16px, 2.4vw, 32px);
             align-items: end;
         }
-        @media (max-width: 640px) { .ab-controls { grid-template-columns: 1fr; } }
+        @media (max-width: 760px) { .ab-controls { grid-template-columns: 1fr; } }
 
         .ab-control label {
             display: flex;
             justify-content: space-between;
+            gap: 1em;
             font-family: "Rajdhani", sans-serif;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             margin-bottom: 8px;
         }
-        .ab-control output { color: #CFFF04; font-variant-numeric: tabular-nums; }
-        .ab-control input[type="range"] { width: 100%; accent-color: #CFFF04; }
+        .ab-control output { color: #4D04FF; font-variant-numeric: tabular-nums; }
+        .ab-control input[type="range"] { width: 100%; accent-color: #4D04FF; cursor: pointer; }
 
         .ab-play {
             padding: 0.8em 1.6em;
             border-radius: 999px;
-            border: 2px solid #CFFF04;
-            background: #CFFF04;
+            border: 2px solid #111111;
+            background: transparent;
             color: #111111;
             font-family: "Rajdhani", sans-serif;
             font-weight: 700;
             letter-spacing: 0.12em;
             text-transform: uppercase;
             cursor: pointer;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
-        .ab-play[aria-pressed="true"] { background: transparent; color: #CFFF04; }
-        .ab-play:focus-visible { outline: 3px solid #ffffff; outline-offset: 4px; }
+        .ab-play:hover, .ab-play[aria-pressed="true"] { background: #111111; color: #CFFF04; }
+        .ab-play:focus-visible { outline: 3px solid #4D04FF; outline-offset: 4px; }
+
+        /* --- DOWNLOAD BUTTON: a real, filled button (same shape as the homepage's main button) --- */
+        .ab-download-row {
+            display: flex;
+            justify-content: center;
+            margin-top: clamp(22px, 3vw, 36px);
+        }
+
+        .ab-download {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7em;
+            padding: 1em 2em;
+            border-radius: 999px;
+            background-color: #CFFF04;
+            color: #111111 !important;
+            font-family: "Rajdhani", sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            text-decoration: none;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
+            transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+        }
+        .ab-download:hover { background-color: #ffffff; transform: translateY(-2px); box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); }
+        .ab-download:active { transform: translateY(1px); }
+        .ab-download .ab-dl-meta { font-size: 0.8em; opacity: 0.7; letter-spacing: 0.06em; }
+
+        .ab-download svg { width: 1.25em; height: 1.25em; flex-shrink: 0; }
+
+        /* On the white Reflection band the button turns purple, so it still stands out */
+        .cs-band--white .ab-download { background-color: #4D04FF; color: #ffffff !important; }
+        .cs-band--white .ab-download:hover { background-color: #111111; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .ab-download, .ab-play { transition: none; }
+            .ab-download:hover { transform: none; }
+        }
     </style>
 </head>
 
@@ -847,13 +898,43 @@
                     <li>3D</li>
                 </ul>
 
-                <figure class="cs-hero-fig fade-up observe stagger-3">
-                    <div class="cs-hero-media cs-hero-media--bare" data-label="The finished Art Beaut alphabet">
-                        <img src="assets/artbeautletters.png" alt="The full Art Beaut alphabet, A to Z and a to z: tall, condensed art deco letters with a white inline running through every stroke" decoding="async" fetchpriority="high">
-                        <span class="cs-scan" aria-hidden="true"></span>
+                <!-- Art Beaut, live: the real font file, so visitors can type, resize and change the axes -->
+                <div class="ab-tester fade-up observe stagger-3" id="ab-tester">
+                    <div class="ab-stage">
+                        <div id="ab-sample" class="ab-sample" contenteditable="true" role="textbox" aria-label="Preview text in Art Beaut. Type to change it." spellcheck="false">ART BEAUT</div>
                     </div>
-                    <figcaption class="cs-caption">The finished Art Beaut alphabet, A to Z and a to z: one inline, one rhythm, from the first letter to the last.</figcaption>
+                    <p class="ab-hint">Click the text to type your own, then change the size, weight and oblique</p>
+                    <div class="ab-controls">
+                        <div class="ab-control">
+                            <label for="ab-size">Size <output id="ab-size-out" for="ab-size"></output></label>
+                            <input id="ab-size" type="range" min="12" max="128" step="1" value="96">
+                        </div>
+                        <div class="ab-control">
+                            <label for="ab-weight">Weight <output id="ab-weight-out" for="ab-weight"></output></label>
+                            <input id="ab-weight" type="range" step="1">
+                        </div>
+                        <div class="ab-control">
+                            <label for="ab-oblique">Oblique <output id="ab-oblique-out" for="ab-oblique"></output></label>
+                            <input id="ab-oblique" type="range" step="0.1">
+                        </div>
+                        <button type="button" class="ab-play" id="ab-play" aria-pressed="false">Animate</button>
+                    </div>
+                </div>
+
+                <!-- Shown only if the font file can't load, so the hero is never empty -->
+                <figure class="cs-hero-fig ab-fallback" id="ab-fallback" hidden>
+                    <div class="cs-hero-media cs-hero-media--bare" data-label="The Art Beaut alphabet">
+                        <img src="assets/artbeautletters.png" alt="The full Art Beaut alphabet, A to Z and a to z, in the regular weight" decoding="async">
+                    </div>
                 </figure>
+
+                <div class="ab-download-row fade-up observe stagger-3">
+                    <a href="assets/ArtBeaut-VariableVF.ttf" download="ArtBeaut.ttf" class="ab-download">
+                        <span>Download ArtBeaut.ttf</span>
+                        <span class="ab-dl-meta">(it&rsquo;s free!)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
+                    </a>
+                </div>
             </div>
         </section>
 
@@ -861,7 +942,7 @@
         <section id="summary" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Summary of Project</h2>
-                <p class="fade-up observe stagger-1">Art Beaut is a variable display typeface I designed for my Advanced Typography class: 256 characters drawn with an art deco inline and a 3D extrusion, with two variable axes, Width and Slant. It&rsquo;s free to download at the end of this page.</p>
+                <p class="fade-up observe stagger-1">Art Beaut is a variable display typeface I designed for my Advanced Typography class: 256 characters drawn with an art deco inline and a 3D extrusion, with two variable axes, Weight and Oblique. It&rsquo;s free to download, and you can try it out live at the top of this page.</p>
 
                 <div class="cs-duo">
                     <div id="contents">
@@ -874,10 +955,9 @@
                             <li class="fade-right observe stagger-2"><a href="#illustrator"><span class="cs-num">05</span>A New Method: Illustrator</a></li>
                             <li class="fade-right observe stagger-3"><a href="#glyphs"><span class="cs-num">06</span>Development in Glyphs</a></li>
                             <li class="fade-right observe stagger-3"><a href="#masters"><span class="cs-num">07</span>Masters and Variables</a></li>
-                            <li class="fade-right observe stagger-4" id="contents-try"><a href="#try"><span class="cs-num">08</span>Try Art Beaut</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#in-use"><span class="cs-num">09</span>Art Beaut in Use</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">10</span>AI Transparency</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">11</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#in-use"><span class="cs-num">08</span>Art Beaut in Use</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">09</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">10</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -888,13 +968,13 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
                                 </span>
-                                <p>Role: <strong>solo project</strong>, Advanced Typography <span class="todo">[at CMU?]</span>.</p>
+                                <p>Role: <strong>solo project</strong>, Advanced Typography at <strong>Colorado Mesa University</strong>.</p>
                             </li>
                             <li class="cs-spec fade-left observe stagger-2">
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
                                 </span>
-                                <p>The project ran for <span class="todo">[how long? month and year]</span>.</p>
+                                <p>The project ran for <strong>4 months</strong> (August to December 2026).</p>
                             </li>
                             <li class="cs-spec fade-left observe stagger-3">
                                 <span class="cs-spec-icon" aria-hidden="true">
@@ -912,13 +992,13 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="7" cy="18" r="2"/></svg>
                                 </span>
-                                <p>Two variable axes: <strong>Width</strong> and <strong>Slant</strong>.</p>
+                                <p>Two variable axes: <strong>Weight</strong> and <strong>Oblique</strong>.</p>
                             </li>
                             <li class="cs-spec fade-left observe stagger-4">
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.8 20 12 16.4 7.2 20 9 13.6 4 10l6.1-1.2z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link"><span class="todo">[none?]</span></a></p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">technical finishing and some mockups</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -930,7 +1010,7 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">This was a project for my Advanced Typography class, where I designed a variable display typeface. I had to create all 256 characters on the Mac Roman checklist, and include two variable sliders that could be adjusted in Illustrator.</p>
+                <p class="fade-up observe">This was a project for my Advanced Typography class at Colorado Mesa University, where I designed a variable display typeface. I had to create all 256 characters on the Mac Roman checklist, and include two variable sliders that could be adjusted in Illustrator.</p>
                 <!-- TODO (optional): one line on what "Mac Roman" and "variable" mean, for a reader who isn't a type designer -->
             </div>
         </section>
@@ -939,8 +1019,51 @@
         <section id="concept" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Concept</h2>
-                <p class="fade-up observe">My response was Art Beaut: an art deco display face, with an inline running through every letter and a 3D extrusion that gives it depth. Because the letters are built from simple geometric shapes, they can stretch and lean without falling apart, so its two variable axes are Width and Slant.</p>
-                <p class="fade-up observe"><span class="todo">[Optional: what drew you to art deco? A place, a poster, a film?]</span></p>
+                <p class="fade-up observe">My response was Art Beaut: an art deco display face, with an inline running through every letter and a 3D extrusion that gives it depth. Because the letters are built from simple geometric shapes, they can grow heavier and lean without falling apart, so its two variable axes are Weight and Oblique.</p>
+                <h3 class="fade-up observe">Inspiration</h3>
+                <p class="fade-up observe">I was inspired by the way art deco typefaces are used on posters and book covers. I particularly loved the ones with an inline and a 3D element to the letters, and that combination became the starting point for mine.</p>
+
+                <div class="cs-grid cs-grid--3">
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media tilt-card" data-label="The Great Gatsby book cover">
+                            <img src="assets/thegreatgatsbybookcover.png" alt="An art deco book cover for The Great Gatsby" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">The Great Gatsby book cover: the classic home of art deco lettering.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-2">
+                        <div class="cs-media tilt-card" data-label="Batman in an art deco style">
+                            <img src="assets/Batmanartdeco.png" alt="Batman reimagined in an art deco poster style" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Batman in an art deco style: proof the look still works on a modern subject.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-3">
+                        <div class="cs-media tilt-card" data-label="42 Rue poster">
+                            <img src="assets/42rueposter.png" alt="The 42 Rue poster, set in art deco lettering" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">42 Rue poster: art deco type used large, as the main image.</figcaption>
+                    </figure>
+                </div>
+
+                <!-- Second row: the two landscape images, side by side at the same size -->
+                <div class="cs-grid cs-grid--2 cs-grid--follow">
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media tilt-card" data-label="Isle of Deco">
+                            <img src="assets/isleofdeco.png" alt="Isle of Deco, an art deco design with geometric lettering" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Isle of Deco: geometric letters built from simple shapes.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-2">
+                        <div class="cs-media tilt-card" data-label="Chocolat">
+                            <img src="assets/chocolat.png" alt="Chocolat, an art deco design with decorative lettering" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Chocolat: decorative deco lettering selling a luxury product.</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -953,7 +1076,7 @@
                     <li><strong>First draft</strong>3D drawn by hand. It didn&rsquo;t hold together.</li>
                     <li><strong>Rebuild</strong>Flat letters in Illustrator, extruded with one set of 3D settings.</li>
                     <li><strong>Trace</strong>Each 3D letter redrawn in Glyphs.</li>
-                    <li><strong>Master</strong>Width and slant masters, then export.</li>
+                    <li><strong>Master</strong>Weight and oblique masters, then export.</li>
                 </ol>
             </div>
         </section>
@@ -974,7 +1097,7 @@
                     </figure>
                     <figure class="fade-up observe stagger-2">
                         <div class="cs-media tilt-card" data-label="Kokomo typeface idea">
-                            <img src="assets/kokomo.png" alt="Kokomo: big, chunky letters filled with a Hawaiian shirt flower pattern" loading="lazy" decoding="async">
+                            <img src="assets/Komomo.png" alt="Kokomo: big, chunky letters filled with a Hawaiian shirt flower pattern" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption"><strong>Kokomo:</strong> a Hawaiian display face, with a Hawaiian shirt pattern on big, chunky letters. The axes would have made the petals longer and the letters taller.</figcaption>
@@ -984,11 +1107,11 @@
                             <img src="assets/ArtBeautSketch.png" alt="Art Beaut: geometric art deco letters with an inline and a sense of depth" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
-                        <figcaption class="cs-caption"><strong>Art Beaut:</strong> art deco, with depth and an inline in every letter. Being geometric, its axes were simple: width and slant.</figcaption>
+                        <figcaption class="cs-caption"><strong>Art Beaut:</strong> art deco, with depth and an inline in every letter. Being geometric, its variables were simple to plan.</figcaption>
                     </figure>
                 </div>
 
-                <p class="fade-up observe">I&rsquo;d have loved to make any of these, and after this project I&rsquo;m seriously considering it! But the class voted, Art Beaut won, and I was happy with that. <span class="todo">[Optional: why do you think it won?]</span></p>
+                <p class="fade-up observe">I&rsquo;d have loved to make any of these, and after this project I&rsquo;m seriously considering it! But the class voted, Art Beaut won, and I was happy with that. I think it won because it was geometric, which made it easier to understand and appreciate than the more complicated options.</p>
             </div>
         </section>
 
@@ -996,7 +1119,8 @@
         <section id="first-draft" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The First Draft</h2>
-                <p class="fade-up observe">My first attempt didn&rsquo;t work. I tried to build the 3D effect straight into the letters, drawing each one&rsquo;s depth by hand as a solid black side. It was my first time using the software, and the results weren&rsquo;t good enough. <span class="todo">[What went wrong, in your words? E.g. the hardest part, how long it took, what your tutor said]</span></p>
+                <p class="fade-up observe">My first attempt didn&rsquo;t work. I tried to build the 3D effect straight into the letters in Glyphs, drawing each one&rsquo;s depth by hand as a solid black side. I&rsquo;d watched a five-hour tutorial beforehand, but this was my first time actually using the software, and I went in with no plan for the typeface.</p>
+                <p class="fade-up observe">The hardest parts were connecting the nodes and exporting the font. The export usually came out broken, because I didn&rsquo;t yet know what I was doing. The result looked rough and needed improving straight away.</p>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="First draft letters: HODNE and aegno">
@@ -1025,7 +1149,7 @@
                     </figure>
                 </div>
 
-                <p class="fade-up observe">The lesson was that 3D drawn by eye can&rsquo;t stay consistent across 256 characters. I needed a method where every letter got exactly the same depth and angle.</p>
+                <p class="fade-up observe">The lesson was that 3D drawn by eye can&rsquo;t stay consistent across 256 characters. I needed a plan, and a method where every letter got exactly the same depth and angle.</p>
             </div>
         </section>
 
@@ -1053,15 +1177,15 @@
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Extrude depth:</strong> 1 inch.</li>
                     <li><strong>Taper:</strong> 100%.</li>
-                    <li><strong>Y rotation:</strong> <span class="todo">[&minus;30&deg; or &minus;30%?]</span></li>
+                    <li><strong>Y rotation:</strong> &minus;30&deg;.</li>
                 </ul>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The 3D letter process in Illustrator">
-                        <img src="assets/3D%20letter%20process.png" alt="The 3D and Materials panel in Illustrator, turning a flat letter into an extruded one" loading="lazy" decoding="async">
+                        <img src="assets/3D%20letter%20process.png" alt="Illustrator&rsquo;s 3D and Materials panel with the settings used on every letter: 1 inch depth, 100% taper and a Y rotation of minus 30 degrees" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
-                    <figcaption class="cs-caption">The 3D process in Illustrator. <span class="todo">[What does this image show, step by step?]</span></figcaption>
+                    <figcaption class="cs-caption">The 3D and Materials settings every letter shared: 1 inch depth, 100% taper and a &minus;30&deg; Y rotation.</figcaption>
                 </figure>
             </div>
         </section>
@@ -1070,7 +1194,7 @@
         <section id="glyphs" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Development in Glyphs</h2>
-                <p class="fade-up observe">Glyphs was still new to me, so I watched a five-hour tutorial to properly get to grips with it. <span class="todo">[Before or after the first draft?]</span> It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first-time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
+                <p class="fade-up observe">Before the second attempt, I went back to the basics: I rewatched the five-hour tutorial, along with other videos on YouTube, until I properly understood the software. It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first-time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
                 <p class="fade-up observe">I placed each 3D letter from Illustrator into Glyphs and traced over it, matching the design as closely as possible.</p>
 
                 <!-- TODO: a screenshot of a letter being traced in Glyphs (nodes visible) would make this section much stronger -->
@@ -1107,71 +1231,46 @@
         <section id="masters" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Masters and Variables</h2>
-                <p class="fade-up observe">Next came the two variable axes: Width and Slant. For width, I drew three masters: Regular, Bold and Heavy. The thing to remember with masters in Glyphs is that a master is just a drawing. Each one is its own complete drawing of every letter, and the font fills in every step between them.</p>
+                <p class="fade-up observe">Next came the two variable axes: Weight and Oblique. For weight, I drew three masters: Regular, Bold and Heavy. The thing to remember with masters in Glyphs is that a master is just a drawing. Each one is its own complete drawing of every letter, and the font fills in every step between them.</p>
 
                 <figure class="cs-fig fade-up observe">
-                    <div class="cs-media tilt-card" data-label="The width masters in Glyphs">
-                        <img src="assets/Amasterwidth.png" alt="The letter A set up across the width masters in Glyphs" loading="lazy" decoding="async">
+                    <div class="cs-media tilt-card" data-label="The weight masters in Glyphs">
+                        <img src="assets/Amasterwidth.png" alt="The letter A set up across the weight masters in Glyphs" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
-                    <figcaption class="cs-caption">The A across the width masters in Glyphs. <span class="todo">[Check this describes the image]</span></figcaption>
+                    <figcaption class="cs-caption">The A across the weight masters in Glyphs: three drawings of the same letter.</figcaption>
                 </figure>
 
                 <p class="fade-up observe">Here they are side by side:</p>
                 <div class="cs-grid cs-grid--3">
                     <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="A, Regular"><img src="assets/Aregular.png" alt="The A in the Regular master" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Regular: the narrowest master.</figcaption>
+                        <figcaption class="cs-caption">Regular: the lightest master.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-2">
                         <div class="cs-media tilt-card" data-label="A, Bold"><img src="assets/Abold.png" alt="The A in the Bold master" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Bold: wider, with the inline kept the same size.</figcaption>
+                        <figcaption class="cs-caption">Bold: the middle master.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-3">
                         <div class="cs-media tilt-card" data-label="A, Heavy"><img src="assets/Aheavy.png" alt="The A in the Heavy master" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Heavy: the widest master.</figcaption>
+                        <figcaption class="cs-caption">Heavy: the heaviest master.</figcaption>
                     </figure>
                 </div>
 
-                <p class="fade-up observe">Then I added a 10&deg; slant to every master, for every character, to create an oblique version of the whole font.</p>
+                <p class="fade-up observe">Then I added a 10&deg; slant to every master, for every character, to create the Oblique axis.</p>
                 <div class="cs-grid cs-grid--3">
                     <figure class="fade-up observe stagger-1">
-                        <div class="cs-media tilt-card" data-label="A, Regular slanted"><img src="assets/Aregularslant.png" alt="The Regular A slanted 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Regular, slanted 10&deg;.</figcaption>
+                        <div class="cs-media tilt-card" data-label="A, Regular slanted"><img src="assets/Aregularslant.png" alt="The Regular A, oblique at 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
+                        <figcaption class="cs-caption">Regular, oblique at 10&deg;.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-2">
-                        <div class="cs-media tilt-card" data-label="A, Bold slanted"><img src="assets/Aboldslant.png" alt="The Bold A slanted 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Bold, slanted 10&deg;.</figcaption>
+                        <div class="cs-media tilt-card" data-label="A, Bold slanted"><img src="assets/Aboldslant.png" alt="The Bold A, oblique at 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
+                        <figcaption class="cs-caption">Bold, oblique at 10&deg;.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-3">
-                        <div class="cs-media tilt-card" data-label="A, Heavy slanted"><img src="assets/Aheavyslant.png" alt="The Heavy A slanted 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
-                        <figcaption class="cs-caption">Heavy, slanted 10&deg;.</figcaption>
+                        <div class="cs-media tilt-card" data-label="A, Heavy slanted"><img src="assets/Aheavyslant.png" alt="The Heavy A, oblique at 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
+                        <figcaption class="cs-caption">Heavy, oblique at 10&deg;.</figcaption>
                     </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- === TRY ART BEAUT (motion: the variable axes, live) ===
-             Hidden automatically until the font file is uploaded to assets/ -->
-        <section id="try" class="cs-band cs-band--purple">
-            <div class="cs-wrap">
-                <h2 class="scramble-heading fade-up observe">Try Art Beaut</h2>
-                <p class="fade-up observe">Because Art Beaut is a variable font, it isn&rsquo;t three fixed styles: it moves smoothly through every width and slant in between. Type your own word, drag the sliders, or press Animate to watch it move.</p>
-
-                <div class="ab-tester fade-up observe">
-                    <label for="ab-sample" class="sr-only">Type your own text to preview in Art Beaut</label>
-                    <input id="ab-sample" class="ab-sample" type="text" value="Art Beaut" maxlength="24" spellcheck="false" autocomplete="off">
-                    <div class="ab-controls">
-                        <div class="ab-control">
-                            <label for="ab-wdth">Width <output id="ab-wdth-out" for="ab-wdth"></output></label>
-                            <input id="ab-wdth" type="range" step="1">
-                        </div>
-                        <div class="ab-control">
-                            <label for="ab-slnt">Slant <output id="ab-slnt-out" for="ab-slnt"></output></label>
-                            <input id="ab-slnt" type="range" step="0.5">
-                        </div>
-                        <button type="button" class="ab-play" id="ab-play" aria-pressed="false">Animate</button>
-                    </div>
                 </div>
             </div>
         </section>
@@ -1180,7 +1279,38 @@
         <section id="in-use" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Art Beaut in Use</h2>
-                <p class="fade-up observe">To show Art Beaut working in the real world, I made some mockups, starting with a concept Adobe Fonts page to show how it would look listed alongside professional typefaces.</p>
+                <p class="fade-up observe">Here are the Art Beaut characters in a regular weight.</p>
+                <figure class="cs-fig cs-fig--full fade-up observe">
+                    <div class="cs-media" data-label="The Art Beaut alphabet in the regular weight">
+                        <img src="assets/artbeautletters.png" alt="The full Art Beaut alphabet, A to Z and a to z, in the regular weight: tall, condensed art deco letters with a white inline running through every stroke" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">Every letter, A to Z and a to z, in the regular weight: one inline and one rhythm from the first letter to the last.</figcaption>
+                </figure>
+                <p class="fade-up observe">To show Art Beaut working in the real world, I made some mockups. The first three are retro posters, the kind of setting art deco type was made for.</p>
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="Art Beaut specimen card">
+                        <img src="assets/Art_Beaut_Mockup_1_Alphabet.jpg" alt="A vintage-style specimen card framed in red and blue: the Art Beaut capitals in black with blue accents, the lowercase in red and the numbers and symbols in blue, on cream paper" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">A specimen card: capitals, lowercase, numbers and symbols, framed like an old shop label.</figcaption>
+                </figure>
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="ART BEAUT poster">
+                        <img src="assets/Art_Beaut_Mockup_2_Name.jpg" alt="ART BEAUT in yellow letters with a stacked red and blue drop shadow over a blue sunburst and a yellow setting sun, under the line &ldquo;A variable typeface&rdquo;" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">The name in lights: a stacked red and blue shadow turns the inline letters into a cinema marquee.</figcaption>
+                </figure>
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="Type for the World of Tomorrow poster">
+                        <img src="assets/Art_Beaut_Mockup_3_World_of_Tomorrow.jpg" alt="A 1930s-style poster reading &ldquo;Type for the World of Tomorrow!&rdquo; in Art Beaut, beside an art deco skyline, an airship and a streamlined train, with &ldquo;Streamlined, Modern, Atomic&rdquo; in the oblique" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">&ldquo;Type for the World of Tomorrow!&rdquo;: Art Beaut on a World&rsquo;s Fair-style poster, with the oblique used for the tagline.</figcaption>
+                </figure>
+
+                <p class="fade-up observe">I also made a concept Adobe Fonts page, to show how Art Beaut would look listed alongside professional typefaces.</p>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="A concept Adobe Fonts page for Art Beaut on a laptop">
@@ -1190,14 +1320,29 @@
                     <figcaption class="cs-caption">A concept Adobe Fonts page for Art Beaut: the typeface presented the way a professional foundry would list it.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">And here it is on a whiskey bottle, where art deco lettering feels right at home.</p>
-                <!-- TODO: the whiskey bottle mockup's real filename. Removed automatically if the file isn't there. -->
-                <figure class="cs-fig fade-up observe" data-optional>
-                    <div class="cs-media tilt-card" data-label="Art Beaut on a whiskey bottle label">
-                        <img src="assets/ArtBeautwhiskeymockup.png" alt="A whiskey bottle with a label set in Art Beaut" loading="lazy" decoding="async">
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="The concept Adobe Fonts page for Art Beaut, in full">
+                        <img src="assets/Art%20Beaut%20Adobe%20Fonts%20Concept.png" alt="The concept Adobe Fonts page for Art Beaut, shown in full" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
-                    <figcaption class="cs-caption">Art Beaut on a whiskey label: the extruded letters read like an old-fashioned, premium brand.</figcaption>
+                    <figcaption class="cs-caption">The concept page up close: Art Beaut set out the way a foundry would sell it.</figcaption>
+                </figure>
+
+                <p class="fade-up observe">And here it is on a whisky bottle, where art deco lettering feels right at home.</p>
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="Gilded Hour whisky bottle with a label set in Art Beaut">
+                        <img src="assets/Art%20Beaut%20Whisky%20Mockup%20Gilded%20Hour.png" alt="A bottle of Gilded Hour whisky with its label set in Art Beaut" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">Gilded Hour whisky: on a bottle label, Art Beaut reads like an old-fashioned, premium brand.</figcaption>
+                </figure>
+
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="Grand Junction travel poster set in Art Beaut">
+                        <img src="assets/Grand%20Junction%20Travel%20Poster.png" alt="An art deco-inspired travel poster for Grand Junction, Colorado, with its lettering set in Art Beaut" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">Art Beaut in an art deco-inspired travel poster for Grand Junction, where I&rsquo;m spending my exchange year.</figcaption>
                 </figure>
             </div>
         </section>
@@ -1206,8 +1351,10 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><span class="todo">[Was AI used anywhere? Sketches, letters, Glyphs, the mockups, the write-up? If not, say: "No AI was used on this project."]</span></p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>Where AI wasn&rsquo;t used:</strong> coming up with the idea, designing every letter and drawing each of the masters were all done by me, with no AI.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> towards the end of the project, I used Claude to fix minor technical issues, to help with the tracking and kerning of the letters, and to export the font properly. AI was also used to create some of the mockups in the &ldquo;in use&rdquo; section.</p>
+                <p class="fade-up observe"><strong>Why:</strong> the typeface itself was mine from start to finish. AI handled the technical finishing, the part where my first draft had gone wrong, and helped show the finished font in real-world settings.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with an AI spelling and grammar check.</p>
             </div>
         </section>
 
@@ -1216,13 +1363,14 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
                 <p class="fade-up observe">This was my first time making a real typeface, and I was surprised by how interesting and detailed the process is. I learned a lot about Glyphs, masters and exporting fonts, and I&rsquo;d love to design another typeface for a future project.</p>
-                <p class="fade-up observe">It&rsquo;s time-consuming and daunting, but having a clear plan for your typeface makes the work feel far more grounded. <span class="todo">[What would you change or improve if you did it again?]</span></p>
+                <p class="fade-up observe">It&rsquo;s time-consuming and daunting, but having a clear plan for your typeface makes the work feel far more grounded. My first draft had no plan, and it showed; the second, planned from the start, held together across every character.</p>
                 <p class="fade-up observe">Art Beaut is free to download. Install it on your computer and give it a go!</p>
 
-                <div class="cs-actions fade-up observe" id="ab-download-wrap">
-                    <a href="assets/ArtBeaut-Variable.ttf" download="Art Beaut.ttf" class="cyber-btn" id="ab-download">
-                        <span>Download Art Beaut (TTF)</span>
-                        <span class="arrow" aria-hidden="true">&darr;</span>
+                <div class="ab-download-row fade-up observe">
+                    <a href="assets/ArtBeaut-VariableVF.ttf" download="ArtBeaut.ttf" class="ab-download">
+                        <span>Download ArtBeaut.ttf</span>
+                        <span class="ab-dl-meta">(it&rsquo;s free!)</span>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg>
                     </a>
                 </div>
             </div>
@@ -1285,60 +1433,117 @@
                 if (img.complete) setRatio(); else img.addEventListener("load", setRatio);
             });
 
-            /* --- TYPE TESTER ---
-               Axis ranges: set these to match Font Info > Axes in Glyphs.
-               TODO: confirm the axis tags and ranges (wdth / slnt are the standard ones). */
-            const AXES = {
-                wdth: { min: 100, max: 200, start: 100, unit: "" },
-                slnt: { min: -10, max: 0,   start: 0,   unit: "°" }
-            };
-            const FONT_URL = "assets/ArtBeaut-Variable.ttf";
+            /* --- TYPE TESTER (in the hero) ---
+               The font file is read when the page loads, and the Weight and Oblique sliders take
+               their ranges straight from it, so they always match what was exported from Glyphs. */
+            const FONT_URL = "assets/ArtBeaut-VariableVF.ttf";
 
-            const section  = document.getElementById("try");
-            const contents = document.getElementById("contents-try");
+            const tester   = document.getElementById("ab-tester");
+            const fallback = document.getElementById("ab-fallback");
             const sample   = document.getElementById("ab-sample");
             const playBtn  = document.getElementById("ab-play");
-            const dlWrap   = document.getElementById("ab-download-wrap");
+            const sizeIn   = document.getElementById("ab-size");
+            const weightIn = document.getElementById("ab-weight");
+            const oblIn    = document.getElementById("ab-oblique");
             const reduce   = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-            // Until the font file is uploaded, hide the tester and the download button so nothing looks broken
-            function hideFontParts() {
-                section.hidden = true;
-                if (contents) contents.hidden = true;
-                if (dlWrap) dlWrap.hidden = true;
+            let weightTag = null, oblTag = null;
+
+            // Font missing or broken: show the alphabet image instead, and hide both download buttons
+            function showFallback() {
+                tester.hidden = true;
+                fallback.hidden = false;
+                document.querySelectorAll(".ab-download").forEach(b => { b.closest(".ab-download-row").hidden = true; });
             }
 
-            fetch(FONT_URL, { method: "HEAD" })
-                .then(res => { if (!res.ok) hideFontParts(); })
-                .catch(hideFontParts);
+            // Reads the variable axes (tag, min, default, max) from the font's fvar table
+            function readAxes(buf) {
+                const v = new DataView(buf);
+                const numTables = v.getUint16(4);
+                for (let i = 0; i < numTables; i++) {
+                    const rec = 12 + i * 16;
+                    const tag = String.fromCharCode(v.getUint8(rec), v.getUint8(rec + 1), v.getUint8(rec + 2), v.getUint8(rec + 3));
+                    if (tag !== "fvar") continue;
+                    const f = v.getUint32(rec + 8);
+                    const axesAt = f + v.getUint16(f + 4), count = v.getUint16(f + 8), size = v.getUint16(f + 10);
+                    const axes = [];
+                    for (let a = 0; a < count; a++) {
+                        const o = axesAt + a * size;
+                        axes.push({
+                            tag: String.fromCharCode(v.getUint8(o), v.getUint8(o + 1), v.getUint8(o + 2), v.getUint8(o + 3)),
+                            min: v.getInt32(o + 4) / 65536, def: v.getInt32(o + 8) / 65536, max: v.getInt32(o + 12) / 65536
+                        });
+                    }
+                    return axes;
+                }
+                return [];
+            }
 
-            Object.keys(AXES).forEach(tag => {
-                const a = AXES[tag];
-                const input = document.getElementById("ab-" + tag);
-                const out = document.getElementById("ab-" + tag + "-out");
-                input.min = a.min; input.max = a.max; input.value = a.start;
-                const apply = () => {
-                    sample.style.setProperty("--ab-" + tag, input.value);
-                    out.textContent = (+input.value).toFixed(tag === "slnt" ? 1 : 0) + a.unit;
-                };
-                input.addEventListener("input", () => { stop(); apply(); });
+            function setupSlider(input, axis) {
+                input.min = axis.min; input.max = axis.max; input.value = axis.def;
+                const span = Math.abs(axis.max - axis.min);
+                input.step = span <= 20 ? 0.1 : 1;
+            }
+
+            function fmt(n, tag) {
+                if (tag === "slnt" || tag === "ital" || Math.abs(n) < 50) return (+n).toFixed(1).replace(/\.0$/, "") + (tag === "slnt" ? "°" : "");
+                return String(Math.round(n));
+            }
+
+            function apply() {
+                const parts = [];
+                if (weightTag) parts.push('"' + weightTag + '" ' + weightIn.value);
+                if (oblTag) parts.push('"' + oblTag + '" ' + oblIn.value);
+                sample.style.fontVariationSettings = parts.join(", ") || "normal";
+                sample.style.fontSize = sizeIn.value + "pt";
+                document.getElementById("ab-size-out").textContent = sizeIn.value + " pt";
+                if (weightTag) document.getElementById("ab-weight-out").textContent = fmt(weightIn.value, weightTag);
+                if (oblTag) document.getElementById("ab-oblique-out").textContent = fmt(oblTag === "slnt" ? Math.abs(oblIn.value) : oblIn.value, oblTag);
+            }
+
+            // Phones start smaller, so "Art Beaut" fits on one or two lines
+            if (window.innerWidth < 640) sizeIn.value = 48;
+            else if (window.innerWidth < 1024) sizeIn.value = 72;
+
+            fetch(FONT_URL)
+                .then(res => { if (!res.ok) throw new Error("Font not found"); return res.arrayBuffer(); })
+                .then(buf => {
+                    const axes = readAxes(buf);
+                    // Weight = the wght axis; Oblique = slnt, ital or whichever other axis is there
+                    const w = axes.find(a => a.tag === "wght") || axes[0];
+                    const o = axes.find(a => a !== w && (a.tag === "slnt" || a.tag === "ital")) || axes.find(a => a !== w);
+                    if (w) { weightTag = w.tag; setupSlider(weightIn, w); } else weightIn.closest(".ab-control").hidden = true;
+                    if (o) { oblTag = o.tag; setupSlider(oblIn, o); } else oblIn.closest(".ab-control").hidden = true;
+                    return new FontFace("Art Beaut", buf).load();
+                })
+                .then(face => { document.fonts.add(face); apply(); })
+                .catch(showFallback);
+
+            [sizeIn, weightIn, oblIn].forEach(inp => inp.addEventListener("input", () => {
+                if (inp !== sizeIn) stop();
                 apply();
-            });
+            }));
 
-            // Animate: Width and Slant glide back and forth on a loop (off for reduced motion)
+            // Pasted text arrives as plain text, never with someone else's formatting
+            sample.addEventListener("paste", e => {
+                e.preventDefault();
+                const text = (e.clipboardData || window.clipboardData).getData("text/plain").replace(/\s+/g, " ");
+                document.execCommand("insertText", false, text);
+            });
+            sample.addEventListener("keydown", e => { if (e.key === "Enter") e.preventDefault(); });
+            sample.addEventListener("blur", () => { if (!sample.textContent.trim()) sample.textContent = "ART BEAUT"; });
+
+            // Animate: Weight and Oblique glide back and forth (never for reduced motion)
             let raf = 0, t0 = 0;
             function frame(now) {
                 if (!t0) t0 = now;
                 const s = (now - t0) / 1000;
-                Object.keys(AXES).forEach((tag, i) => {
-                    const a = AXES[tag];
-                    const k = (Math.sin(s * (i ? 0.9 : 0.6)) + 1) / 2;      // 0 to 1
-                    const input = document.getElementById("ab-" + tag);
-                    input.value = a.min + (a.max - a.min) * k;
-                    sample.style.setProperty("--ab-" + tag, input.value);
-                    document.getElementById("ab-" + tag + "-out").textContent =
-                        (+input.value).toFixed(tag === "slnt" ? 1 : 0) + a.unit;
+                [[weightIn, 0.7], [oblIn, 1.1]].forEach(([inp, speed]) => {
+                    if (inp.closest(".ab-control").hidden) return;
+                    const k = (Math.sin(s * speed - Math.PI / 2) + 1) / 2;
+                    inp.value = +inp.min + (inp.max - inp.min) * k;
                 });
+                apply();
                 raf = requestAnimationFrame(frame);
             }
             function stop() {
@@ -1353,14 +1558,7 @@
                 playBtn.textContent = "Pause";
                 raf = requestAnimationFrame(frame);
             });
-
-            // Start moving by itself when it scrolls into view (once), unless reduced motion is on
-            if (!reduce && "IntersectionObserver" in window) {
-                const io = new IntersectionObserver(entries => {
-                    if (entries[0].isIntersecting) { if (!raf) playBtn.click(); io.disconnect(); }
-                }, { threshold: 0.4 });
-                io.observe(section);
-            }
+            if (reduce) playBtn.hidden = true;
         })();
     </script>
 
