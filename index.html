@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Jared Russell | UnwiseGenius | Digital Designer</title>
-    <meta name="description" content="The portfolio of Jared Russell (UnwiseGenius), a Digital Design student at Ulster University focused on UI/UX, branding, research and accessible design.">
+    <meta name="description" content="The portfolio of Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on an exchange year at Colorado Mesa University, focused on UI/UX, branding, research and accessible design.">
 
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/faviconbrain.png">
@@ -13,7 +13,7 @@
 
     <!-- Link previews (when the site is shared on social media or in messages) -->
     <meta property="og:title" content="Jared Russell | UnwiseGenius">
-    <meta property="og:description" content="Digital Design student at Ulster University: UI/UX, branding, research and accessible design.">
+    <meta property="og:description" content="Digital Design student at Ulster University, on exchange at Colorado Mesa University: UI/UX, branding, research and accessible design.">
     <!-- Link previews need a full web address for the image, not a relative path -->
     <meta property="og:image" content="https://unwisegenius.com/assets/xp-bank-cover.jpg">
 
@@ -26,7 +26,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- External CSS (the ?v= number busts stale caches; bump it whenever you change style.css) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- Three.js, Loaders & Post-Processing -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -38,7 +41,7 @@
 
     <!-- If JavaScript is off, show every section instead of leaving them faded out -->
     <noscript>
-        <style>.reveal-section { opacity: 1 !important; transform: none !important; }</style>
+        <style>.reveal-section > * { opacity: 1 !important; transform: none !important; }</style>
     </noscript>
 
     <!-- Home page styles (all prefixed hp- or scoped to this page, so they never clash with style.css) -->
@@ -286,7 +289,7 @@
 
         /* --- REDUCED MOTION: no floating, nudging, sliding or tilting --- */
         @media (prefers-reduced-motion: reduce) {
-            .reveal-section { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .reveal-section > * { opacity: 1 !important; transform: none !important; transition: none !important; }
             .floating-avatar, .hp-scroll span[aria-hidden] { animation: none !important; }
             .project-card, .project-img, .project-img img, .hp-card-cta,
             .hp-cta, .hp-cta span[aria-hidden] { transition: none !important; }
@@ -323,7 +326,7 @@
         <div class="hp-intro">
             <p class="hp-kicker">Digital Designer</p>
             <h1 class="hp-name scramble-heading" id="hp-name">Jared Russell</h1>
-            <p class="hp-role">Digital Design student at Ulster University, focused on <strong>UI/UX</strong>, <strong>branding</strong>, <strong>research</strong> and <strong>accessible design</strong>.</p>
+            <p class="hp-role">Digital Design student at Ulster University, currently on an exchange year at Colorado Mesa University. Focused on <strong>UI/UX</strong>, <strong>branding</strong>, <strong>research</strong> and <strong>accessible design</strong>.</p>
             <a href="portfolio.html" class="hp-cta">View my portfolio <span aria-hidden="true">&rarr;</span></a>
         </div>
 
@@ -482,7 +485,9 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.18 });
+            // threshold 0 + a bottom margin: the content starts fading in just BEFORE the section
+            // reaches the screen, so you never scroll onto an empty band
+            }, { threshold: 0, rootMargin: "0px 0px 20% 0px" });
 
             document.querySelectorAll(".reveal-section").forEach(sec => observer.observe(sec));
         } else {

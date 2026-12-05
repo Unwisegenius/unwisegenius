@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -577,12 +580,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -1036,13 +1040,13 @@
         <section id="idea" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Finding the Idea</h2>
-                <p class="fade-up observe">After reading the brief and looking through a few examples, I jotted down some quick ideas, each tackling a different goal:</p>
+                <p class="fade-up observe">After reading the brief and looking through a few examples, a few quick ideas went down on paper, each tackling a different goal:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Zero Hunger:</strong> a cooking app that shows how to prevent food waste, such as turning onion scraps into seasoning.</li>
                     <li><strong>Sustainable Cities and Communities:</strong> a city-planner game that reviews how sustainable your city is and explains why. Fun, but scanning a whole city would have been a nightmare to build in Figma.</li>
                     <li><strong>No Poverty:</strong> a stockbroker game where your decisions affect both the world and your wallet.</li>
                 </ul>
-                <p class="fade-up observe">In the end, the cooking app won. There was room for a great brand, and I could genuinely see it growing into a real app that promotes sustainability.</p>
+                <p class="fade-up observe">In the end, the cooking app won. There was room for a great brand, and it could genuinely grow into a real app that promotes sustainability.</p>
             </div>
         </section>
 
@@ -1051,7 +1055,7 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Research</h2>
                 <h3 class="fade-up observe">Cookbook apps</h3>
-                <p class="fade-up observe">Off to the App Store I went. After downloading the highest-rated cookbook apps, I screenshotted every feature I liked:</p>
+                <p class="fade-up observe">Next stop: the App Store. After downloading the highest-rated cookbook apps, every feature worth keeping got a screenshot:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>BBC Good Food:</strong> saving recipes for later, and filtering out vegetables you dislike (I&rsquo;ll admit, I hate cauliflower). Small, but genuinely accessible.</li>
                     <li><strong>Gousto:</strong> a picture for every ingredient, a portion calculator, nutritional facts, and tags like &ldquo;gluten free&rdquo; that make searching easy.</li>
@@ -1089,14 +1093,14 @@
         <section id="pivot" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Designing for Children</h2>
-                <p class="fade-up observe">Then came a curveball. Rereading the brief in class, I noticed the audience was children, and everything I had planned was built for adults: a retro style aimed at young adults, and recipes that involved frying and sharp knives.</p>
-                <p class="fade-up observe">Scrapping the idea was tempting, but after talking it through with my lecturer, Kyle, I kept the idea and changed three things:</p>
+                <p class="fade-up observe">Then came a curveball. Rereading the brief in class revealed that the audience was children, and everything planned so far was built for adults: a retro style aimed at young adults, and recipes that involved frying and sharp knives.</p>
+                <p class="fade-up observe">Scrapping the idea was tempting, but after talking it through with my lecturer, Kyle, the idea stayed and three things changed:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Baking, not frying.</strong> Banana bread is far safer for a 10-year-old than frying an egg.</li>
                     <li><strong>A new visual style,</strong> inspired by The Great British Bake Off&rsquo;s illustrations, Paddy Donnelly&rsquo;s children&rsquo;s books, Cath Kidston&rsquo;s patterns and the cookbook <em>Kids Can Bake</em>.</li>
-                    <li><strong>More research,</strong> added on top of what I had, rather than starting again.</li>
+                    <li><strong>More research,</strong> added on top of the existing work, rather than starting again.</li>
                 </ul>
-                <p class="fade-up observe">Drawing every illustration by hand would have taken ages, so to get that Bake Off look, I photographed the food and ran it through Illustrator&rsquo;s Image Trace on low-fidelity settings.</p>
+                <p class="fade-up observe">Drawing every illustration by hand would have taken ages, so to get that Bake Off look, the food was photographed and run through Illustrator&rsquo;s Image Trace on low-fidelity settings.</p>
                 <figure class="cs-fig fade-up observe" data-optional>
                     <div class="cs-media tilt-card" data-label="Pages from the Kids Can Bake cookbook">
                         <img src="assets/scran-kidscanbake.png" width="1500" height="1142" style="--r: 1500 / 1142" alt="An open page of the Kids Can Bake cookbook, with a detailed illustration of a three-tiered cake" loading="lazy" decoding="async">
@@ -1105,7 +1109,7 @@
                     <figcaption class="cs-caption"><em>Kids Can Bake</em>: exactly the feel I wanted, just in app form.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">Meet Sophie Baker</h3>
-                <p class="fade-up observe">To keep every decision grounded in the audience, I wrote a persona for Sophie Baker (get it?), a 10-year-old from Northern Ireland who loves The Great British Bake Off. I made Sophie 10 on purpose: it sits in the middle of the 8&ndash;14 age range, so designing for her keeps the app simple enough for younger children without talking down to older ones.</p>
+                <p class="fade-up observe">To keep every decision grounded in the audience, there&rsquo;s a persona: Sophie Baker (get it?), a 10-year-old from Northern Ireland who loves The Great British Bake Off. Sophie is 10 on purpose: it sits in the middle of the 8&ndash;14 age range, so designing for her keeps the app simple enough for younger children without talking down to older ones.</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Goals:</strong> bake simple recipes like banana bread on her own, and use up leftovers.</li>
                     <li><strong>Frustrations:</strong> cooking apps with complicated text, dangerous steps, and plain, boring visuals.</li>
@@ -1158,11 +1162,11 @@
                 <h3 class="fade-up observe">Colour</h3>
                 <p class="fade-up observe">The palette comes straight from the Bake Off set and its illustrations: warm, friendly colours that feel like a kitchen.</p>
                 <h3 class="fade-up observe">Typography</h3>
-                <p class="fade-up observe">For the logo and headings, I chose <strong>Bayon</strong>. It only comes in uppercase, which sounds like a flaw, but bold capitals are actually easier for children who are still learning to read. Comic Sans was genuinely tempting for the body text, but adults use the app too, so I settled on <strong>Comic Neue</strong>: still playful, but far more readable. OpenDyslexic is also noted as an option for readers with dyslexia.</p>
+                <p class="fade-up observe">The logo and headings use <strong>Bayon</strong>. It only comes in uppercase, which sounds like a flaw, but bold capitals are actually easier for children who are still learning to read. Comic Sans was genuinely tempting for the body text, but adults use the app too, so the body text is <strong>Comic Neue</strong>: still playful, but far more readable. OpenDyslexic is also noted as an option for readers with dyslexia.</p>
                 <h3 class="fade-up observe">Logo</h3>
                 <p class="fade-up observe">My first logo sketches crammed in far too many icons, so I simplified to one icon beside the wordmark. The three alternatives could even swap in as a loading animation.</p>
                 <h3 class="fade-up observe">Components and tone of voice</h3>
-                <p class="fade-up observe">Using Gousto and BBC Good Food as a guide, I rebuilt the components I&rsquo;d need in Figma, with proper click animations and variants in portrait and landscape for an 11-inch iPad. The tone of voice is warm, playful and educational, and the guide itself is written for the designers who would use it.</p>
+                <p class="fade-up observe">Using Gousto and BBC Good Food as a guide, every component the app needed was rebuilt in Figma, with proper click animations and variants in portrait and landscape for an 11-inch iPad. The tone of voice is warm, playful and educational, and the guide itself is written for the designers who would use it.</p>
             
             </div>
         </section>
@@ -1171,7 +1175,7 @@
         <section id="screens" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Designing the Screens</h2>
-                <p class="fade-up observe">Before designing anything, I mapped out the user flow as a wireframe, then sketched each screen in more detail.</p>
+                <p class="fade-up observe">Before designing anything, the user flow was mapped out as a wireframe, then each screen was sketched in more detail.</p>
                 <figure class="cs-fig fade-up observe" data-optional>
                     <div class="cs-media tilt-card" data-label="Scran user flow wireframe">
                         <img src="assets/scran-flow.png" width="2000" height="1095" style="--r: 2000 / 1095" alt="A hand-drawn user flow on a whiteboard: loading screen, sign-up, questionnaire, home, then recipes and Sue Chef" loading="lazy" decoding="async">
@@ -1189,7 +1193,7 @@
                     <figcaption class="cs-caption">The loading screen: a bouncing icon with changing colours, borrowed from the pulsing loading screens of children&rsquo;s PS2 games, so even waiting feels playful.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">Sign-up and questionnaire</h3>
-                <p class="fade-up observe">My first sign-up page was boring enough to depress any child, so I spiced it up with a background video, cut together from stock footage of families baking. It took ages, and it still feels a little mature, so it&rsquo;s a screen I&rsquo;d revisit with some illustrations.</p>
+                <p class="fade-up observe">The first sign-up page was boring enough to depress any child, so a background video spiced it up, cut together from stock footage of families baking. It took ages, and it still feels a little mature, so it&rsquo;s a screen I&rsquo;d revisit with some illustrations.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Wireframe of the sign-in onboarding">
                         <img src="assets/scran-signup.png" width="1667" height="429" style="--r: 1667 / 429" alt="Wireframe of Scran&rsquo;s sign-in and onboarding screens" loading="lazy" decoding="async">
@@ -1206,7 +1210,7 @@
                     <figcaption class="cs-caption">The questionnaire: just three questions, 5 to 10 seconds in total, with a small animation rewarding each answer so a child never gets bored of a form.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">Home screen</h3>
-                <p class="fade-up observe">Looking back at my first draft of the home screen, I made the tags tappable, made the recipes scroll horizontally, and added the button I&rsquo;d forgotten: the ingredient manager.</p>
+                <p class="fade-up observe">Looking back at the first draft of the home screen, the tags became tappable, the recipes now scroll horizontally, and the forgotten button finally arrived: the ingredient manager.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The Scran home screen">
                         <img src="assets/scran-home.png" width="2033" height="1205" style="--r: 2033 / 1205" alt="The first and final drafts of the Scran home screen side by side on iPads" loading="lazy" decoding="async">
@@ -1224,7 +1228,7 @@
                     <figcaption class="cs-caption">Sue Chef in motion, winking with a sparkle in his eye.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">Recipes and cooking steps</h3>
-                <p class="fade-up observe">The recipe screen takes inspiration from BBC Good Food and Gousto, with tags that help adults judge time, difficulty and allergens. Nutritional information sits behind a drop-down, because calorie counts can be too much for children. The cooking steps looked a little plain at first, so I added an icon for each stage, like a whisk for mixing: a kid-friendly reminder of where you are.</p>
+                <p class="fade-up observe">The recipe screen takes inspiration from BBC Good Food and Gousto, with tags that help adults judge time, difficulty and allergens. Nutritional information sits behind a drop-down, because calorie counts can be too much for children. The cooking steps looked a little plain at first, so each stage now has an icon, like a whisk for mixing: a kid-friendly reminder of where you are.</p>
                 <figure class="cs-fig fade-up observe" data-optional>
                     <div class="cs-media" data-label="Scran cooking step screens with stage icons">
                         <video src="assets/scran-cooking-steps.mp4#t=0.1" width="1136" height="1512" style="--r: 1136 / 1512" muted loop playsinline preload="metadata" controls aria-label="Scran cooking step screens with stage icons"></video>
@@ -1239,7 +1243,7 @@
         <section id="redevelopment" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Redevelopment</h2>
-                <p class="fade-up observe">By late November, Scran was essentially finished, but I wasn&rsquo;t ready to let it go just yet. I really like the idea, so I kept developing it alongside my other projects:</p>
+                <p class="fade-up observe">By late November, Scran was essentially finished, but it wasn&rsquo;t time to let it go just yet. The idea was too good to drop, so development carried on alongside my other projects:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>This Week in Review:</strong> a screen showing how sustainable you were this week, with encouraging explanations of why it helps the planet. I left out stars and emojis to stay on brand.</li>
                     <li><strong>A focaccia recipe:</strong> a second full recipe, proving the system works beyond banana bread.</li>
@@ -1285,10 +1289,10 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> I used <strong>Gemini</strong> to help draft the Sophie Baker persona, then edited it and checked my decisions against it throughout the project.</p>
-                <p class="fade-up observe"><strong>Where it wasn&rsquo;t:</strong> the illustrated look was not AI-generated. I made it from my own photographs using Illustrator&rsquo;s Image Trace. The research, style guide, screens and prototype are my own work.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> <strong>Gemini</strong> helped draft the Sophie Baker persona, which I then edited and checked my decisions against throughout the project.</p>
+                <p class="fade-up observe"><strong>Where it wasn&rsquo;t:</strong> the illustrated look was not AI-generated. It comes from my own photographs, run through Illustrator&rsquo;s Image Trace. The research, style guide, screens and prototype are my own work.</p>
                 <p class="fade-up observe"><strong>Worth separating:</strong> Sue Chef is a feature within the app concept, not a tool I used to design it.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1296,10 +1300,10 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">Scran changed how I approach design problems. Instead of starting with a visual style, I started with the user&rsquo;s needs, which made the outcome more purposeful. Pivoting from adults to children mid-project taught me that lesson the hard way.</p>
+                <p class="fade-up observe">Scran changed how I approach design problems. Instead of starting with a visual style, the process started with the user&rsquo;s needs, which made the outcome more purposeful. Pivoting from adults to children mid-project taught me that lesson the hard way.</p>
                 <p class="fade-up observe">Research shaped almost every screen. Studying real cookbook apps and designing within realistic constraints made Scran feel like a legitimate product. It also showed me that good UX is usually about removing friction, not adding features, which matters even more when the user is ten.</p>
                 <p class="fade-up observe">It also sharpened my eye for hierarchy, spacing and content order. My early drafts were fun but cluttered, and refining them gave Scran consistent, readable layouts that flow far better.</p>
-                <p class="fade-up observe">If I could take it further, I&rsquo;d run user testing with children in the age group, design a landscape layout, and add a dyslexia-friendly font option such as OpenDyslexic. Overall, I&rsquo;m really happy with how Scran turned out.</p>
+                <p class="fade-up observe">Taking it further would mean user testing with children in the age group, a landscape layout, and a dyslexia-friendly font option such as OpenDyslexic. Overall, I&rsquo;m really happy with how Scran turned out.</p>
                 <a class="cs-btn fade-up observe" href="https://jaredrussell.notion.site/Sustainable-Development-Goals-2879a122e2e08058a279f627ccaee203" target="_blank" rel="noopener">Read my notes on Notion<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
         </section>
@@ -1468,7 +1472,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1481,7 +1485,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

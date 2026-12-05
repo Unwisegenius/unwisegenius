@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -567,12 +570,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -655,7 +659,7 @@
                     <div id="contents">
                         <h2 class="cs-sub scramble-heading fade-up observe">Contents</h2>
                         <ul class="cs-contents">
-                            <li class="fade-right observe stagger-1"><a href="#brief"><span class="cs-num">01</span>The Brief</a></li>
+                            <li class="fade-right observe stagger-1"><a href="#brief"><span class="cs-num">01</span>The Brief &amp; Concept</a></li>
                             <li class="fade-right observe stagger-2"><a href="#research"><span class="cs-num">02</span>Researching The Shining</a></li>
                             <li class="fade-right observe stagger-3"><a href="#developing"><span class="cs-num">03</span>Developing the Title Sequence</a></li>
                             <li class="fade-right observe stagger-4"><a href="#sequence"><span class="cs-num">04</span>The Title Sequence</a></li>
@@ -719,8 +723,10 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">We were given the task of refreshing a title sequence, or coming up with a new one, for a show or movie. As it was Halloween at the time, I decided to do The Shining.</p>
-                <p class="fade-up observe">While it does fill you with dread and anxiety, I feel it runs a bit too long and isn&rsquo;t made for a modern audience. My goal was to remake The Shining&rsquo;s title sequence for a younger demographic, while still keeping that sense of dread and fear.</p>
+                <p class="fade-up observe">The task was to refresh a title sequence, or create a new one, for a show or movie. With Halloween around the corner, The Shining was the obvious pick.</p>
+                <p class="fade-up observe">The original fills you with dread and anxiety, but it runs a bit too long and wasn&rsquo;t made for a modern audience.</p>
+                <h3 class="fade-up observe">The concept</h3>
+                <p class="fade-up observe">Remake The Shining&rsquo;s title sequence for a younger audience: cut three minutes down to thirty seconds, hint at the story with frames that foreshadow it, and keep the sense of dread and fear.</p>
             </div>
         </section>
 
@@ -735,9 +741,9 @@
                     </div>
                     <figcaption class="cs-caption">My research on the film&rsquo;s symbolism. The maze and the burial ground became the ideas I wanted the new sequence to hint at.</figcaption>
                 </figure>
-                <p class="fade-up observe">I started by rewatching the movie, which, if you haven&rsquo;t seen it, I highly recommend. I picked up a few things while watching. There is a lot of hidden symbolism in the movie, specifically the Native American imagery. If you didn&rsquo;t know, the hotel the movie is set in was built on a Native American burial ground. The maze acts as a psychological trap and a loss of control, which is what happens to Jack.</p>
-                <p class="fade-up observe">What struck me most was how quickly Jack unravels: about a month of isolation in the Colorado mountains is all it takes. That speed was something I wanted a shorter sequence to capture.</p>
-                <p class="fade-up observe">I also looked at the poster Saul Bass designed for the film, and felt that the movie didn&rsquo;t do anything to match that design, which is just bad cohesion. So I made it a point to design the typography to feel more like Saul Bass&rsquo;s style.</p>
+                <p class="fade-up observe">Research started with a rewatch of the movie (if you haven&rsquo;t seen it, it&rsquo;s highly recommended). A second viewing brings out a lot of hidden symbolism, especially the Native American imagery. If you didn&rsquo;t know, the hotel the movie is set in was built on a Native American burial ground. The maze acts as a psychological trap and a loss of control, which is exactly what happens to Jack.</p>
+                <p class="fade-up observe">What stood out most was how quickly Jack unravels: about a month of isolation in the Colorado mountains is all it takes. A shorter sequence could capture that speed.</p>
+                <p class="fade-up observe">Saul Bass designed the poster for the film, yet the movie itself does nothing to match it, which is just bad cohesion. So the typography in the new sequence had to feel more like Saul Bass&rsquo;s style.</p>
             </div>
         </section>
 
@@ -745,7 +751,7 @@
         <section id="developing" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Developing the Title Sequence</h2>
-                <p class="fade-up observe">Before I show what I&rsquo;ve done, I feel I should remind you what the intro sequence for The Shining is, so please enjoy these next 3 minutes!</p>
+                <p class="fade-up observe">Before the new version, here&rsquo;s a reminder of the original intro sequence for The Shining. Please enjoy these next 3 minutes!</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The original title sequence">
                         <video width="1920" height="1072" playsinline preload="metadata" controls aria-label="The original three-minute title sequence of The Shining">
@@ -757,9 +763,9 @@
                     <figcaption class="cs-caption">The original: three minutes of aerial shots following the car to the hotel. Brilliantly tense, but slow for a younger audience.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">Now that you&rsquo;ve watched it, what do you think? Too long? A bit boring? Filled you with dread? Did the aerial shots scare you? That&rsquo;s okay, that is how everyone I showed it to felt, and we agreed that it should be shorter and have some excitement.</p>
-                <p class="fade-up observe">I showed the original to people in my class and to friends. The general feedback was that it ran too long and felt a little dull.</p>
-                <p class="fade-up observe">So I thought of some ideas to do just that, and decided to cut it down to 30 seconds, as 3 minutes is far too long. I also wanted to foreshadow what happens in the movie, and a great way of doing this was to generate images from frames of the movie. Below is a collage of all the frames that were generated for the project:</p>
+                <p class="fade-up observe">Now that you&rsquo;ve watched it, what do you think? Too long? A bit boring? Filled you with dread? Did the aerial shots scare you? That&rsquo;s okay: everyone who watched it felt the same, and we agreed it should be shorter and have some excitement.</p>
+                <p class="fade-up observe">Classmates and friends watched the original too, and the general feedback was that it ran too long and felt a little dull.</p>
+                <p class="fade-up observe">The fix was to cut it down to 30 seconds, as 3 minutes is far too long, and to foreshadow what happens in the movie. A great way of doing that was to generate images from frames of the film. Below is a collage of every frame generated for the project.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Collage of generated frames">
                         <img src="assets/collageoftheshining.png" width="1391" height="838" alt="Collage of all the generated frames used in the project" loading="lazy" decoding="async">
@@ -776,7 +782,7 @@
                     <figcaption class="cs-caption">The storyboard for the new title sequence, shortened from 3 minutes to 30 seconds.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">I then went on to Premiere Pro and got to work editing and creating a title sequence that would fill you with dread whilst also keeping your attention.</p>
+                <p class="fade-up observe">Then it was over to Premiere Pro, to edit a title sequence that would fill you with dread while also keeping your attention.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The Premiere Pro timeline">
                         <img src="assets/shining-premiere-timeline.png" width="1698" height="1998" alt="The Premiere Pro timeline for my 30-second title sequence" loading="lazy" decoding="async">
@@ -785,9 +791,13 @@
                     <figcaption class="cs-caption">The original&rsquo;s slow pacing, cut down to 30 seconds, still leaves you with a feeling of dread.</figcaption>
                 </figure>
 
+                <h3 class="fade-up observe">Choosing the fonts</h3>
+                <p class="fade-up observe">Looking through a lot of Saul Bass&rsquo;s work, two main typography styles kept coming up. One is rough and cut out, with a hand-made, poster-cut feel. The other is geometric and clean, almost futuristic.</p>
+                <p class="fade-up observe">Those two styles inspired the type for the video. The first version used a serif typeface, but feedback in a class critique was to try something more geometric, because it matched the vibe of the sequence a lot better. The final titles take that advice, leaning into the geometric, futuristic side of Saul Bass&rsquo;s work.</p>
+
                 <h3 class="fade-up observe">Sound</h3>
-                <p class="fade-up observe">I experimented with different songs, but the film&rsquo;s main title theme was still the most effective at filling you with dread. I wanted to add a little something more to it, though.</p>
-                <p class="fade-up observe">Originally, I added bells like the ones in Silent Hill 2, but they didn&rsquo;t really fit the sequence. So I went back to the title theme, picked out the wailing cries in it, and thought it would be scary to bring those in the moment the main title appears.</p>
+                <p class="fade-up observe">Different songs were tried, but the film&rsquo;s main title theme was still the most effective at filling you with dread. It just needed a little something more.</p>
+                <p class="fade-up observe">The first idea was to add bells like the ones in Silent Hill 2, but they didn&rsquo;t really fit the sequence. So it was back to the title theme: the wailing cries in it come in the moment the main title appears, which felt like the scariest way to reveal it.</p>
             </div>
         </section>
 
@@ -814,7 +824,7 @@
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe">The frames in the collage were generated with <strong>Gemini</strong>, using frames from the film as the starting point. I chose which moments to foreshadow and which results to keep.</p>
                 <p class="fade-up observe">Everything else was mine: the research, the idea of cutting three minutes to thirty seconds, and the editing and pacing in Premiere Pro.</p>
-                <p class="fade-up observe">This write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -822,10 +832,10 @@
         <section id="reflection" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I thoroughly enjoyed this project, as I’ve always enjoyed Saul Bass and his title sequences for movies like Casino and Psycho, so I had always wanted to work on a title sequence. Next time, I feel it would be stronger if I did something more physical, like scanning in the frames for the title sequence and drawing on them by hand.</p>
+                <p class="fade-up observe">This project was a real joy. Saul Bass and his title sequences for movies like Casino and Psycho have always been favourites, so making a title sequence was a long time coming. Next time, something more physical would make it stronger, like scanning in the frames and drawing on them by hand.</p>
 
-                <p class="fade-up observe">I learned more about using Premiere Pro, which is a daunting piece of software at first, but once you figure it out, it is similar to After Effects. I would definitely love to work on something like this project again, and I hope to in the future!</p>
-                <p class="fade-up observe">When I showed people the new sequence, they were a little freaked out, which is good! The response was positive too: cutting the running time so heavily kept people&rsquo;s attention.</p>
+                <p class="fade-up observe">Premiere Pro is a daunting piece of software at first, but once you figure it out, it&rsquo;s similar to After Effects, and this project taught me a lot more about it. I&rsquo;d love to work on something like this again, hopefully soon!</p>
+                <p class="fade-up observe">People who watched the new sequence were a little freaked out, which is good! The response was positive too: cutting the running time so heavily kept people&rsquo;s attention.</p>
             </div>
         </section>
 
@@ -982,7 +992,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -995,7 +1005,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

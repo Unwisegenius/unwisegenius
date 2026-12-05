@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with index.html and about.html) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- Three.js dependencies for the 3D brain -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -28,7 +31,7 @@
 
     <!-- If JavaScript is off, show every section instead of leaving them faded out -->
     <noscript>
-        <style>.reveal-section { opacity: 1 !important; transform: none !important; }</style>
+        <style>.reveal-section > * { opacity: 1 !important; transform: none !important; }</style>
     </noscript>
 
     <!-- Contact Page Specific Styling -->
@@ -391,7 +394,7 @@
 
         /* --- REDUCED MOTION: no sliding, nudging or scrambling --- */
         @media (prefers-reduced-motion: reduce) {
-            .reveal-section { opacity: 1 !important; transform: none !important; transition: none !important; }
+            .reveal-section > * { opacity: 1 !important; transform: none !important; transition: none !important; }
             .social-row, .social-row .arrow-icon, .social-row .cv-icon,
             .btn-cancel, .btn-submit { transition: none !important; }
             .social-row:hover .arrow-icon, .social-row:hover .cv-icon,
@@ -510,7 +513,8 @@
     <section id="contact-hero" class="reveal-section visible">
         <div class="hero-copy">
             <h1 class="scramble-heading">Let&rsquo;s Talk!</h1>
-            <p>Whether you&rsquo;re hiring or have a commission, I&rsquo;d love to connect. I aim to deliver creative, tailored work and bring fresh ideas to your team.</p>
+            <p>Whether you&rsquo;re hiring or have a commission, I&rsquo;d love to connect. Expect creative, tailored work and fresh ideas for your team.</p>
+            <p>Currently on an exchange year at Colorado Mesa University (until May 2027), from Ulster University in Belfast.</p>
             <p>Send me a message below, or email me directly at <a href="mailto:hello@unwisegenius.com" class="hero-email">hello@unwisegenius.com</a>.</p>
             <p class="callout">Let&rsquo;s create something great!</p>
         </div>
@@ -700,7 +704,9 @@
                         obs.unobserve(entry.target);
                     }
                 });
-            }, { threshold: 0.15 });
+            // threshold 0 + a bottom margin: the content starts fading in just BEFORE the section
+            // reaches the screen, so you never scroll onto an empty band (the Socials block used to stay hidden)
+            }, { threshold: 0, rootMargin: "0px 0px 20% 0px" });
 
             document.querySelectorAll(".reveal-section:not(.visible)").forEach(sec => observer.observe(sec));
         } else {

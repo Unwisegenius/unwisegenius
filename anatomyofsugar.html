@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -772,12 +775,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -919,13 +923,13 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">I was given the task of creating a catalogue with the goal of selling a set of 30 or more products of my choosing. I chose sweets because of their unique packaging and their different categories (chocolates, peanuts, gummies and more).</p>
+                <p class="fade-up observe">The task was to create a catalogue that sells a set of 30 or more products of my choosing. Sweets won out because of their unique packaging and their different categories (chocolates, peanuts, gummies and more).</p>
 
                 <h3 class="fade-up observe">The concept</h3>
                 <p class="fade-up observe">This project was all about layout. Some people think of <a href="https://en.wikipedia.org/wiki/Massimo_Vignelli" target="_blank" rel="noopener" class="cs-inline-link">Massimo Vignelli<span class="sr-only"> (opens in a new tab)</span></a> when they think of layout; I think of Saul Bass, for the dramatic, organised chaos of his designs. It felt fun and engaging to borrow his different poster styles and use them to sell sweets.</p>
                 <p class="fade-up observe">The title was inspired by the films Saul Bass worked on, such as <a href="https://www.google.com/search?kgmid=%2Fm%2F015d7j&amp;q=The+Man+with+the+Golden+Arm" target="_blank" rel="noopener" class="cs-inline-link">The Man with the Golden Arm<span class="sr-only"> (opens in a new tab)</span></a> and The Age of Innocence. Of the titles I tried in that spirit, The Anatomy of Sugar was the one that worked best.</p>
 
-                <p class="fade-up observe">I also coded a shop website for the catalogue, which has <a href="#shop" class="cs-inline-link">its own section below</a>.</p>
+                <p class="fade-up observe">The catalogue also has a coded shop website, which has <a href="#shop" class="cs-inline-link">its own section below</a>.</p>
                 <a href="https://unwisegenius.com/catalogue.html" target="_blank" rel="noopener" class="cyber-btn fade-up observe">
                     <span>Open the catalogue shop website</span>
                     <span class="arrow" aria-hidden="true">&nearr;</span><span class="sr-only"> (opens in a new tab)</span>
@@ -937,7 +941,7 @@
         <section id="photoshoot" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Photoshoot</h2>
-                <p class="fade-up observe">To start the project, I needed photos of the sweets, so off to City Market I went, where I bought $90 worth of them. I should note these photos were taken three weeks after I moved to Colorado for my year abroad, so that was definitely not the welcome I was expecting&hellip;</p>
+                <p class="fade-up observe">The project needed photos of the sweets, so it was off to City Market for $90 worth of them. Worth noting: these photos were taken three weeks after moving to Colorado for my year abroad, so that was definitely not the welcome I was expecting&hellip;</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Sweets on a checkout counter">
                         <img src="assets/sweetsonacheckout.png" width="1920" height="1080" alt="Dozens of packets of sweets piled on a supermarket checkout counter" loading="lazy" decoding="async">
@@ -946,7 +950,7 @@
                     <figcaption class="cs-caption">My $90 haul at the City Market checkout. Every sweet in the catalogue started here, photographed so the packaging could be reproduced accurately.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">I then took a bunch of photos of the different packaging so I could get the highest quality when generating images using Gemini.</p>
+                <p class="fade-up observe">Next came a bunch of photos of the different packaging, to get the highest quality possible when generating images with Gemini.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="Video of the sweets">
                         <video src="assets/videoofsweets.mp4#t=0.1" width="1920" height="1080" muted loop playsinline preload="metadata" controls aria-label="Video of the sweets and their packaging, filmed as reference for image generation"></video>
@@ -961,7 +965,7 @@
         <section id="designing" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Designing the Catalogue</h2>
-                <p class="fade-up observe">I then went into InDesign to create parent pages with multiple layouts for the catalogue. I kept in mind that the main objective was to sell the products, so there was a real focus on the imagery, with the text and other assets used to support it and act as a foundation for selling each product.</p>
+                <p class="fade-up observe">Then, in InDesign, came parent pages with multiple layouts for the catalogue. The main objective was always to sell the products, so there was a real focus on the imagery, with the text and other assets used to support it and act as a foundation for selling each product.</p>
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="Two item parent page layout">
@@ -985,7 +989,7 @@
         <section id="imagery" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Generating the Imagery</h2>
-                <p class="fade-up observe">With Gemini, I generated a lot of images of these sweets in different Saul Bass styles. Each category was inspired by his work, so, for example, the peanuts were inspired by his poster for The Shining.</p>
+                <p class="fade-up observe">Gemini generated a lot of images of these sweets in different Saul Bass styles. Each category was inspired by his work, so, for example, the peanuts were inspired by his poster for The Shining.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The Shining inspired peanuts">
                         <img src="assets/theshiningpeanutsinspiration.png" width="1298" height="590" alt="Peanut packets illustrated in the style of Saul Bass&rsquo;s poster for The Shining" loading="lazy" decoding="async">
@@ -1000,7 +1004,7 @@
                         <img src="assets/sugar-moodboard.png" width="4899" height="1623" alt="My mood board: Saul Bass posters and logos, including Vertigo, Spartacus and Bonjour Tristesse, beside newer posters in his style" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
-                    <figcaption class="cs-caption">Before generating anything, I was looking for a look that captured the drama of Saul Bass&rsquo;s design: dark, moody and rough-edged.</figcaption>
+                    <figcaption class="cs-caption">Before generating anything, the goal was a look that captured the drama of Saul Bass&rsquo;s design: dark, moody and rough-edged.</figcaption>
                 </figure>
 
                 <figure class="cs-fig cs-pair fade-up observe">
@@ -1017,10 +1021,10 @@
                     <figcaption class="cs-caption">Saul Bass&rsquo;s poster designs were my starting point. Here, his poster for Exodus sits beside my cookies image, which puts a fun twist on it: the arms fight over the cookies instead of a rifle. Poster: Saul Bass, Exodus (1960).</figcaption>
                 </figure>
 
-                <p class="fade-up observe">This process took a fair bit of time. I&rsquo;d say around 4 days of solid generation and editing to get each image colour corrected, with the correct packaging and details, and in the Saul Bass style I was going for. I was pleased with the results, even if I disagree with using AI to create art. Within a student deadline, I wouldn&rsquo;t have had time to build sets and shoot so many images by hand, and AI is what made the catalogue possible in the time I had.</p>
+                <p class="fade-up observe">This process took a fair bit of time: around 4 days of solid generation and editing to get each image colour corrected, with the correct packaging and details, and in the right Saul Bass style. The results are pleasing, even though I disagree with using AI to create art. Within a student deadline, there was no time to build sets and shoot so many images by hand, and AI is what made the catalogue possible in the time available.</p>
 
                 <h3 class="fade-up observe">The Twizzlers spread: one deliberate break</h3>
-                <p class="fade-up observe">Take this spread of the Twizzlers. Making the halftone texture, the explosive shape and each hand-drawn Twizzler would have taken me hours, whereas with Gemini it took less than an hour and stayed consistent with the Roy Lichtenstein pop art style. I thought it would be fun to have the Twizzlers be their own advertisement in the catalogue, as I only bought one liquorice product. It is the one spread that steps outside the Saul Bass style on purpose: an advert inside the catalogue, so it is allowed to look like something else.</p>
+                <p class="fade-up observe">Take this spread of the Twizzlers. Making the halftone texture, the explosive shape and each hand-drawn Twizzler would have taken hours by hand, whereas with Gemini it took less than an hour and stayed consistent with the Roy Lichtenstein pop art style. Giving the Twizzlers their own advertisement in the catalogue felt like fun, as they were the only liquorice product in the haul. It is the one spread that steps outside the Saul Bass style on purpose: an advert inside the catalogue, so it is allowed to look like something else.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Twizzlers pop art spread">
                         <img src="assets/twizzlersspread.png" width="2154" height="1396" alt="A pop art spread of Twizzlers with halftone dots and an explosive burst shape" loading="lazy" decoding="async">
@@ -1030,7 +1034,7 @@
                 </figure>
 
                 <h3 class="fade-up observe">So is AI okay to use?</h3>
-                <p class="fade-up observe">It isn&rsquo;t a job stealer for designers; it&rsquo;s a tool. I feel this project supports that claim, because I still had to do so much work for it to look good. To prove the point, here is an example of the first prompt result compared with the final image once I had put my input in.</p>
+                <p class="fade-up observe">It isn&rsquo;t a job stealer for designers; it&rsquo;s a tool. This project supports that claim, because so much work still went into making it look good. To prove the point, here is the first prompt result compared with the final image after my edits.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Before and after my input">
                         <img src="assets/before%26aftermyinput.png" width="853" height="693" alt="Gemini&rsquo;s first generated image beside the final edited version used in the catalogue" loading="lazy" decoding="async">
@@ -1045,7 +1049,7 @@
         <section id="catalogue" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The (Digital) Catalogue</h2>
-                <p class="fade-up observe">It wouldn&rsquo;t be right to go without showing the final product. I&rsquo;ve coded the PDF of The Anatomy of Sugar to be interactive on this page, so you can flip through each page. If you want to print and cut it out yourself for a coffee table read, you&rsquo;re more than welcome to download the PDF too!</p>
+                <p class="fade-up observe">It wouldn&rsquo;t be right to go without showing the final product. The PDF of The Anatomy of Sugar is coded to be interactive on this page, so you can flip through each page. If you want to print and cut it out yourself for a coffee table read, you&rsquo;re more than welcome to download the PDF too!</p>
 
                 <div class="cs-book-stage fade-up observe" id="book-stage">
                     <div class="cs-book" id="book" tabindex="0" role="group" aria-label="Flippable catalogue booklet" data-pdf="assets/theanatomyofsugar.pdf">
@@ -1094,8 +1098,8 @@
         <section id="shop" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Shop Website</h2>
-                <p class="fade-up observe">Alongside the catalogue, I coded a separate shop website with category and product pages, so the sweets can be browsed like an online store.</p>
-                <p class="fade-up observe">I built the shop site in HTML and CSS, using Visual Studio Code. Because of the time limit on the project, I had help from Gemini with the code, mainly the responsive layout. Designing for mobile mattered, because many people would reach the site on a phone by scanning the QR codes in the catalogue.</p>
+                <p class="fade-up observe">Alongside the catalogue sits a separate, hand-coded shop website with category and product pages, so the sweets can be browsed like an online store.</p>
+                <p class="fade-up observe">The shop site is built in HTML and CSS, using Visual Studio Code. Because of the time limit on the project, Gemini helped with the code, mainly the responsive layout. Designing for mobile mattered, because many people would reach the site on a phone by scanning the QR codes in the catalogue.</p>
 
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe">
@@ -1136,9 +1140,9 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>Where AI was used:</strong> Gemini generated the Saul Bass-style imagery for each sweet, using my own photos and video of the packaging as reference. Gemini also generated the hero product shot and the &ldquo;In print&rdquo; mockup of the catalogue, and helped me code the shop website, mainly its responsive layout for phones.</p>
-                <p class="fade-up observe"><strong>What I did by hand:</strong> I took all the reference photography, designed the catalogue&rsquo;s parent pages and layouts in InDesign, and edited every generated image in Photoshop, correcting the colours, fixing packaging details and pushing each one closer to the style. That took around 4 days of generating and editing. I also wrote all the product descriptions in the catalogue and on the shop site myself.</p>
+                <p class="fade-up observe"><strong>What was done by hand:</strong> all the reference photography, the catalogue&rsquo;s parent pages and layouts in InDesign, and the editing of every generated image in Photoshop, correcting the colours, fixing packaging details and pushing each one closer to the style. That took around 4 days of generating and editing. Every product description in the catalogue and on the shop site is my own writing too.</p>
                 <p class="fade-up observe"><strong>Why:</strong> Building physical sets for 30+ products wasn&rsquo;t possible within the deadline. The before-and-after above shows how far the final images moved from Gemini&rsquo;s first results.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1146,8 +1150,8 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I&rsquo;m pleased with the end result of this project. If I were to develop it further, I would include more sweets from different countries and different types of sweets. I really would have liked to do a liquorice section, and to take inspiration from Saul Bass&rsquo;s title sequences for movies such as Casino and Goodfellas.</p>
-                <p class="fade-up observe">This project helped develop my skills in InDesign, where I learned how to create parent pages and follow an established baseline grid. In Photoshop, I learned more about image and colour correction. And finally, with image generation as a whole, I feel more confident in getting what I want from a single prompt.</p>
+                <p class="fade-up observe">I&rsquo;m pleased with the end result. Developing it further would mean more sweets from different countries and more types of sweets, a liquorice section, and taking inspiration from Saul Bass&rsquo;s title sequences for movies such as Casino and Goodfellas.</p>
+                <p class="fade-up observe">This project developed my skills in InDesign: creating parent pages and following an established baseline grid. Photoshop taught me more about image and colour correction. And with image generation as a whole, getting what I want from a single prompt now comes with a lot more confidence.</p>
             </div>
         </section>
 
@@ -1297,7 +1301,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1310,7 +1314,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

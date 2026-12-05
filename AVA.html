@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -564,12 +567,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -1156,14 +1160,14 @@
         <section id="idea" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Idea</h2>
-                <p class="fade-up observe">In class we did an &ldquo;alogical connection&rdquo; exercise, linking two things that have no logical reason to go together. I paired doctors with blogs and came up with an app that lets doctors dictate quick notes by voice. It would have worked, but it felt safe. I wanted something more experimental, something that could make everyone&rsquo;s day easier, not just doctors&rsquo;.</p>
-                <p class="fade-up observe">So I landed on an AI assistant that lives on your watch. You speak to it, it helps you on the go, and it syncs with your phone in the background. Say &ldquo;set a reminder at 18:00 to take the bins out&rdquo;, and it answers you on your wrist while updating your phone.</p>
+                <p class="fade-up observe">In class we did an &ldquo;alogical connection&rdquo; exercise, linking two things that have no logical reason to go together. Pairing doctors with blogs led to an app that lets doctors dictate quick notes by voice. It would have worked, but it felt safe. The goal was something more experimental, something that could make everyone&rsquo;s day easier, not just doctors&rsquo;.</p>
+                <p class="fade-up observe">That led to an AI assistant that lives on your watch. You speak to it, it helps you on the go, and it syncs with your phone in the background. Say &ldquo;set a reminder at 18:00 to take the bins out&rdquo;, and it answers you on your wrist while updating your phone.</p>
                 <h3 class="fade-up observe">Why it matters</h3>
                 <p class="fade-up observe">Most smartwatch apps are built for a single category, like fitness, music or messaging. AVA fills that gap by bringing them together in one assistant that shows information in an accessible, glanceable way. A smartwatch is a tiny screen you only glance at, so if the content isn&rsquo;t readable and immediate, it fails at the one job a watch does best: helping you in the moment.</p>
             
                 <h3 class="fade-up observe">Finding a name</h3>
-                <p class="fade-up observe">I wanted a name with personality, like Iron Man&rsquo;s J.A.R.V.I.S. (Just A Rather Very Intelligent System), which is both a name and an acronym. I wrote out a list, including Eve (Enhanced Virtual Entity), Milo (Machine Intelligence for Life Optimisation) and Mira (Machine Intelligence for Responsive Assistance).</p>
-                <p class="fade-up observe">Milo was a close second, but I chose <strong>AVA, Adaptive Virtual Assistant</strong>. It&rsquo;s simple, and the acronym describes exactly what I wanted the app to be.</p>
+                <p class="fade-up observe">The name needed personality, like Iron Man&rsquo;s J.A.R.V.I.S. (Just A Rather Very Intelligent System), which is both a name and an acronym. The shortlist included Eve (Enhanced Virtual Entity), Milo (Machine Intelligence for Life Optimisation) and Mira (Machine Intelligence for Responsive Assistance).</p>
+                <p class="fade-up observe">Milo was a close second, but the winner was <strong>AVA, Adaptive Virtual Assistant</strong>. It&rsquo;s simple, and the acronym describes exactly what the app should be.</p>
             </div>
         </section>
 
@@ -1171,8 +1175,8 @@
        <section id="research" class="cs-band cs-band--white">
         <div class="cs-wrap">
             <h2 class="scramble-heading fade-up observe">The Research</h2>
-            <p class="fade-up observe">Smartwatch apps weren&rsquo;t something I knew well, so I started by browsing them on Pinterest. My first thought was: why is everything in dark mode? Using brighter colours could help AVA stand out.</p>
-            <p class="fade-up observe">I then looked at the apps on my own Apple Watch SE and picked three from different categories to analyse:</p>
+            <p class="fade-up observe">Smartwatch apps weren&rsquo;t familiar territory, so research started with browsing them on Pinterest. My first thought was: why is everything in dark mode? Using brighter colours could help AVA stand out.</p>
+            <p class="fade-up observe">Next came the apps on my own Apple Watch SE, with three picked from different categories to analyse:</p>
             <div class="cs-cols fade-up observe">
                 <div>
                     <h3>Workout (health)</h3>
@@ -1211,8 +1215,8 @@
         <section id="ideation" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Sketching AVA</h2>
-                <p class="fade-up observe">I sketched my first wireframes on the watch templates we were given in class. I was inspired by the swirling background of the card game Balatro and wanted something fluid, almost liquid.</p>
-                <p class="fade-up observe">The sketches show AVA as a liquid ball that moves through states: idle, then listening when it hears its name, then thinking, then a tick when it completes an action, like turning off a light. I also sketched a prompt suggestions list, so users get ideas of what to ask, and a watch face to give the set of screens some visual harmony.</p>
+                <p class="fade-up observe">The first wireframes were sketched on the watch templates we were given in class. The inspiration was the swirling background of the card game Balatro: something fluid, almost liquid.</p>
+                <p class="fade-up observe">The sketches show AVA as a liquid ball that moves through states: idle, then listening when it hears its name, then thinking, then a tick when it completes an action, like turning off a light. There&rsquo;s also a prompt suggestions list, so users get ideas of what to ask, and a watch face to give the set of screens some visual harmony.</p>
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe">
                         <div class="cs-media tilt-card" data-label="Early AVA concept sketches">
@@ -1237,14 +1241,14 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Identity</h2>
                 <h3 class="fade-up observe">Inspired by the brain</h3>
-                <p class="fade-up observe">I wanted AVA to feel alive, so I started thinking about thinking itself. Our emotions come from neurochemicals, the chemical messengers in the brain, and the idea of chemicals mixing and flowing fascinated me. It became the basis of the whole look.</p>
+                <p class="fade-up observe">AVA had to feel alive, which meant thinking about thinking itself. Our emotions come from neurochemicals, the chemical messengers in the brain, and the idea of chemicals mixing and flowing fascinated me. It became the basis of the whole look.</p>
                 <h3 class="fade-up observe">Colour</h3>
-                <p class="fade-up observe">I linked each colour to a brain chemical and its emotion, and gave each screen its own state: blue for idle, because it&rsquo;s calming, and orange for thinking, because it&rsquo;s creative. I kept the palette mature and slightly dark, with no neon, and checked every colour contrasted well against white so it stayed readable on a tiny screen.</p>
+                <p class="fade-up observe">Each colour links to a brain chemical and its emotion, and each screen has its own state: blue for idle, because it&rsquo;s calming, and orange for thinking, because it&rsquo;s creative. The palette stays mature and slightly dark, with no neon, and every colour was checked for contrast against white so it stays readable on a tiny screen.</p>
                 <h3 class="fade-up observe">Typeface</h3>
-                <p class="fade-up observe">A small screen needs type that&rsquo;s big, bold and clean. I chose Helvetica Neue LT Pro Black 93 for headings, and Helvetica Neue Bold for body text to keep it in the same family.</p>
+                <p class="fade-up observe">A small screen needs type that&rsquo;s big, bold and clean. Helvetica Neue LT Pro Black 93 handles the headings, and Helvetica Neue Bold for body text to keep it in the same family.</p>
                 <h3 class="fade-up observe">The swirl</h3>
-                <p class="fade-up observe">Balatro&rsquo;s background isn&rsquo;t animated in After Effects: it&rsquo;s a shader, written in code. I found an open-source version of the effect on Shadertoy, but with three weeks I didn&rsquo;t have time to learn shader programming. So I used ChatGPT to convert it to JavaScript and recolour it in AVA&rsquo;s blue and white, then ran it locally in VS Code and kept tinkering with the code by hand. I gave it a grey background, made it less pixelated and removed the CRT filter, so it became my own liquid effect rather than a copy of Balatro.</p>
-                <p class="fade-up observe">Contained in a circle with the time above, it felt alive but mature, instead of crazy and sporadic. For the thinking state, I made the swirl spin three times faster.</p>
+                <p class="fade-up observe">Balatro&rsquo;s background isn&rsquo;t animated in After Effects: it&rsquo;s a shader, written in code. There&rsquo;s an open-source version of the effect on Shadertoy, but three weeks wasn&rsquo;t enough time to learn shader programming. So ChatGPT converted it to JavaScript and recoloured it in AVA&rsquo;s blue and white, and from there it ran locally in VS Code, where I kept tinkering with the code by hand. A grey background, less pixelation and no CRT filter turned it into my own liquid effect rather than a copy of Balatro.</p>
+                <p class="fade-up observe">Contained in a circle with the time above, it felt alive but mature, instead of crazy and sporadic. For the thinking state, the swirl spins three times faster.</p>
             </div>
         </section>
 
@@ -1255,14 +1259,14 @@
                 <p class="fade-up observe">The swirl is the centre of AVA&rsquo;s identity, and it only makes sense when it moves. At idle it turns slowly; in the thinking state it spins three times faster.</p>
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe">
-                        <div class="cs-media tilt-card" data-label="The idle swirl">
+                        <div class="cs-media" data-label="The idle swirl">
                             <video src="assets/ava-swirl-idle.mp4#t=0.1" width="1172" height="1416" muted loop playsinline preload="metadata" controls aria-label="AVA&rsquo;s idle screen on a watch: the blue and white swirl turning slowly"></video>
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption">The slow movement shows AVA&rsquo;s idle but aware state.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-1">
-                        <div class="cs-media tilt-card" data-label="The thinking swirl">
+                        <div class="cs-media" data-label="The thinking swirl">
                             <video src="assets/ava-swirl-thinking.mp4#t=0.1" width="1172" height="1416" muted loop playsinline preload="metadata" controls aria-label="AVA&rsquo;s thinking screen on a watch: the swirl spinning three times faster"></video>
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
@@ -1276,7 +1280,7 @@
         <section id="feedback" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Feedback &amp; Critique</h2>
-                <p class="fade-up observe">Early feedback from my lecturer, Kyle, was that content matters: I needed to show what happens after you ask. If you ask AVA for directions, it should show you the directions. So I designed more screens, each showing a real prompt and its answer: directions and a map, home settings, a Google search and a built-in Spotify player.</p>
+                <p class="fade-up observe">Early feedback from my lecturer, Kyle, was that content matters: the design had to show what happens after you ask. If you ask AVA for directions, it should show you the directions. So more screens followed, each showing a real prompt and its answer: directions and a map, home settings, a Google search and a built-in Spotify player.</p>
                 <p class="fade-up observe">The class critique was tough, but fair. The main points were:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Contrast:</strong> the swirl behind some screens hurt legibility, and a solid background would work better.</li>
@@ -1284,7 +1288,7 @@
                     <li><strong>Details:</strong> make the listening state smaller, and left-align the long block of text in the search answer.</li>
                     <li><strong>The map:</strong> make it simpler, more like a compass showing the major points and your location.</li>
                 </ul>
-                <p class="fade-up observe">I made the prompt bars smaller with slimmer icons beside the labels, and switched several screens to lighter, solid backgrounds. Even I could barely read some of them when they were pinned up on the board. Looking back, the swirl works better used less: it leaves a stronger impression that way.</p>
+                <p class="fade-up observe">The prompt bars got smaller, with slimmer icons beside the labels, and several screens switched to lighter, solid backgrounds. Pinned up on the board, some of them were barely readable, even to me. Looking back, the swirl works better used less: it leaves a stronger impression that way.</p>
 
                 <h3 class="fade-up observe">Before and after</h3>
                 <div class="cs-split cs-compare">
@@ -1310,13 +1314,13 @@
         <section id="redevelopment" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Redevelopment</h2>
-                <p class="fade-up observe">After finishing, I came back to AVA with more experience and time. Looking at it again, its features (listening, directions, Spotify, home and search) were all competing with each other. An assistant needs one main job, so I designed the app around a single, everyday scenario: <strong>&ldquo;I&rsquo;m running late and I&rsquo;m driving. I need help without pulling my phone out.&rdquo;</strong></p>
+                <p class="fade-up observe">After the module ended, AVA got a second look with more experience and time. Its features (listening, directions, Spotify, home and search) were all competing with each other. An assistant needs one main job, so the redesign centres on a single, everyday scenario: <strong>&ldquo;I&rsquo;m running late and I&rsquo;m driving. I need help without pulling my phone out.&rdquo;</strong></p>
                 <ul class="cs-flow fade-up observe">
                     <li><span class="you">&ldquo;Hey AVA, I&rsquo;m running late. What&rsquo;s on my schedule today?&rdquo;</span>AVA shows your schedule: a meeting at 12pm with your boss, picking up Jedidiah from school at 4pm, and your dry cleaning at 4:30pm.</li>
                     <li><span class="you">&ldquo;Thanks AVA. Could you message my dad and ask if he&rsquo;s free next Sunday at 12?&rdquo;</span>&ldquo;Sure! Message sent.&rdquo;</li>
                     <li><span class="you">&ldquo;Could you play my driving playlist?&rdquo;</span>&ldquo;Okay!&rdquo; and the built-in Spotify opens.</li>
                 </ul>
-                <p class="fade-up observe">I sketched the flow, built it on its own page in Figma and prototyped it. I also redesigned the Spotify screen with more of a Spotify DJ feel, where AVA talks to you about what&rsquo;s playing, and checked that the time sits in exactly the same position on every screen, so the app feels real.</p>
+                <p class="fade-up observe">The flow was sketched, built on its own page in Figma and prototyped. The Spotify screen was redesigned with more of a Spotify DJ feel, where AVA talks to you about what&rsquo;s playing, and the time now sits in exactly the same position on every screen, so the app feels real.</p>
             </div>
         </section>
 
@@ -1331,7 +1335,7 @@
                     </div>
                     <figcaption class="cs-caption">The AVA prototype: running late and driving. Tap the watch to move through the flow.</figcaption>
                 </figure>
-                <p class="fade-up observe">Altogether, I delivered 11 unique screens plus their variants, a style guide and a set of high-quality mockups. The app feels cohesive, the type is bold and legible, and the system supports real scenarios like navigation, scheduling, messaging and music.</p>
+                <p class="fade-up observe">Altogether, the project delivered 11 unique screens plus their variants, a style guide and a set of high-quality mockups. The app feels cohesive, the type is bold and legible, and the system supports real scenarios like navigation, scheduling, messaging and music.</p>
                 <h3 class="fade-up observe">The style guide</h3>
                 <p class="fade-up observe">The style guide pulls together AVA&rsquo;s colours, typography, iconography and general branding.</p>
                 <figure class="cs-fig fade-up observe" data-optional>
@@ -1342,7 +1346,7 @@
                     <figcaption class="cs-caption">AVA&rsquo;s style guide: colours, typography, iconography and branding, with each colour tied to a brain chemical and the emotion it stands for.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">High-quality mockups</h3>
-                <p class="fade-up observe">For the mockups, I took inspiration from how Apple showcases the Apple Watch on its online store, and made it my own.</p>
+                <p class="fade-up observe">The mockups take their cue from how Apple showcases the Apple Watch on its online store, with my own twist.</p>
                 <!-- One mockup per row (was two), so the text inside each mockup is large enough to read -->
                 <div class="cs-grid cs-gallery">
                     <figure class="fade-up observe">
@@ -1395,10 +1399,10 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> for the swirl. I found an open-source version of Balatro&rsquo;s background shader on Shadertoy, and ChatGPT converted it to JavaScript and recoloured it in AVA&rsquo;s blue and white.</p>
-                <p class="fade-up observe"><strong>What I did by hand:</strong> I kept editing that code myself in VS Code, adding the grey background, reducing the pixelation, removing the CRT filter and making the swirl spin three times faster for the thinking state. The research, sketches, identity, screens, style guide and prototype are my own work, designed in Figma.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> for the swirl. ChatGPT converted an open-source version of Balatro&rsquo;s background shader, found on Shadertoy, to JavaScript and recoloured it in AVA&rsquo;s blue and white.</p>
+                <p class="fade-up observe"><strong>What was done by hand:</strong> editing that code in VS Code, adding the grey background, reducing the pixelation, removing the CRT filter and making the swirl spin three times faster for the thinking state. The research, sketches, identity, screens, style guide and prototype are my own work, designed in Figma.</p>
                 <p class="fade-up observe"><strong>Worth separating:</strong> AVA itself is an AI assistant, but that&rsquo;s the concept of the app, not a tool I used to design it.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1406,9 +1410,9 @@
         <section id="reflection" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I&rsquo;m really happy with how AVA turned out, and proud of how much I pushed myself. Time was the biggest challenge: three weeks isn&rsquo;t long for a watch app, especially with an idea as ambitious as mine. A simpler idea would have been easier, but I believed in this one and wanted to stay true to it. With two more weeks, I&rsquo;d have added more motion, like the way Apple&rsquo;s product pages move as you scroll.</p>
-                <p class="fade-up observe">The critique was hard to hear at the time, but it made the app more accessible, and it taught me that all feedback is good feedback, whether you like it or not. AVA also shaped how I design: I now put accessibility ahead of aesthetics, and treat motion as a tool that supports usability rather than competing with it. Next time, I&rsquo;d define the core user journey earlier and validate it with user testing.</p>
-                <p class="fade-up observe">I also loved coding again. Working through the swirl in VS Code got me excited to build this very portfolio website.</p>
+                <p class="fade-up observe">AVA turned out really well, and this project pushed me hard. Time was the biggest challenge: three weeks isn&rsquo;t long for a watch app, especially with an idea this ambitious. A simpler idea would have been easier, but this one was worth staying true to. Two more weeks would have meant more motion, like the way Apple&rsquo;s product pages move as you scroll.</p>
+                <p class="fade-up observe">The critique was hard to hear at the time, but it made the app more accessible, and it taught me that all feedback is good feedback, whether you like it or not. AVA also shaped how I design: accessibility now comes ahead of aesthetics, and motion is a tool that supports usability rather than competing with it. Next time, the core user journey should be defined earlier and validated with user testing.</p>
+                <p class="fade-up observe">It was great to be coding again, too. Working through the swirl in VS Code got me excited to build this very portfolio website.</p>
                 <a class="cs-btn fade-up observe" href="https://jaredrussell.notion.site/Smartwatch-App-2799a122e2e0807484c8ce26bc51fd6e" target="_blank" rel="noopener">Read my notes on Notion<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
         </section>
@@ -1577,7 +1581,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1590,7 +1594,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

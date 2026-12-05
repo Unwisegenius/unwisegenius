@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -565,12 +568,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -1231,7 +1235,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link">none</a>.</p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">writing checks only</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -1245,6 +1249,8 @@
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
                 <p class="fade-up observe">In groups, we had to research a chosen topic and present it to the class. Ours was the Pioneers of Web Design.</p>
                 <p class="fade-up observe">The research had to become a clear, engaging slide deck that felt cohesive from start to finish, and we had a strict limit of five minutes to present it.</p>
+                <h3 class="fade-up observe">The concept</h3>
+                <p class="fade-up observe">Let the design tell part of the history: one deck styled like a classic macOS desktop, with each of us researching and designing our own era of web design inside it.</p>
             </div>
         </section>
 
@@ -1283,7 +1289,7 @@
                     <li><strong>Jared Russell (me):</strong> research and slides on design in apps, plus organising the group and proposing the visual direction.</li>
                 </ul>
                 <h3 class="fade-up observe">Keeping us organised</h3>
-                <p class="fade-up observe">I offered to take on the coordination role. I set up a Miro board for shared research, a Google Slides document for us all to work in, and a Slack group chat to talk, share tasks and keep everything clear and consistent. It meant we could each work on our own parts while staying aligned.</p>
+                <p class="fade-up observe">Taking on the coordination role meant setting up a Miro board for shared research, a Google Slides document for us all to work in, and a Slack group chat to talk, share tasks and keep everything clear and consistent. That way, we could each work on our own parts while staying aligned.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Our Slack group chat">
                         <img src="assets/text.png" width="2268" height="1476" style="--r: 2268 / 1476" alt="Our Slack group chat, where I shared the Notion notes, the Miro research board and the Google Slides document" loading="lazy" decoding="async">
@@ -1334,7 +1340,7 @@
         <section id="direction" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Visual Direction</h2>
-                <p class="fade-up observe">I suggested a classic macOS-inspired design, referencing early operating systems to reinforce the historical side of the project. We talked it through and agreed on it as a group, and everyone then built their slides in that style.</p>
+                <p class="fade-up observe">My suggestion was a classic macOS-inspired design, referencing early operating systems to reinforce the historical side of the project. We talked it through and agreed on it as a group, and everyone then built their slides in that style.</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>The interface:</strong> each slide borrows the look of a classic Mac desktop, so the presentation feels like a piece of the history it talks about.</li>
                     <li><strong>The typeface:</strong> we chose EB Garamond together, for its link to early Apple marketing and because it reads well on a projector.</li>
@@ -1378,8 +1384,8 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>No AI was used on this project</strong>, by me or the rest of the group. The research, the slides, the classic Mac visual direction and the talk itself were all our own work.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>No AI was used to make the talk</strong>, by me or the rest of the group. The research, the slides, the classic Mac visual direction and the talk itself were all our own work.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1387,8 +1393,8 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I was really proud of this project once it was done, and of the team behind it. It showed me I could help lead a group collaboratively, balance my design ideas with everyone else&rsquo;s, and communicate information clearly.</p>
-                <p class="fade-up observe">It taught me the importance of hierarchy, pacing and restraint, both in presenting and in design. I learned to refine content early, pace my delivery and focus on design that supports clarity and the story being told.</p>
+                <p class="fade-up observe">Once it was done, I was really proud of this project and the team behind it. It showed me I could help lead a group collaboratively, balance my design ideas with everyone else&rsquo;s, and communicate information clearly.</p>
+                <p class="fade-up observe">It taught me the importance of hierarchy, pacing and restraint, both in presenting and in design. The lessons: refine content early, pace the delivery and focus on design that supports clarity and the story being told.</p>
                 <a class="cs-btn fade-up observe" href="https://jaredrussell.notion.site/Group-Project-My-Work-1229a122e2e080e0aa00ec8a2174b3df" target="_blank" rel="noopener">Read my notes on Notion<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
         </section>
@@ -1557,7 +1563,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1570,7 +1576,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

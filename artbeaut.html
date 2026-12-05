@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -533,12 +536,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -942,7 +946,7 @@
         <section id="summary" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Summary of Project</h2>
-                <p class="fade-up observe stagger-1">Art Beaut is a variable display typeface I designed for my Advanced Typography class: 256 characters drawn with an art deco inline and a 3D extrusion, with two variable axes, Weight and Oblique. It&rsquo;s free to download, and you can try it out live at the top of this page.</p>
+                <p class="fade-up observe stagger-1">Art Beaut is a variable display typeface designed for my Advanced Typography class: 256 characters drawn with an art deco inline and a 3D extrusion, with two variable axes, Weight and Oblique. It&rsquo;s free to download, and you can try it out live at the top of this page.</p>
 
                 <div class="cs-duo">
                     <div id="contents">
@@ -1010,7 +1014,7 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">This was a project for my Advanced Typography class at Colorado Mesa University, where I designed a variable display typeface. I had to create all 256 characters on the Mac Roman checklist, and include two variable sliders that could be adjusted in Illustrator.</p>
+                <p class="fade-up observe">This was a project for my Advanced Typography class at Colorado Mesa University: design a variable display typeface. It had to cover all 256 characters on the Mac Roman checklist, and include two variable sliders that could be adjusted in Illustrator.</p>
                 <!-- TODO (optional): one line on what "Mac Roman" and "variable" mean, for a reader who isn't a type designer -->
             </div>
         </section>
@@ -1021,7 +1025,7 @@
                 <h2 class="scramble-heading fade-up observe">The Concept</h2>
                 <p class="fade-up observe">My response was Art Beaut: an art deco display face, with an inline running through every letter and a 3D extrusion that gives it depth. Because the letters are built from simple geometric shapes, they can grow heavier and lean without falling apart, so its two variable axes are Weight and Oblique.</p>
                 <h3 class="fade-up observe">Inspiration</h3>
-                <p class="fade-up observe">I was inspired by the way art deco typefaces are used on posters and book covers. I particularly loved the ones with an inline and a 3D element to the letters, and that combination became the starting point for mine.</p>
+                <p class="fade-up observe">The inspiration was the way art deco typefaces are used on posters and book covers, especially the ones with an inline and a 3D element to the letters, and that combination became the starting point for mine.</p>
 
                 <div class="cs-grid cs-grid--3">
                     <figure class="fade-up observe stagger-1">
@@ -1085,7 +1089,7 @@
         <section id="ideation" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Ideation</h2>
-                <p class="fade-up observe">First, each of us had to pitch a typeface to the class. We drew three sketches of our ideas, and the class voted on which one we would build. I refined my three in Illustrator to test how the letters would work:</p>
+                <p class="fade-up observe">First, each of us had to pitch a typeface to the class. We drew three sketches of our ideas, and the class voted on which one we would build. My three were refined in Illustrator to test how the letters would work:</p>
 
                 <div class="cs-grid cs-grid--3">
                     <figure class="fade-up observe stagger-1">
@@ -1111,7 +1115,7 @@
                     </figure>
                 </div>
 
-                <p class="fade-up observe">I&rsquo;d have loved to make any of these, and after this project I&rsquo;m seriously considering it! But the class voted, Art Beaut won, and I was happy with that. I think it won because it was geometric, which made it easier to understand and appreciate than the more complicated options.</p>
+                <p class="fade-up observe">Any of these would have been fun to make, and after this project, that&rsquo;s a serious consideration! But the class voted, Art Beaut won, and that was a happy result. It probably won because it was geometric, which made it easier to understand and appreciate than the more complicated options.</p>
             </div>
         </section>
 
@@ -1119,8 +1123,8 @@
         <section id="first-draft" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The First Draft</h2>
-                <p class="fade-up observe">My first attempt didn&rsquo;t work. I tried to build the 3D effect straight into the letters in Glyphs, drawing each one&rsquo;s depth by hand as a solid black side. I&rsquo;d watched a five-hour tutorial beforehand, but this was my first time actually using the software, and I went in with no plan for the typeface.</p>
-                <p class="fade-up observe">The hardest parts were connecting the nodes and exporting the font. The export usually came out broken, because I didn&rsquo;t yet know what I was doing. The result looked rough and needed improving straight away.</p>
+                <p class="fade-up observe">The first attempt didn&rsquo;t work. It tried to build the 3D effect straight into the letters in Glyphs, drawing each one&rsquo;s depth by hand as a solid black side. A five-hour tutorial came first, but this was my first time actually using the software, with no plan for the typeface.</p>
+                <p class="fade-up observe">The hardest parts were connecting the nodes and exporting the font. The export usually came out broken, because I didn&rsquo;t yet know the software. The result looked rough and needed improving straight away.</p>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="First draft letters: HODNE and aegno">
@@ -1157,7 +1161,7 @@
         <section id="illustrator" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">A New Method: Illustrator</h2>
-                <p class="fade-up observe">So for the second attempt, I moved the 3D work into Illustrator. Every letter had to stay consistent: a similar width, the same inline size and the same 3D tilt. My method was to draw a flat version of each letter in Illustrator first, add the inline, and check it matched the width of the others.</p>
+                <p class="fade-up observe">So for the second attempt, the 3D work moved into Illustrator. Every letter had to stay consistent: a similar width, the same inline size and the same 3D tilt. My method was to draw a flat version of each letter in Illustrator first, add the inline, and check it matched the width of the others.</p>
 
                 <figure class="cs-fig cs-pair fade-up observe">
                     <div class="cs-pair-media">
@@ -1194,8 +1198,8 @@
         <section id="glyphs" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Development in Glyphs</h2>
-                <p class="fade-up observe">Before the second attempt, I went back to the basics: I rewatched the five-hour tutorial, along with other videos on YouTube, until I properly understood the software. It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first-time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
-                <p class="fade-up observe">I placed each 3D letter from Illustrator into Glyphs and traced over it, matching the design as closely as possible.</p>
+                <p class="fade-up observe">Before the second attempt, it was back to basics: the five-hour tutorial again, plus other videos on YouTube, until the software properly made sense. It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first-time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
+                <p class="fade-up observe">Each 3D letter from Illustrator went into Glyphs to be traced over, matching the design as closely as possible.</p>
 
                 <!-- TODO: a screenshot of a letter being traced in Glyphs (nodes visible) would make this section much stronger -->
                 <figure class="cs-fig fade-up observe" data-optional>
@@ -1206,7 +1210,7 @@
                     <figcaption class="cs-caption">Tracing in Glyphs: clean nodes, kept horizontal and vertical wherever possible.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">It was a long, tedious process: a week of all-nighters to draw the characters, run them through 3D and Materials, trace them in Glyphs and make sure they all met the same quality. Thankfully, I didn&rsquo;t have to draw all 256 by hand. I drew the uppercase, lowercase, numbers, punctuation and symbols, then used Glyphs&rsquo; composite feature to build the rest, such as the accented letters, from parts I&rsquo;d already drawn.</p>
+                <p class="fade-up observe">It was a long, tedious process: a week of all-nighters to draw the characters, run them through 3D and Materials, trace them in Glyphs and make sure they all met the same quality. Thankfully, not all 256 had to be drawn by hand. The uppercase, lowercase, numbers, punctuation and symbols were drawn first, then Glyphs&rsquo; composite feature built the rest, such as the accented letters, from parts already drawn.</p>
 
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe stagger-1">
@@ -1231,7 +1235,7 @@
         <section id="masters" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Masters and Variables</h2>
-                <p class="fade-up observe">Next came the two variable axes: Weight and Oblique. For weight, I drew three masters: Regular, Bold and Heavy. The thing to remember with masters in Glyphs is that a master is just a drawing. Each one is its own complete drawing of every letter, and the font fills in every step between them.</p>
+                <p class="fade-up observe">Next came the two variable axes: Weight and Oblique. For weight, there are three masters: Regular, Bold and Heavy. The thing to remember with masters in Glyphs is that a master is just a drawing. Each one is its own complete drawing of every letter, and the font fills in every step between them.</p>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The weight masters in Glyphs">
@@ -1257,7 +1261,7 @@
                     </figure>
                 </div>
 
-                <p class="fade-up observe">Then I added a 10&deg; slant to every master, for every character, to create the Oblique axis.</p>
+                <p class="fade-up observe">Then a 10&deg; slant went onto every master, for every character, to create the Oblique axis.</p>
                 <div class="cs-grid cs-grid--3">
                     <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="A, Regular slanted"><img src="assets/Aregularslant.png" alt="The Regular A, oblique at 10 degrees" loading="lazy" decoding="async"><span class="cs-scan" aria-hidden="true"></span></div>
@@ -1287,7 +1291,7 @@
                     </div>
                     <figcaption class="cs-caption">Every letter, A to Z and a to z, in the regular weight: one inline and one rhythm from the first letter to the last.</figcaption>
                 </figure>
-                <p class="fade-up observe">To show Art Beaut working in the real world, I made some mockups. The first three are retro posters, the kind of setting art deco type was made for.</p>
+                <p class="fade-up observe">To show Art Beaut working in the real world, there are some mockups. The first three are retro posters, the kind of setting art deco type was made for.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Art Beaut specimen card">
                         <img src="assets/Art_Beaut_Mockup_1_Alphabet.jpg" alt="A vintage-style specimen card framed in red and blue: the Art Beaut capitals in black with blue accents, the lowercase in red and the numbers and symbols in blue, on cream paper" loading="lazy" decoding="async">
@@ -1310,7 +1314,7 @@
                     <figcaption class="cs-caption">&ldquo;Type for the World of Tomorrow!&rdquo;: Art Beaut on a World&rsquo;s Fair-style poster, with the oblique used for the tagline.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">I also made a concept Adobe Fonts page, to show how Art Beaut would look listed alongside professional typefaces.</p>
+                <p class="fade-up observe">There&rsquo;s also a concept Adobe Fonts page, to show how Art Beaut would look listed alongside professional typefaces.</p>
 
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="A concept Adobe Fonts page for Art Beaut on a laptop">
@@ -1352,9 +1356,9 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>Where AI wasn&rsquo;t used:</strong> coming up with the idea, designing every letter and drawing each of the masters were all done by me, with no AI.</p>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> towards the end of the project, I used Claude to fix minor technical issues, to help with the tracking and kerning of the letters, and to export the font properly. AI was also used to create some of the mockups in the &ldquo;in use&rdquo; section.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> towards the end of the project, Claude helped fix minor technical issues, helped with the tracking and kerning of the letters, and helped export the font properly. AI was also used to create some of the mockups in the &ldquo;in use&rdquo; section.</p>
                 <p class="fade-up observe"><strong>Why:</strong> the typeface itself was mine from start to finish. AI handled the technical finishing, the part where my first draft had gone wrong, and helped show the finished font in real-world settings.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with an AI spelling and grammar check.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1362,7 +1366,7 @@
         <section id="reflection" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">This was my first time making a real typeface, and I was surprised by how interesting and detailed the process is. I learned a lot about Glyphs, masters and exporting fonts, and I&rsquo;d love to design another typeface for a future project.</p>
+                <p class="fade-up observe">This was my first time making a real typeface, and the process turned out far more interesting and detailed than expected. It taught me a lot about Glyphs, masters and exporting fonts, and another typeface is definitely on the cards for a future project.</p>
                 <p class="fade-up observe">It&rsquo;s time-consuming and daunting, but having a clear plan for your typeface makes the work feel far more grounded. My first draft had no plan, and it showed; the second, planned from the start, held together across every character.</p>
                 <p class="fade-up observe">Art Beaut is free to download. Install it on your computer and give it a go!</p>
 
@@ -1668,7 +1672,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1681,7 +1685,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

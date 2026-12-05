@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -555,12 +558,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -916,7 +920,7 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
                 <p class="fade-up observe">The brief challenged me to imagine the domestic smart home of 2053: moving beyond isolating screens to design an ambient, user-centred ecosystem that blends the digital and physical worlds.</p>
-                <p class="fade-up observe">I focused on a modern bungalow for a remote worker. The goal was to explore how emerging spatial technologies could naturally enhance wellbeing, focus and play, without the friction of wearable hardware. I also had to build a working prototype to show the idea.</p>
+                <p class="fade-up observe">The setting: a modern bungalow for a remote worker. The goal was to explore how emerging spatial technologies could naturally enhance wellbeing, focus and play, without the friction of wearable hardware. The brief also called for a working prototype to show the idea.</p>
             </div>
         </section>
 
@@ -933,7 +937,7 @@
         <section id="research" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Research</h2>
-                <p class="fade-up observe">To design a believable spatial system for 2053, I reverse-engineered the physical, optical and psychological friction points of today&rsquo;s extended reality. Instead of relying on sci-fi tropes, I looked at where past spatial hardware failed, so I could design a viable, human-centred alternative without goggles.</p>
+                <p class="fade-up observe">A believable spatial system for 2053 meant reverse-engineering the physical, optical and psychological friction points of today&rsquo;s extended reality. Instead of relying on sci-fi tropes, the research looked at where past spatial hardware failed, to find a viable, human-centred alternative without goggles.</p>
                 <h3 class="fade-up observe">Benchmarking precedents</h3>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Apple Vision Pro (spatial control):</strong> testing the headset first-hand confirmed that eye tracking paired with micro pinch gestures sets the benchmark for intuitive Zero UI. However, the $3,499 price tag, front-heavy glass and tethered battery showed that head-mounted hardware inherently causes fatigue and isolation at home.</li>
@@ -996,9 +1000,9 @@
                     <figcaption class="cs-caption">The final device: feedback on my bulky first sketches pushed me to one compact cylinder that looks at home next to a smart speaker.</figcaption>
                 </figure>
                 <ul class="cs-bullets fade-up observe">
-                    <li><strong>Sketches and iteration:</strong> I started with rough digital sketches of a device that combined a camcorder and a sensor bar. Feedback challenged how bulky it was, pushing me towards a more compact, single form.</li>
-                    <li><strong>Refined design in Blender:</strong> drawing on modern smart home devices like the Google Nest, I modelled a sleek, cylindrical unit that houses the projection lens, spatial sensors and local processing in one device.</li>
-                    <li><strong>Materials and detailing:</strong> to ground the design in reality, I applied a matte black metallic finish and realistic camera lens textures, then added physical control buttons, USB and aux ports, and a subtle LED power indicator, so the product feels tactile and real.</li>
+                    <li><strong>Sketches and iteration:</strong> it started with rough digital sketches of a device that combined a camcorder and a sensor bar. Feedback challenged how bulky it was, pushing me towards a more compact, single form.</li>
+                    <li><strong>Refined design in Blender:</strong> drawing on modern smart home devices like the Google Nest, the model became a sleek, cylindrical unit that houses the projection lens, spatial sensors and local processing in one device.</li>
+                    <li><strong>Materials and detailing:</strong> to ground the design in reality, it has a matte black metallic finish and realistic camera lens textures, plus physical control buttons, USB and aux ports, and a subtle LED power indicator, so the product feels tactile and real.</li>
                 </ul>
             </div>
         </section>
@@ -1032,13 +1036,13 @@
                     </figure>
                 </div>
 
-                <p class="fade-up observe">The UI had to prove the Zero UI concept: that a system could be powerful enough for work and gaming without cluttering the room with digital noise. I designed five core modules in Figma:</p>
+                <p class="fade-up observe">The UI had to prove the Zero UI concept: that a system could be powerful enough for work and gaming without cluttering the room with digital noise. Five core modules were designed in Figma:</p>
                 <ul class="cs-bullets fade-up observe">
-                    <li><strong>The System Hub (loading and home):</strong> inspired by the clean boot sequences of modern consoles, I built an animated wave loading screen in After Effects and brought it into Figma as a GIF. The home screen is a scrollable, depth-layered interface, similar to visionOS, designed for eye tracking and micro gestures. I placed secondary controls like volume and power outside the main window, breaking free from the traditional 16:9 monitor.</li>
+                    <li><strong>The System Hub (loading and home):</strong> inspired by the clean boot sequences of modern consoles, an animated wave loading screen was built in After Effects and brought into Figma as a GIF. The home screen is a scrollable, depth-layered interface, similar to visionOS, designed for eye tracking and micro gestures. Secondary controls like volume and power sit outside the main window, breaking free from the traditional 16:9 monitor.</li>
                     <li><strong>Stats (data and analytics):</strong> designed for Jerry, the remote worker. It projects clean, high-contrast financial data and office metrics onto the wall, turning the room into a command centre without multiple monitors.</li>
                     <li><strong>Calm (relaxation and wellness):</strong> designed for Maya, the manager. Code-generated shaders create a soothing ambient background, and breathing exercises expand and contract in response to natural gestures rather than button presses.</li>
                     <li><strong>FaceCall (communication):</strong> a spatial video calling interface with &ldquo;Liquid Glass&rdquo; styling. Hand gestures move the call window around the room.</li>
-                    <li><strong>Entertainment (gaming and streaming):</strong> I adapted familiar patterns from Steam and Netflix to show how traditional media moves into a spatial environment. For gaming, I prototyped Skyrim running on the wall, controlled entirely by your body.</li>
+                    <li><strong>Entertainment (gaming and streaming):</strong> familiar patterns from Steam and Netflix are adapted to show how traditional media moves into a spatial environment. For gaming, the prototype shows Skyrim running on the wall, controlled entirely by your body.</li>
                 </ul>
             </div>
         </section>
@@ -1047,9 +1051,9 @@
         <section id="narrative" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Visual Narrative</h2>
-                <p class="fade-up observe">The brief asked for a &ldquo;day in the life&rdquo; narrative, so I created a two-part marketing campaign showing how Orion fits into daily routines.</p>
+                <p class="fade-up observe">The brief asked for a &ldquo;day in the life&rdquo; narrative, so the result is a two-part marketing campaign showing how Orion fits into daily routines.</p>
                 <h3 class="fade-up observe">The product reel</h3>
-                <p class="fade-up observe">I animated the 3D Orion model in Blender, using camera sweeps to show off the design, and edited it in Premiere Pro. I recorded the Figma prototype in action against a green-screen-style background and composited it over the hardware footage, creating an Apple-style product teaser that shows both the physical design and the interface.</p>
+                <p class="fade-up observe">The 3D Orion model was animated in Blender, with camera sweeps to show off the design, and edited in Premiere Pro. The Figma prototype, recorded in action against a green-screen-style background, is composited over the hardware footage, creating an Apple-style product teaser that shows both the physical design and the interface.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The Orion product reel">
                         <video src="assets/OrionRecording.mp4#t=0.1" width="1920" height="1080" style="--r: 1920 / 1080" muted loop playsinline preload="metadata" controls aria-label="The Orion product reel: camera sweeps around the Blender model of the device, with the Figma interface composited over the footage"></video>
@@ -1058,7 +1062,7 @@
                     <figcaption class="cs-caption">The product reel: showing the hardware and the interface in one film sells the idea faster than either could alone.</figcaption>
                 </figure>
                 <h3 class="fade-up observe">The &ldquo;Day in the Life&rdquo; print campaign</h3>
-                <p class="fade-up observe">To show the human side, I designed five still adverts inspired by Apple&rsquo;s &ldquo;Relax, it&rsquo;s iPhone&rdquo; campaign, compositing stock photography with my Figma UI:</p>
+                <p class="fade-up observe">To show the human side, there are five still adverts inspired by Apple&rsquo;s &ldquo;Relax, it&rsquo;s iPhone&rdquo; campaign, compositing stock photography with my Figma UI:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Relax with Orion:</strong> Maya using the Calm app&rsquo;s meditation UI.</li>
                     <li><strong>Play with Orion:</strong> Jerry casting spells in Skyrim using only gestures.</li>
@@ -1081,10 +1085,10 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> Gemini generated the code for the shaders behind the Calm module&rsquo;s ambient background, which I based on the calm, breathing screens in Apple&rsquo;s Mindfulness app. I also used Gemini to help expand a few ideas that I struggled to develop on my own.</p>
-                <p class="fade-up observe"><strong>What I did by hand:</strong> the research, the sketches, the Blender model, the Figma interface and prototype, the After Effects loading animation, the product reel and the print campaign.</p>
-                <p class="fade-up observe"><strong>Why:</strong> I used AI where I was short on time or skill. Writing shader code was more than I could learn within a seven-week project, and Gemini let me get the effect I had in mind into the prototype.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> Gemini generated the code for the shaders behind the Calm module&rsquo;s ambient background, which I based on the calm, breathing screens in Apple&rsquo;s Mindfulness app. Gemini also helped expand a few ideas that were hard to develop alone.</p>
+                <p class="fade-up observe"><strong>What was done by hand:</strong> the research, the sketches, the Blender model, the Figma interface and prototype, the After Effects loading animation, the product reel and the print campaign.</p>
+                <p class="fade-up observe"><strong>Why:</strong> AI filled in where time or skill ran short. Writing shader code was too much to learn within a seven-week project, and Gemini let me get the effect I had in mind into the prototype.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1092,8 +1096,8 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I enjoyed working on this project, as it let me expand my idea and see what it would look like as a real product you could buy.</p>
-                <p class="fade-up observe">However, I feel the idea could have been pushed further by researching how virtual reality systems are actually made and adapting that more closely to my idea. It also isn&rsquo;t truly immersive, which is a pain point. One way to fix that would be a 360-degree screen surrounding you, but Figma&rsquo;s technical limitations held me back.</p>
+                <p class="fade-up observe">This project was a lot of fun: it turned an idea into something that looks like a real product you could buy.</p>
+                <p class="fade-up observe">However, the idea could have been pushed further by researching how virtual reality systems are actually made and adapting that more closely to my idea. It also isn&rsquo;t truly immersive, which is a pain point. One way to fix that would be a 360-degree screen surrounding you, but Figma&rsquo;s technical limitations held me back.</p>
                 <p class="fade-up observe">The research taught me to look at the bottom line of every precedent: what worked, what didn&rsquo;t, and why it succeeded or failed.</p>
                 <p class="fade-up observe">Overall, it was a cool project, and I&rsquo;d definitely be interested in designing UI for everyday technology.</p>
                 <a class="cs-btn fade-up observe" href="https://jaredrussell.notion.site/Smart-Homes-in-the-Future-2f89a122e2e080b1b93bedece01e41c1" target="_blank" rel="noopener">Read my notes on Notion<span class="sr-only"> (opens in a new tab)</span></a>
@@ -1248,7 +1252,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1261,7 +1265,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- 3D viewer for the printed balloon (Google's model-viewer) -->
     <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
@@ -580,12 +583,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -976,7 +980,7 @@
         <section id="summary" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Summary of Project</h2>
-                <p class="fade-up observe stagger-1">Nested is a typography project where I took one phrase, #GRRMONDAYS, and turned it into three pieces of nested type: a looping motion graphic, a 3D printed object and a 12 &times; 12 poster. The theme tying them together is inflate. Every piece is blown up like a balloon, and they&rsquo;re all meant to be silly enough to cheer someone up who&rsquo;s having a bad Monday.</p>
+                <p class="fade-up observe stagger-1">Nested is a typography project that takes one phrase, #GRRMONDAYS, and turns it into three pieces of nested type: a looping motion graphic, a 3D printed object and a 12 &times; 12 poster. The theme tying them together is inflate. Every piece is blown up like a balloon, and they&rsquo;re all meant to be silly enough to cheer someone up who&rsquo;s having a bad Monday.</p>
 
                 <div class="cs-duo">
                     <div id="contents">
@@ -1054,9 +1058,9 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Idea</h2>
                 <h3 class="fade-up observe">The phrase</h3>
-                <p class="fade-up observe">I chose #GRRMONDAYS. It started as an inside joke with some friends: if one of us was having a bad day, we&rsquo;d almost always say it. It&rsquo;s also a nod to the general distaste everyone has for working on a Monday, so it&rsquo;s a phrase most people get straight away, even without the backstory.</p>
+                <p class="fade-up observe">The phrase is #GRRMONDAYS. It started as an inside joke with some friends: if one of us was having a bad day, we&rsquo;d almost always say it. It&rsquo;s also a nod to the general distaste everyone has for working on a Monday, so it&rsquo;s a phrase most people get straight away, even without the backstory.</p>
                 <h3 class="fade-up observe">The theme</h3>
-                <p class="fade-up observe">For the theme I picked inflate. I wanted to contrast a grumpy phrase with something that embodies happiness, and nothing says happy quite like a balloon. Balloons mean birthdays, parties and celebrations, which is the opposite of a Monday morning.</p>
+                <p class="fade-up observe">The theme is inflate: a grumpy phrase contrasted with something that embodies happiness, and nothing says happy quite like a balloon. Balloons mean birthdays, parties and celebrations, which is the opposite of a Monday morning.</p>
                 <p class="fade-up observe">Inflation also suits nested type really well. When letters puff up, they push into each other and squash together, like a bunch of balloons tied in a cluster. The tighter they get, the more nested they become.</p>
                 <p class="fade-up observe">The goal was three silly designs that would cheer someone up who was having a bad Monday.</p>
             </div>
@@ -1066,10 +1070,10 @@
         <section id="sketching" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Sketching</h2>
-                <p class="fade-up observe">Before going near any software, I sketched all three pieces on paper to work out how the letters would fit together in each format.</p>
+                <p class="fade-up observe">Before going near any software, all three pieces were sketched on paper to work out how the letters would fit together in each format.</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Motion graphic:</strong> a wide block of bubble letters, with #GRRRR stacked on top of a big MONDAYS so everything overlaps.</li>
-                    <li><strong>3D object:</strong> a balloon on a stand, with the letters wrapping around it. I drew what the perspective would look like from the front, because I wanted the letters to curve around the balloon instead of sitting flat on it.</li>
+                    <li><strong>3D object:</strong> a balloon on a stand, with the letters wrapping around it. The sketch shows the perspective from the front, because the letters needed to curve around the balloon instead of sitting flat on it.</li>
                     <li><strong>Poster:</strong> the phrase squeezed into a rounded balloon shape, split over three lines as #GRR / MON / DAYS.</li>
                 </ul>
                 <figure class="cs-fig fade-up observe">
@@ -1079,7 +1083,7 @@
                     </div>
                     <figcaption class="cs-caption">The first sketches: one layout for each format, before any of them touched a computer.</figcaption>
                 </figure>
-                <p class="fade-up observe">The sketches were rough, but they gave me a layout for each piece before I started building.</p>
+                <p class="fade-up observe">The sketches were rough, but they set out a layout for each piece before building started.</p>
             </div>
         </section>
 
@@ -1087,7 +1091,7 @@
         <section id="feedback" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Feedback &amp; Critique</h2>
-                <p class="fade-up observe">My first round of work used the same design for every piece. I hadn&rsquo;t realised they had to be different, so I&rsquo;d essentially made one logo and put it into three formats. My first poster, for example, was just the motion graphic&rsquo;s logo placed on a red balloon.</p>
+                <p class="fade-up observe">The first round of work used the same design for every piece. Each one was meant to be different, but this was essentially one logo in three formats. My first poster, for example, was just the motion graphic&rsquo;s logo placed on a red balloon.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The first poster, before critique">
                         <img src="assets/nested-poster-old.jpg" width="1800" height="1800" style="--r: 1 / 1" alt="The first version of the poster: the cartoon #GRRMONDAYS logo from the motion graphic, placed on a shiny red balloon" loading="lazy" decoding="async">
@@ -1095,7 +1099,7 @@
                     </div>
                     <figcaption class="cs-caption">The first poster: the same logo as the motion graphic, just on a red balloon.</figcaption>
                 </figure>
-                <p class="fade-up observe">In critique I got feedback to fix this, along with some suggestions and ideas for how each piece could stand on its own. That pushed me to rethink the project. Instead of asking &ldquo;how do I put this logo on a poster?&rdquo;, I started asking &ldquo;what does inflate look like in this format?&rdquo;</p>
+                <p class="fade-up observe">Feedback in critique flagged this, with suggestions for how each piece could stand on its own. That forced a rethink. Instead of &ldquo;how do I put this logo on a poster?&rdquo;, the question became &ldquo;what does inflate look like in this format?&rdquo;</p>
                 <!-- TODO: one or two of the suggestions you were given, and which one you used -->
                 <p class="fade-up observe">That change is where the three final pieces came from. The motion graphic kept the cartoon balloon letters, the 3D object became an actual balloon, and the poster moved to chrome.</p>
             </div>
@@ -1109,7 +1113,7 @@
                 <h3 class="fade-up observe">The design</h3>
                 <p class="fade-up observe">The lettering is cartoon balloon type: chunky red MONDAYS, blue GRRR stacked on top and a yellow hashtag, all with thick black outlines and white highlights so they look shiny and full of air. Stars and little pink balloons fill the gaps, and the whole thing sits on a tilted green panel. The letters overlap so heavily that they feel like one big bundle of balloons.</p>
                 <h3 class="fade-up observe">Building it</h3>
-                <p class="fade-up observe">I drew all the elements in Illustrator first, keeping them on separate layers. Then I brought them into After Effects so each part could be animated on its own.</p>
+                <p class="fade-up observe">Every element was drawn in Illustrator first, on separate layers, then brought into After Effects so each part could be animated on its own.</p>
                 <p class="fade-up observe">The animation starts with the empty green panel. The letters pop on and puff up, swelling bigger and bigger until the whole thing bursts into scraps of colour over a red halftone background.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The #GRRMONDAYS motion graphic">
@@ -1120,7 +1124,7 @@
                 </figure>
                 <h3 class="fade-up observe">Making it loop</h3>
                 <p class="fade-up observe">We had to make the motion graphic loop, and the burst solved that. Once it pops, the screen is cleared, so the animation can start again from nothing without an awkward jump. It also fits the theme: blow up a balloon too much and it pops.</p>
-                <p class="fade-up observe">I made it vertical at 1080 &times; 1920 and kept it to about 9 seconds, short enough to loop over and over.</p>
+                <p class="fade-up observe">It&rsquo;s vertical, at 1080 &times; 1920, and about 9 seconds long, short enough to loop over and over.</p>
             </div>
         </section>
 
@@ -1133,9 +1137,9 @@
                 <p class="fade-up observe">The letters work like a cage around a hollow balloon. Because they curve around the surface, you have to turn the object in your hand to read the whole phrase, which is what makes it nested. Part of the brief was that the inside had to be hollow, so the gaps between the letters let you see straight through it.</p>
                 <h3 class="fade-up observe">Modelling it</h3>
                 <p class="fade-up observe">The hardest part was getting the letters to wrap around the balloon while keeping them consistent. They couldn&rsquo;t just sit on the surface. They had to connect to the balloon and bend with its curve, which was tricky to get right.</p>
-                <p class="fade-up observe">I watched some tutorials online on how to wrap shapes around a curved surface. I also made sure every letter had the same extrude and depth, so they&rsquo;d be strong enough to print and none of them would snap or fall off.</p>
+                <p class="fade-up observe">A few online tutorials covered how to wrap shapes around a curved surface. Every letter has the same extrude and depth, so they&rsquo;d be strong enough to print and none of them would snap or fall off.</p>
                 <h3 class="fade-up observe">Printing it</h3>
-                <p class="fade-up observe">Printing it went well. I found it funny that it printed from the top down and built a platform for itself to stand on, which ended up hiding the hashtag. Once it finished, taking off all the supports was easy as well.</p>
+                <p class="fade-up observe">Printing it went well. Funnily enough, it printed from the top down and built a platform for itself to stand on, which ended up hiding the hashtag. Once it finished, taking off all the supports was easy as well.</p>
                 <p class="fade-up observe">The final print came out in a green-to-yellow filament, about 10&nbsp;cm across, small enough to hold in one hand.</p>
 
                 <!-- The model to play with: assets/nested-balloon.glb is a lighter web copy of jaredR321_nested_C.stl
@@ -1158,7 +1162,7 @@
                         loading="lazy">
                     </model-viewer>
                     <span class="cs-3d-hint">Drag to spin it round</span>
-                    <figcaption class="cs-caption">The 3D model I printed from. Spin it round to read the letters wrapping around the balloon.</figcaption>
+                    <figcaption class="cs-caption">The 3D model behind the print. Spin it round to read the letters wrapping around the balloon.</figcaption>
                 </figure>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The finished 3D print">
@@ -1176,9 +1180,9 @@
                 <h2 class="scramble-heading fade-up observe">Poster</h2>
                 <p class="fade-up observe">The poster is the most polished of the three. It swaps the cartoon look for chrome lettering, inflated and warped into the shape of a balloon.</p>
                 <h3 class="fade-up observe">Why chrome</h3>
-                <p class="fade-up observe">I wasn&rsquo;t allowed to reuse the same design, so I needed to move away from the inflated cartoon lettering while keeping the theme. Chrome felt like the right move. Shiny foil balloons are already a thing, so it&rsquo;s still clearly a balloon, just a completely different style.</p>
+                <p class="fade-up observe">Reusing the same design wasn&rsquo;t allowed, so the poster had to move away from the inflated cartoon lettering while keeping the theme. Chrome felt like the right move. Shiny foil balloons are already a thing, so it&rsquo;s still clearly a balloon, just a completely different style.</p>
                 <h3 class="fade-up observe">Building it</h3>
-                <p class="fade-up observe">I used Claude to generate the chrome letters, then dropped them into Photoshop and did the rest by hand. I warped the letters so they follow the shape of a balloon as it inflates, bulging out in the middle and curving round at the edges. That gave them a realistic balloon texture.</p>
+                <p class="fade-up observe">Claude generated the chrome letters, and the rest was done by hand in Photoshop. The letters are warped to follow the shape of a balloon as it inflates, bulging out in the middle and curving round at the edges. That gave them a realistic balloon texture.</p>
                 <p class="fade-up observe">The phrase is split into three lines, #GRR / MON / DAYS, and squeezed into a round shape so the letters press into each other. The O sits right in the middle and glows like the light inside a balloon.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The final poster">
@@ -1191,7 +1195,7 @@
                 <p class="fade-up observe">The letters are a teal-blue chrome with warm yellow and orange edges. They sit on a soft coral glow that fades out to a pale background with a fine dot grid, so the balloon looks like it&rsquo;s lit from behind.</p>
                 <p class="fade-up observe">It was set up as a 12 &times; 12 inch print with bleed.</p>
                 <h3 class="fade-up observe">Printed and cut</h3>
-                <p class="fade-up observe">Once it was printed, I cut it down to size.</p>
+                <p class="fade-up observe">Once printed, it was cut down to size.</p>
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="Me holding the printed poster">
@@ -1249,8 +1253,8 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>Where AI wasn&rsquo;t used:</strong> the idea, the sketches, the motion graphic and the 3D object were all made by me, with no AI.</p>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> for the poster, I used Claude to generate the chrome lettering, which I then warped and edited in Photoshop. The mockups in the Outcome section (the Christmas ornament and the billboard) were generated by Claude.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> This was written by me, with a spelling and grammar edit with A.I</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> for the poster, Claude generated the chrome lettering, which I then warped and edited in Photoshop. The mockups in the Outcome section (the Christmas ornament and the billboard) were generated by Claude.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1259,12 +1263,12 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
             
-                <p class="fade-up observe">The piece I&rsquo;m proudest of is the 3D print. It took hours of work to get the letters wrapping properly, and actually holding the finished thing in my hand was really satisfying. I found the whole process fun, even the frustrating parts.</p>
+                <p class="fade-up observe">The piece I&rsquo;m proudest of is the 3D print. It took hours of work to get the letters wrapping properly, and actually holding the finished thing in my hand was really satisfying. The whole process was fun, even the frustrating parts.</p>
              
-                <p class="fade-up observe">I&rsquo;ve 3D printed before, but this was the first time I&rsquo;d designed and printed something this big, and I learned a lot. Things like keeping the extrude and depth consistent, how the supports work, and the fact that the printer builds things in an order you might not expect.</p>
+                <p class="fade-up observe">I&rsquo;ve 3D printed before, but never designed and printed something this big, so there was a lot to learn. Things like keeping the extrude and depth consistent, how the supports work, and the fact that the printer builds things in an order you might not expect.</p>
                 <p class="fade-up observe">The critique also changed how I approached the whole project. Making three different designs instead of one logo in three formats made each piece stronger.</p>
                
-                <p class="fade-up observe">I&rsquo;d love to buy my own 3D printer now and keep making prints. I&rsquo;m thinking of designing figurines and painting them myself.</p>
+                <p class="fade-up observe">Next on the list: my own 3D printer, to keep making prints, maybe figurines that I design and paint myself.</p>
             </div>
         </section>
 
@@ -1433,7 +1437,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1446,7 +1450,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

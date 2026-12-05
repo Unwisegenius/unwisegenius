@@ -22,6 +22,9 @@ html, body {
     background-color: #ffffff;
     color: #111;
     overflow-x: hidden;
+    /* clip still stops sideways scrolling, but unlike hidden it doesn't break position: sticky
+       (the Portfolio filter list needs that). Older browsers just keep "hidden" above. */
+    overflow-x: clip;
     scroll-behavior: smooth;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -264,16 +267,18 @@ header {
 /* ==========================================================================
    SCROLL REVEAL UTILITY
    ========================================================================== */
-.reveal-section {
+/* The section itself (and its background colour) is always visible, so a block like the lime
+   Socials band never looks like empty white space. Only the content inside it fades up,
+   and it starts as soon as the section edges onto the screen. */
+.reveal-section > * {
     opacity: 0;
-    transform: translateY(40px);
-    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    will-change: opacity, transform;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.reveal-section.visible {
+.reveal-section.visible > * {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
 }
 
 /* ==========================================================================
@@ -926,11 +931,13 @@ footer {
 @media (prefers-reduced-motion: reduce) {
     html, body { scroll-behavior: auto; }
 
-    .reveal-section {
+    .reveal-section > * {
         opacity: 1;
         transform: none;
         transition: none;
     }
+
+    .ts-btn { transition: none; }
 
     .floating-avatar { animation: none; }
 
@@ -969,3 +976,161 @@ footer {
 .cyber-nav-link[aria-current="page"]::after { opacity: 1; }
 .footer-link[aria-current="page"] { color: #CFFF04; }
 .footer-link[aria-current="page"]::after { width: 100%; }
+
+/* ==========================================================================
+   TEXT SIZE TOGGLE (bottom left of every page, built by site-tools.js)
+   Two squares: a small "A" for the normal size and a big "A" for larger text.
+   The choice is remembered on every page of the site.
+   ========================================================================== */
+.ts-toggle {
+    position: fixed;
+    left: 16px;
+    bottom: 16px;
+    z-index: 900;
+    display: flex;
+    gap: 6px;
+    padding: 6px;
+    border-radius: 12px;
+    background-color: #111111;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+}
+
+.ts-btn {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.35);
+    border-radius: 8px;
+    background-color: transparent;
+    color: #ffffff;
+    font-family: 'Space Grotesk', -apple-system, sans-serif;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.ts-btn--small { font-size: 15px; }
+.ts-btn--large { font-size: 25px; }
+
+.ts-btn:hover { border-color: #CFFF04; color: #CFFF04; transform: translateY(-2px); }
+
+/* The size in use is lime, and its border is solid, so colour is never the only cue */
+.ts-btn[aria-pressed="true"] {
+    background-color: #CFFF04;
+    border-color: #CFFF04;
+    color: #111111;
+}
+
+.ts-btn:focus-visible {
+    outline: 3px solid #CFFF04;
+    outline-offset: 3px;
+}
+
+/* Large text: reading text grows by 20%. zoom scales whatever size each element already has,
+   so it works with every clamp() on the site, and lines still re-wrap to fit their column. */
+html.text-large :is(p, li, figcaption, blockquote, label, input, textarea, .cs-caption, .footer-link) {
+    zoom: 1.2;
+}
+
+/* ...but only once: a paragraph inside a list item is not enlarged twice */
+html.text-large :is(p, li, figcaption, blockquote, label) :is(p, li, figcaption, blockquote, label, .cs-caption, .footer-link) {
+    zoom: 1;
+}
+
+@media (max-width: 640px) {
+    .ts-toggle { left: 10px; bottom: 10px; padding: 5px; gap: 5px; }
+    .ts-btn { width: 36px; height: 36px; }
+    .ts-btn--small { font-size: 13px; }
+    .ts-btn--large { font-size: 22px; }
+}
+
+@media print {
+    .ts-toggle { display: none; }
+}
+
+/* ==========================================================================
+   IMAGE VIEWER (site-tools.js): case-study images open full size
+   ========================================================================== */
+.iv-zoomable { cursor: zoom-in; }
+
+.iv-zoomable:focus-visible {
+    outline: 3px solid #4D04FF;
+    outline-offset: 4px;
+}
+
+.cs-hero .iv-zoomable:focus-visible,
+.cs-band--purple .iv-zoomable:focus-visible { outline-color: #CFFF04; }
+
+html.iv-open { overflow: hidden; }
+
+.iv {
+    width: 100vw;
+    max-width: 100vw;
+    height: 100vh;
+    max-height: 100vh;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: clamp(12px, 3vw, 40px);
+    border: 0;
+    background: transparent;
+    overflow: auto;
+}
+
+.iv::backdrop { background-color: rgba(10, 4, 30, 0.92); }
+
+.iv[open] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.iv-figure {
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+}
+
+.iv-img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100dvh - 140px);
+    width: auto;
+    height: auto;
+    border-radius: 8px;
+    background-color: #ffffff;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.iv-caption {
+    max-width: 68ch;
+    color: #ffffff;
+    font-family: "stolzl", sans-serif;
+    font-size: 1rem;
+    line-height: 1.45;
+    text-align: center;
+}
+
+.iv-close {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    width: 48px;
+    height: 48px;
+    border: 0;
+    border-radius: 50%;
+    background-color: #CFFF04;
+    color: #111111;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+}
+
+.iv-close:hover { background-color: #ffffff; }
+.iv-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }

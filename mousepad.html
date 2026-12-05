@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -533,12 +536,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -811,7 +815,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
                                 </span>
-                                <p>Role: <strong>solo entry</strong>. AI use: <a href="#ai" class="cs-inline-link">none</a>.</p>
+                                <p>Role: <strong>solo entry</strong>. AI use: <a href="#ai" class="cs-inline-link">writing checks only</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -825,7 +829,9 @@
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
                 <p class="fade-up observe">This was one of the first projects I got after arriving at Colorado Mesa University (CMU) for my year abroad: a competition to design new mousepads for the art building.</p>
                 <p class="fade-up observe">The setup was simple. Students designed the mousepads, everyone voted for their favourite, and the winning design would be printed for the building. That meant designing for real people, who would see it every single day, rather than just for a grade.</p>
-                <p class="fade-up observe">And I actually won, which was very cool, as I&rsquo;ve already left my mark on the place! Of course, I had to put in the work to get there, so here&rsquo;s my process, from first sketch to finished print.</p>
+                <p class="fade-up observe">And John Mouse actually won, which was very cool: a mark left on the place already! Of course, it took work to get there, so here&rsquo;s the process, from first sketch to finished print.</p>
+                <h3 class="fade-up observe">The concept</h3>
+                <p class="fade-up observe">A mousepad that makes you smile every time you reach for your mouse, designed for the people who see it on their desk every day, not just for a grade.</p>
             </div>
         </section>
 
@@ -848,8 +854,8 @@
         <section id="ideation" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Ideation</h2>
-                <p class="fade-up observe">I started by sketching out my ideas for the mousepad. Rather than jumping straight onto the computer, putting pencil to paper let me get lots of ideas down quickly and see which ones were worth taking further.</p>
-                <p class="fade-up observe">I decided to go in two directions:</p>
+                <p class="fade-up observe">It all started with sketches. Rather than jumping straight onto the computer, putting pencil to paper let me get lots of ideas down quickly and see which ones were worth taking further.</p>
+                <p class="fade-up observe">The ideas went in two directions:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Puns:</strong> a bit of wordplay to make you smile every time you reach for your mouse.</li>
                     <li><strong>Reminders:</strong> a little nudge, sitting right where you work.</li>
@@ -870,7 +876,7 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Development</h2>
                 <h3 class="fade-up observe">From sketch to screen</h3>
-                <p class="fade-up observe">Next, I took the strongest sketches and refined them in InDesign and Photoshop, turning them into three unique mousepad designs, each one ready to be put in front of voters.</p>
+                <p class="fade-up observe">Next, the strongest sketches were refined in InDesign and Photoshop, turning them into three unique mousepad designs, each one ready to be put in front of voters.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Three first-draft mousepad designs, including Carpal Tunnel and John Mouse">
                         <img src="assets/mousepadsfirstdraft.png" width="2213" height="1000" style="--r: 2213 / 1000" alt="The three first drafts side by side: Carpal Tunnel, an X-ray hand on teal; John Mouse, a pixel cursor on blue; and Remember to Save?, in bright retro lettering" loading="lazy" decoding="async">
@@ -894,7 +900,7 @@
         <section id="winner" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Winner: John Mouse</h2>
-                <p class="fade-up observe">So I added three things:</p>
+                <p class="fade-up observe">So he got three additions:</p>
                 <ul class="cs-bullets fade-up observe">
                     <li><strong>Texture,</strong> to fix the flatness.</li>
                     <li><strong>A moustache,</strong> to give John Mouse some personality.</li>
@@ -924,8 +930,8 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>No AI was used on this project.</strong> The sketches, the three designs in InDesign and Photoshop, and the final polish on John Mouse are all my own work.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words, with no AI used.</p>
+                <p class="fade-up observe"><strong>No AI was used to make the designs.</strong> The sketches, the three designs in InDesign and Photoshop, and the final polish on John Mouse are all my own work.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -935,7 +941,7 @@
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
                 <p class="fade-up observe">This was the first time I designed for an audience that would actually vote on my work and then live with it every day, rather than for a grade. That changed how I chose ideas: the question stopped being &ldquo;what do I like?&rdquo; and became &ldquo;what will people smile at every time they reach for their mouse?&rdquo;</p>
                 <p class="fade-up observe">It also taught me to let go of favourites. I loved Carpal Tunnel, but the voters chose John Mouse, and they were right to. A design that connects with its audience beats the one its designer is attached to.</p>
-                <p class="fade-up observe">If I did it again, I&rsquo;d push the illustration further and give John Mouse more character, maybe even a small set of mousepads with him in different situations.</p>
+                <p class="fade-up observe">Next time, the illustration could go further, with more character for John Mouse, maybe even a small set of mousepads with him in different situations.</p>
             </div>
         </section>
 
@@ -1089,7 +1095,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1102,7 +1108,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

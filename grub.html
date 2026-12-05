@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -553,12 +556,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -786,7 +790,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link"><strong>none</strong></a>.</p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">none in the design; spelling and grammar checks on the write-up</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -798,8 +802,10 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">The brief tasked me with a five-week project to design three distinct, prototype-ready micro-animations that enhance user feedback and interaction flow across digital interfaces. I chose from a set list of core UI components, such as CTA buttons, loading states and form validation. Each interaction had to have multiple functional states, run for between 0.5 and 3 seconds, and hold at least 30fps in a single prototyping tool like Figma.</p>
+                <p class="fade-up observe">The brief set a five-week project to design three distinct, prototype-ready micro-animations that enhance user feedback and interaction flow across digital interfaces, chosen from a set list of core UI components, such as CTA buttons, loading states and form validation. Each interaction had to have multiple functional states, run for between 0.5 and 3 seconds, and hold at least 30fps in a single prototyping tool like Figma.</p>
                 <p class="fade-up observe">Beyond creating smooth visuals, the core requirement was to show purposeful motion design and usability: lightweight performance, a consistent visual style across all three animations, and accessible reduced-motion alternatives, supported by a clear rationale for timing and easing decisions.</p>
+                <h3 class="fade-up observe">The concept</h3>
+                <p class="fade-up observe">Build one convincing food delivery brand, Grub, and use it to show how microinteractions support the user journey when ordering food: motion that prevents panic purchases, tidies up clutter and confirms every choice.</p>
             </div>
         </section>
 
@@ -807,8 +813,8 @@
         <section id="ideation" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Ideation</h2>
-                <p class="fade-up observe">Originally, I planned to make three examples to support my statement: an airline service, a gaming service and a food service. I found that was too much and too hard to implement well, so I decided to focus on one service, food, which gave me more time to brand everything.</p>
-                <p class="fade-up observe">I started by researching food delivery services like Uber Eats, and then I came up with my own fake brand, called Grub.</p>
+                <p class="fade-up observe">The original plan was three examples to support my statement: an airline service, a gaming service and a food service. That turned out to be too much and too hard to implement well, so the focus narrowed to one service, food, which left more time to brand everything.</p>
+                <p class="fade-up observe">Research into food delivery services like Uber Eats came first, and from there came my own fake brand, called Grub.</p>
                 <figure class="cs-fig cs-pair fade-up observe">
                     <div class="cs-pair-media">
                         <div class="cs-media tilt-card" data-label="Uber Eats reference">
@@ -836,9 +842,9 @@
         <section id="development" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Development</h2>
-                <p class="fade-up observe">The brief asked for three microinteractions, but I made four, so I&rsquo;d have more examples for this case study.</p>
+                <p class="fade-up observe">The brief asked for three microinteractions, but Grub has four, for more examples in this case study.</p>
                 <h3 class="fade-up observe">1. The payment button</h3>
-                <p class="fade-up observe">The first microinteraction I made was the payment button. I wanted a payment button that was fun, but that also reduced panic purchases. When you go to pay for your food, you have the option to cancel, because you may look at your order at the last second and see you&rsquo;ve forgotten something. I then used Smart Animate in Figma to bring it to life.</p>
+                <p class="fade-up observe">The first microinteraction was the payment button. It needed to be fun, but also reduce panic purchases. When you go to pay for your food, you have the option to cancel, because you may look at your order at the last second and see you&rsquo;ve forgotten something. Smart Animate in Figma brings it to life.</p>
                 <!-- Smaller and with no tilt-card: the tilt effect warped this image -->
                 <figure class="cs-fig cs-fig--small fade-up observe">
                     <div class="cs-media" data-label="Process work for the payment button">
@@ -856,7 +862,7 @@
                 </figure>
 
                 <h3 class="fade-up observe">2. The drop-down menu</h3>
-                <p class="fade-up observe">I then moved on to more microinteractions. I created a drop-down menu to tidy up the clutter on the page.</p>
+                <p class="fade-up observe">Next up: a drop-down menu to tidy up the clutter on the page.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Each state of the drop-down menu">
                         <img src="assets/grub-dropdown-states.png" width="2233" height="577" alt="Six Figma frames of the drop-down menu, from closed to fully open with its list of options" loading="lazy" decoding="async">
@@ -873,13 +879,13 @@
                 </figure>
 
                 <h3 class="fade-up observe">3. The delivery and pickup toggle</h3>
-                <p class="fade-up observe">I noticed something on a lot of food service websites: you can switch between delivery and pickup. That switch is a microinteraction in itself, giving the user the choice between collecting the order and having it delivered, so it needed to be built in too. I used Smart Animate in Figma to transition between the two and make it clear which option you were picking.</p>
+                <p class="fade-up observe">A lot of food service websites share one feature: you can switch between delivery and pickup. That switch is a microinteraction in itself, giving the user the choice between collecting the order and having it delivered, so it needed to be built in too. Smart Animate in Figma transitions between the two and make it clear which option you were picking.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The two frames of the delivery and pickup toggle">
                         <img src="assets/grub-toggle-states.png" width="3367" height="1824" alt="Two Figma frames of the delivery and pickup toggle, identical apart from the selected option" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
-                    <figcaption class="cs-caption">To build the toggle, I made two identical frames and changed only the delivery and pickup box between them.</figcaption>
+                    <figcaption class="cs-caption">The toggle is built from two identical frames, changing only the delivery and pickup box between them.</figcaption>
                 </figure>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The delivery and pickup toggle microinteraction">
@@ -890,7 +896,7 @@
                 </figure>
 
                 <h3 class="fade-up observe">4. The savings notification</h3>
-                <p class="fade-up observe">Finally, I made a notification that appears when you open the prototype, telling the user they saved some money!</p>
+                <p class="fade-up observe">Finally, a notification appears when you open the prototype, telling the user they saved some money!</p>
                 <figure class="cs-fig cs-fig--small fade-up observe">
                     <!-- No tilt-card here: the tilt effect warped this image -->
                     <div class="cs-media" data-label="Each position of the savings notification">
@@ -913,7 +919,7 @@
         <section id="timing" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Timing and Easing</h2>
-                <p class="fade-up observe">I created these microinteractions not only for decor but as functional tools: to reduce cognitive load, provide immediate feedback and establish a clear motion hierarchy. Every one was built with Smart Animate in Figma, and here are the timings and easing behind each.</p>
+                <p class="fade-up observe">These microinteractions aren&rsquo;t just decor; they&rsquo;re functional tools: to reduce cognitive load, provide immediate feedback and establish a clear motion hierarchy. Every one was built with Smart Animate in Figma, and here are the timings and easing behind each.</p>
 
                 <h3 class="fade-up observe">1. The payment button</h3>
                 <table class="cs-timing fade-up observe">
@@ -988,7 +994,7 @@
                 </p>
 
                 <h3 class="cs-question fade-up observe">So, how do microinteractions support the user journey when ordering food?</h3>
-                <p class="fade-up observe">I wrote an entire essay on this, but for the sake of time, I&rsquo;ll sum it up.</p>
+                <p class="fade-up observe">There&rsquo;s an entire essay on this, but for the sake of time, here&rsquo;s the summary.</p>
                 <p class="fade-up observe">Microinteractions reduce cognitive load, establish a clear visual hierarchy and build trust. In online food delivery, where clarity and reassurance matter, microinteractions lift the Grub platform from a simple ordering tool to an engaging, accessible and seamless experience that supports the user journey when ordering food.</p>
                 <p class="fade-up observe">If you want the full version, the essay is below. Scroll inside the window to read it.</p>
                 <div class="cs-proto-frame cs-proto-frame--essay fade-up observe">
@@ -1007,8 +1013,8 @@
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>No AI was used on Grub.</strong> The research, the Grub brand, the Figma screens, all four microinteractions and the essay are my own work.</p>
-                <p class="fade-up observe">This write-up is in my own words too.</p>
+                <p class="fade-up observe"><strong>No AI was used to make Grub.</strong> The research, the Grub brand, the Figma screens, all four microinteractions and the essay are my own work.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -1016,8 +1022,8 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">I loved this project. Designing a fake food service portal and creating a brand identity were a lot of fun, and working with motion was the best part. I wish I could push this project further and create a fully fledged food service app or website, but I&rsquo;d need a budget, more research and more experience to do so, which is totally okay.</p>
-                <p class="fade-up observe">I learned that motion and microinteractions can make for a better user experience. They give the user a sense of control, help organise the hierarchy of information, and confirm or cancel what the user has just done.</p>
+                <p class="fade-up observe">This project was a lot of fun. Designing a fake food service portal and creating a brand identity were great, and working with motion was the best part. Pushing it further into a fully fledged food service app or website would take a budget, more research and more experience, which is totally okay.</p>
+                <p class="fade-up observe">The big lesson: motion and microinteractions can make for a better user experience. They give the user a sense of control, help organise the hierarchy of information, and confirm or cancel what the user has just done.</p>
                 <p class="fade-up observe">I hope you enjoy it as much as I enjoyed making it!</p>
                 <a class="cs-btn fade-up observe" href="https://jaredrussell.notion.site/Micro-Interactions-2f89a122e2e080a59490d12e7dfd1cf2" target="_blank" rel="noopener">Read my notes on Notion<span class="sr-only"> (opens in a new tab)</span></a>
             </div>
@@ -1171,7 +1177,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -1184,7 +1190,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;

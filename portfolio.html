@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Jared Russell | UnwiseGenius</title>
-    <meta name="description" content="Twelve case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University: UI/UX, branding, motion and graphic design.">
+    <meta name="description" content="Twelve case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on exchange at Colorado Mesa University: UI/UX, branding, motion and graphic design.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/faviconbrain.png">
     <link rel="apple-touch-icon" href="assets/faviconbrain.png">
@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- Portfolio page styles (all prefixed pf- so they never clash with style.css) -->
     <style>
@@ -82,31 +85,33 @@
 
         .pf-main[data-filter="digital-design"] { --pf-bg: var(--pf-violet); }
         .pf-main[data-filter="graphic-design"] { --pf-bg: var(--pf-red); }
-        .pf-main[data-filter="favourites"]     { --pf-bg: var(--pf-blue); }
 
-        /* --- HERO: giant Grotesk title (stretched taller) + filter tabs --- */
+        /* --- HERO: giant 3D "Portfolio" title ---
+           The word is stacked 18 times, each copy pushed a little further back in 3D space,
+           which gives it real depth (like the extruded logo on the home page).
+           The whole stack tilts to follow the cursor, and turns lime on hover. */
         .pf-hero {
-            padding: clamp(24px, 4vw, 56px) 7vw clamp(20px, 3.5vw, 56px);
+            padding: clamp(28px, 4.5vw, 64px) 7vw clamp(28px, 4vw, 64px);
+            perspective: 1600px;
+            perspective-origin: 50% 40%;
         }
 
         .pf-title {
-            --pf-stretch: 1.35;           /* vertical stretch: raise for taller, 1 = no stretch (was 1.18) */
+            --pf-stretch: 1.35;           /* vertical stretch: raise for taller, 1 = no stretch */
+            --d-near: #cbbcff;            /* depth colour just behind the front face */
+            --d-far:  #1d0066;            /* depth colour at the back */
             position: relative;
             display: block;
+            margin: 0;
             font-family: "Space Grotesk", "Grotesk", -apple-system, sans-serif;
             font-weight: 700;
             font-size: 18vw;              /* JS fits this exactly to the container width */
             line-height: 0.86;
-            letter-spacing: -0.02em;      /* a little closer than before (was 0.01em); -0.04em was too tight */
+            letter-spacing: -0.02em;
             white-space: nowrap;
             color: #ffffff;
             cursor: pointer;
-            transform: scaleY(var(--pf-stretch));
-            transform-origin: left top;
-            transition: color 0.25s ease, text-shadow 0.25s ease;
         }
-
-        .pf-title span { display: inline-block; }
 
         /* The giant title is also a button: pressing it goes back to the full "All" view */
         .pf-title-btn {
@@ -119,8 +124,9 @@
             font: inherit;
             color: inherit;
             letter-spacing: inherit;
-            text-align: left;
+            text-align: center;
             cursor: pointer;
+            transform-style: preserve-3d;
         }
 
         .pf-title-btn:focus-visible {
@@ -129,101 +135,136 @@
             border-radius: 6px;
         }
 
-        /* Hover = lime highlight. Pressing it drops back to the normal white state until the cursor leaves. */
+        .pf-3d {
+            position: relative;
+            display: inline-block;
+            transform-style: preserve-3d;
+            transform: rotateX(7deg) rotateY(-12deg) scaleY(var(--pf-stretch));
+            transform-origin: 50% 50%;
+            will-change: transform;
+        }
+
+        .pf-face,
+        .pf-depth {
+            display: block;
+            transition: color 0.25s ease, text-shadow 0.25s ease;
+        }
+
+        .pf-face { position: relative; color: #ffffff; }
+
+        .pf-depth {
+            position: absolute;
+            inset: 0;
+            /* --i = 1 (just behind the face) to 18 (the back); --t = the same as 0 to 1 */
+            transform: translateZ(calc(var(--i) * -0.012em));
+            color: var(--d-far);
+            color: color-mix(in srgb, var(--d-near) calc((1 - var(--t)) * 100%), var(--d-far));
+        }
+
+        .pf-depth--back { text-shadow: 0 0.03em 0.08em rgba(0, 0, 0, 0.35); }
+
+        /* Hover = lime, front and sides. Pressing it drops back to white until the cursor leaves. */
         @media (hover: hover) {
-            .pf-title:hover:not(.is-pressed) {
+            .pf-title:hover:not(.is-pressed) { --d-near: #a8d400; --d-far: #2e3a00; }
+            .pf-title:hover:not(.is-pressed) .pf-face {
                 color: var(--pf-lime);
                 text-shadow: 0 0 0.05em rgba(207, 255, 4, 0.45);
             }
         }
 
-        /* Tabs spread across the same width as the giant title: the first lines up with the "P",
-           the last with the final "o", and the gaps between labels are all equal
-           (equal-width columns left big gaps round "All" and squashed the long labels together). */
-        .pf-tabs {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;              /* on phones the long labels wrap to two lines; "All" sits centred beside them */
-            gap: 0.5em;
-            margin: 0 -0.2em;                 /* cancels the tabs' own side padding, so the text sits flush */
-            padding-top: clamp(10px, 1.8vw, 28px);
-            text-align: center;
-            position: relative;
+        /* --- BODY: sticky filter on the left, projects on the right --- */
+        .pf-body {
+            display: grid;
+            grid-template-columns: minmax(170px, 15vw) minmax(0, 1fr);
+            column-gap: 4vw;
+            align-items: start;
+            padding: 0 7vw clamp(60px, 8vw, 120px);
+        }
+
+        /* The filter list stays in view as you scroll down the projects */
+        .pf-side {
+            position: sticky;
+            top: 28px;
             z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.3rem;
+            padding-top: clamp(8px, 2vw, 24px);
+        }
+
+        .pf-side-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7em;
+            margin-bottom: 0.5rem;
+            font-family: "Rajdhani", sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.85rem, 1vw, 1rem);
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .pf-side-kicker::before {
+            content: "";
+            width: 2em;
+            height: 3px;
+            background-color: var(--pf-lime);
         }
 
         .pf-tab {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.45em;
             background: none;
             border: 0;
+            padding: 0.25em 0;
             font-family: "stolzl", sans-serif;
             font-weight: 400;
             font-style: normal;
-            font-size: clamp(1.05rem, 2.15vw, 2.3rem);
+            font-size: clamp(1.05rem, 1.55vw, 1.6rem);
+            line-height: 1.2;
+            text-align: left;
             color: #ffffff;
             cursor: pointer;
-            padding: 0.3em 0.2em;
             transition: color 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .pf-tab:hover { color: var(--pf-lime); transform: translateY(-2px); }
-        .pf-tab[aria-pressed="true"] { color: var(--pf-lime); }
-        /* The active filter is underlined as well as lime, so colour is never the only signal */
+        .pf-tab:hover { color: var(--pf-lime); transform: translateX(4px); }
+        .pf-tab[aria-pressed="true"] { color: var(--pf-lime); font-weight: 700; transform: translateX(6px); }
+
+        /* The active filter is underlined and bold as well as lime, so colour is never the only signal */
         .pf-tab[aria-pressed="true"] .pf-tab-label {
             text-decoration: underline;
             text-decoration-thickness: 0.12em;
             text-underline-offset: 0.28em;
         }
+
         .pf-tab:focus-visible {
             outline: 2px solid var(--pf-lime);
             outline-offset: 4px;
             border-radius: 6px;
         }
 
-        .pf-tab-label {
-            display: inline-block;
+        .pf-tab-label { display: inline-block; pointer-events: none; }
+
+        .pf-tab-count {
+            font-family: "Space Grotesk", sans-serif;
+            font-weight: 700;
+            font-size: 0.6em;
+            opacity: 0.8;
             pointer-events: none;
         }
 
-        /* --- "ALL" VIEW: coloured year bands --- */
-        .pf-band {
-            display: grid;
-            grid-template-columns: 11.3vw 1fr;
-            align-items: start;
-            padding: clamp(16px, 2.4vw, 36px) 7vw;
-        }
-
-        /* Desktop: the year sits on the left, and the projects are centred on the page,
-           lined up exactly with the filtered views (Digital Design, Graphic Design, My Favourites) */
-        @media (min-width: 901px) {
-            .pf-band { display: block; position: relative; }
-            .pf-band .pf-year { position: absolute; left: 7vw; top: clamp(16px, 2.4vw, 36px); }
-            .pf-band .pf-items { margin: 0 auto; }
-        }
-
-        .pf-band--2026 { background-color: var(--pf-purple); color: #ffffff; }
-        .pf-band--2025 { background-color: var(--pf-lime);   color: #111111; }
-        .pf-band--old  { background-color: var(--pf-red);    color: #ffffff; }
-
-        .pf-year {
-            font-family: "stolzl", sans-serif;
-            font-weight: 700;
-            font-size: clamp(1.3rem, 2.4vw, 2.5rem);
-            line-height: 1;
-            margin-top: 0.1em;
-        }
-
-        .pf-items,
-        .pf-flat {
-            width: min(62vw, 920px);
+        /* --- PROJECT LIST --- */
+        .pf-list-inner {
+            width: min(100%, 920px);
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
-            gap: clamp(24px, 4vw, 60px);
-        }
-
-        /* --- FILTERED VIEW: one centred list --- */
-        .pf-flat {
-            margin: 0 auto;
-            padding: clamp(8px, 2vw, 24px) 0 clamp(60px, 8vw, 120px);
+            gap: clamp(28px, 4vw, 60px);
+            padding-top: clamp(8px, 2vw, 24px);
         }
 
         /* --- PROJECT ROW (fades up as it scrolls into view) --- */
@@ -394,16 +435,28 @@
         }
 
         /* --- RESPONSIVE --- */
+        /* Tablets and phones: the filter becomes a bar across the top that sticks as you scroll */
         @media (max-width: 900px) {
-            .pf-items, .pf-flat { width: min(86vw, 920px); }
-            .pf-band { grid-template-columns: 1fr; row-gap: 14px; }
-            .pf-band .pf-items { width: 100%; }
+            .pf-body { grid-template-columns: 1fr; }
+            .pf-side {
+                top: 0;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: center;
+                gap: 0.5em;
+                margin: 0 -7vw clamp(16px, 3vw, 28px);
+                padding: 10px 7vw;
+                background-color: var(--pf-bg);
+                border-bottom: 2px solid rgba(207, 255, 4, 0.6);
+                transition: background-color 0.5s ease;
+            }
+            .pf-side-kicker { display: none; }
+            .pf-tab, .pf-tab:hover, .pf-tab[aria-pressed="true"] { transform: none; }
         }
 
         @media (max-width: 640px) {
             .pf-item { grid-template-columns: 1fr; row-gap: 14px; }
-            .pf-flat { width: 88vw; }
-            .pf-tab { font-size: 0.95rem; }
+            .pf-tab { font-size: 1rem; }
             .pf-item h3 { font-size: 1.3rem; }
             .pf-item p  { font-size: 1rem; }
             .pf-pill    { font-size: 1rem; }
@@ -411,7 +464,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .pf-item { opacity: 1; transform: none; transition: none; }
-            .pf-main, .pf-thumb, .pf-thumb img, .pf-thumb video, .pf-tab { transition: none; }
+            .pf-main, .pf-thumb, .pf-thumb img, .pf-thumb video, .pf-tab, .pf-side { transition: none; }
         }
     </style>
 </head>
@@ -435,22 +488,25 @@
 
     <main id="pf-main" class="pf-main" data-filter="all">
 
-        <!-- === HERO: title + filters === -->
+        <!-- === HERO: the 3D title === -->
         <section class="pf-hero">
-            <!-- Pressing the title (or "All") shows every project again -->
-            <h1 class="pf-title" id="pf-title"><button type="button" class="pf-title-btn" id="pf-title-btn" aria-label="Portfolio: show all projects"><span>Portfolio</span></button></h1>
-
-            <div class="pf-tabs" role="group" aria-label="Filter projects">
-                <button type="button" class="pf-tab" data-filter="all"            aria-pressed="true"  aria-label="All projects"><span class="pf-tab-label">All</span></button>
-                <button type="button" class="pf-tab" data-filter="digital-design" aria-pressed="false" aria-label="Digital Design"><span class="pf-tab-label">Digital Design</span></button>
-                <button type="button" class="pf-tab" data-filter="graphic-design" aria-pressed="false" aria-label="Graphic Design"><span class="pf-tab-label">Graphic Design</span></button>
-                <button type="button" class="pf-tab" data-filter="favourites"     aria-pressed="false" aria-label="My Favourites"><span class="pf-tab-label">My Favourites</span></button>
-            </div>
-            <p id="pf-status" class="sr-only" aria-live="polite"></p>
+            <!-- Pressing the title shows every project again. The visible letters are a decorative 3D stack
+                 (built by the script below), so screen readers only hear the button's label. -->
+            <h1 class="pf-title" id="pf-title"><button type="button" class="pf-title-btn" id="pf-title-btn" aria-label="Portfolio: show all projects"><span class="pf-3d" id="pf-3d" aria-hidden="true"><span class="pf-face">Portfolio</span></span></button></h1>
         </section>
 
-        <!-- === PROJECT LIST (rendered by the script below) === -->
-        <div id="pf-list"></div>
+        <!-- === FILTER (left, sticky) + PROJECT LIST (right, rendered by the script below) === -->
+        <div class="pf-body" id="pf-body">
+            <div class="pf-side" role="group" aria-label="Filter projects">
+                <span class="pf-side-kicker" aria-hidden="true">Filter</span>
+                <button type="button" class="pf-tab" data-filter="all"            aria-pressed="true"><span class="pf-tab-label">All</span><span class="pf-tab-count" data-count="all"></span></button>
+                <button type="button" class="pf-tab" data-filter="digital-design" aria-pressed="false"><span class="pf-tab-label">Digital Design</span><span class="pf-tab-count" data-count="digital-design"></span></button>
+                <button type="button" class="pf-tab" data-filter="graphic-design" aria-pressed="false"><span class="pf-tab-label">Graphic Design</span><span class="pf-tab-count" data-count="graphic-design"></span></button>
+            </div>
+            <p id="pf-status" class="sr-only" aria-live="polite"></p>
+
+            <div id="pf-list"></div>
+        </div>
         <noscript><p style="padding:40px 7vw">Please enable JavaScript to see my projects, or <a href="contact.html" style="color:#CFFF04">get in touch</a>.</p></noscript>
     </main>
 
@@ -489,7 +545,7 @@
             nested: {
                 title: "Nested – #GRRMONDAYS",
                 img: "assets/nested-logo.png", tile: "#FFC9C4", ink: "#111111", fit: "contain",
-                desc: "A typography project in which I turned one phrase, #GRRMONDAYS, into three pieces of nested type: a motion graphic, a 3D printed balloon and a poster. Focused on Typography, Motion &amp; 3D Printing.",
+                desc: "A typography project that turns one phrase, #GRRMONDAYS, into three pieces of nested type: a motion graphic, a 3D printed balloon and a poster. Focused on Typography, Motion &amp; 3D Printing.",
                 caseStudy: "nested.html"
             },
             artbeaut: {
@@ -501,7 +557,7 @@
             sugar: {
                 title: "The Anatomy of Sugar",
                 img: "assets/theanatomyofsugar.png", tile: "#D96BD8", ink: "#111111",
-                desc: "A project in which I had to create a catalogue that would sell a product. I photographed more than 30 kinds of sweets and presented them in a Saul Bass design style.",
+                desc: "A catalogue built to sell a product: more than 30 kinds of sweets, photographed and then presented in Saul Bass&rsquo;s design style.",
                 caseStudy: "anatomyofsugar.html"
             },
             bite: {
@@ -513,7 +569,7 @@
             shining: {
                 title: "Title Sequence Refresh for The Shining",
                 img: "assets/TheShiningPreview.mp4", tile: "#2F6FB2", ink: "#ffffff",
-                desc: "A Colorado Mesa University project in which I refreshed a chosen title sequence for a movie or show, to appeal to a younger demographic. For this, I chose The Shining.",
+                desc: "A Colorado Mesa University project: refresh the title sequence of a movie or show so it appeals to a younger audience. The film chosen was The Shining.",
                 caseStudy: "theshining.html"
             },
             mousepad: {
@@ -560,18 +616,15 @@
             }
         };
 
-        // "All" view: grouped by year, in this order
-        const GROUPS = [
-            { key: "2026", label: "2026",         ids: ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad"] },
-            { key: "2025", label: "2025",         ids: ["orion", "grub", "scran", "ava", "xp", "pioneers"] }
-        ];
+        // "All" view: every project, in this order (newest first)
+        const ALL = ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "orion", "grub", "scran", "ava", "xp", "pioneers"];
 
         // Filtered views: which projects show, and in what order.
         // Every project above is a full case study, so every card gets the pink "Case Study" label.
         const FILTERS = {
+            "all":            ALL,
             "digital-design": ["orion", "grub", "scran", "ava", "xp"],
-            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"],
-            "favourites":     ["xp", "grub", "bite", "shining", "scran"]
+            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"]
         };
 
         /* ==================================================================
@@ -581,6 +634,7 @@
         const list   = document.getElementById("pf-list");
         const status = document.getElementById("pf-status");
         const title  = document.getElementById("pf-title");
+        const body   = document.getElementById("pf-body");
         const tabs   = Array.from(document.querySelectorAll(".pf-tab"));
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canHover     = window.matchMedia("(hover: hover)").matches;
@@ -624,8 +678,9 @@
         }
 
         /* ==================================================================
-           MOTION 2: Scroll reveal (items fade up in a stagger, year labels
-           decrypt) + videos only play while they are on screen
+           MOTION 2: Scroll reveal (items fade up in a stagger, starting just
+           BEFORE they reach the screen, so you never scroll onto an empty
+           purple gap) + videos only play while they are on screen
            ================================================================== */
         const revealObserver = ("IntersectionObserver" in window)
             ? new IntersectionObserver((entries, obs) => {
@@ -633,15 +688,11 @@
                 entries.forEach(entry => {
                     if (!entry.isIntersecting) return;
                     const el = entry.target;
-                    if (el.classList.contains("pf-year")) {
-                        scrambleElement(el);
-                    } else {
-                        el.style.transitionDelay = (n++ * 80) + "ms";
-                        el.classList.add("is-in");
-                    }
+                    el.style.transitionDelay = (n++ * 70) + "ms";
+                    el.classList.add("is-in");
                     obs.unobserve(el);
                 });
-            }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" })
             : null;
 
         const videoObserver = ("IntersectionObserver" in window && !reduceMotion)
@@ -711,22 +762,12 @@
 
             tabs.forEach(btn => btn.setAttribute("aria-pressed", String(btn.dataset.filter === filter)));
 
-            let count = 0;
-
-            if (filter === "all") {
-                list.innerHTML = GROUPS.map(g => `
-                    <section class="pf-band pf-band--${g.key}" aria-label="${g.label}">
-                        <h2 class="pf-year">${g.label}</h2>
-                        <div class="pf-items">
-                            ${g.ids.map(id => { count++; return itemHTML(PROJECTS[id], id); }).join("")}
-                        </div>
-                    </section>`).join("");
-            } else {
-                list.innerHTML = `
-                    <div class="pf-flat">
-                        ${FILTERS[filter].map(id => { count++; return itemHTML(PROJECTS[id], id); }).join("")}
+            const ids = FILTERS[filter];
+            const count = ids.length;
+            list.innerHTML = `
+                    <div class="pf-list-inner">
+                        ${ids.map(id => itemHTML(PROJECTS[id], id)).join("")}
                     </div>`;
-            }
 
             status.textContent = count + (count === 1 ? " project shown" : " projects shown");
 
@@ -734,7 +775,7 @@
             if (revealObserver) revealObserver.disconnect();
             if (videoObserver) videoObserver.disconnect();
 
-            list.querySelectorAll(".pf-item, .pf-year").forEach(el => {
+            list.querySelectorAll(".pf-item").forEach(el => {
                 if (revealObserver) revealObserver.observe(el);
                 else el.classList.add("is-in");
             });
@@ -786,12 +827,12 @@
         }
 
         /* ==================================================================
-           FILTER TABS + URL HASH (#digital-design, #graphic-design, #favourites)
-           "All", the giant title, or clicking the active tab again returns to the full view.
+           FILTER TABS + URL HASH (#digital-design, #graphic-design)
+           "All" or the giant title returns to the full view. An old #favourites link just opens "All".
            ================================================================== */
         function filterFromHash() {
             const name = location.hash.replace("#", "");
-            return FILTERS[name] ? name : "all";
+            return (FILTERS[name] && name !== "all") ? name : "all";
         }
 
         function setHash(filter) {
@@ -805,11 +846,28 @@
             }
         }
 
+        // Show how many projects are in each filter, e.g. "Digital Design 5"
+        tabs.forEach(btn => {
+            const n = FILTERS[btn.dataset.filter].length;
+            const label = btn.querySelector(".pf-tab-label").textContent;
+            btn.querySelector(".pf-tab-count").textContent = n;
+            btn.setAttribute("aria-label", label + ", " + n + " projects");
+        });
+
+        // After switching filter part-way down the page, jump back to the start of the list
+        function toListTop() {
+            if (body.getBoundingClientRect().top < 0) {
+                body.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+            }
+        }
+
         tabs.forEach(btn => {
             btn.addEventListener("click", () => {
-                const next = current === btn.dataset.filter ? "all" : btn.dataset.filter;
+                const next = btn.dataset.filter;
+                if (next === current) return;
                 render(next);
                 setHash(next);
+                toListTop();
             });
         });
 
@@ -818,23 +876,37 @@
         });
 
         /* ==================================================================
-           GIANT TITLE: fit to full width, stretch taller, lime on hover
+           GIANT 3D TITLE
+           - builds the depth layers behind the front face
+           - fits the word to the width of the page
+           - tilts towards the cursor (eased, so it glides like the home page logo)
            ================================================================== */
+        const pf3d   = document.getElementById("pf-3d");
+        const LAYERS = 18;   // more layers = deeper letters
+
+        for (let i = LAYERS; i >= 1; i--) {
+            const layer = document.createElement("span");
+            layer.className = "pf-depth" + (i === LAYERS ? " pf-depth--back" : "");
+            layer.textContent = "Portfolio";
+            layer.style.setProperty("--i", i);
+            layer.style.setProperty("--t", ((i - 1) / (LAYERS - 1)).toFixed(3));
+            pf3d.insertBefore(layer, pf3d.firstChild);   // behind the front face
+        }
+
         function fitTitle() {
-            const span = title.querySelector("span");
             const stretch = parseFloat(getComputedStyle(title).getPropertyValue("--pf-stretch")) || 1;
 
             title.style.fontSize = "100px";
-            title.style.marginBottom = "0px";
-
-            const target = title.clientWidth;
-            const natural = span.getBoundingClientRect().width;
+            const target  = title.clientWidth * 0.92;   // a little room, so the near side never pokes off the page when it turns
+            const natural = pf3d.offsetWidth;           // layout width, ignoring the 3D tilt
             if (natural > 0) {
                 title.style.fontSize = (100 * target / natural) + "px";
             }
 
-            // scaleY doesn't change layout height, so add back the extra space it takes up
-            title.style.marginBottom = (title.offsetHeight * (stretch - 1)) + "px";
+            // The stretch grows the word from its middle, so add the extra height back above and below
+            const extra = pf3d.offsetHeight * (stretch - 1) / 2;
+            title.style.paddingTop = extra + "px";
+            title.style.paddingBottom = extra + "px";
         }
 
         let fitQueued = false;
@@ -844,12 +916,56 @@
             requestAnimationFrame(() => { fitQueued = false; fitTitle(); });
         }
 
-        // Press the title = back to the normal white state (until the cursor leaves and comes back)
-        // Press the title = back to the original "All" view, at the top of the list
+        // Rest angle, and how far it turns towards the cursor
+        const REST_X = 7, REST_Y = -12, TURN_X = 12, TURN_Y = 24;
+        const tilt = { x: REST_X, y: REST_Y, tx: REST_X, ty: REST_Y };
+
+        const STRETCH = getComputedStyle(title).getPropertyValue("--pf-stretch").trim() || "1";
+
+        function setTilt() {
+            const stretch = STRETCH;
+            pf3d.style.transform = `rotateX(${tilt.x.toFixed(2)}deg) rotateY(${tilt.y.toFixed(2)}deg) scaleY(${stretch})`;
+        }
+
+        if (!reduceMotion) {
+            if (canHover) {
+                // Follows the cursor anywhere on the page, like the home page logo
+                window.addEventListener("mousemove", (e) => {
+                    const mx = (e.clientX / window.innerWidth) * 2 - 1;
+                    const my = (e.clientY / window.innerHeight) * 2 - 1;
+                    tilt.ty = mx * TURN_Y;
+                    tilt.tx = REST_X - my * TURN_X;
+                });
+            }
+
+            let heroVisible = true;
+            if ("IntersectionObserver" in window) {
+                new IntersectionObserver(entries => { heroVisible = entries[0].isIntersecting; })
+                    .observe(document.querySelector(".pf-hero"));
+            }
+
+            const start = performance.now();
+            (function loop(now) {
+                requestAnimationFrame(loop);
+                if (!heroVisible) return;
+                if (!canHover) {
+                    // Touch screens have no cursor, so the word sways gently on its own
+                    const t = (now - start) / 1000;
+                    tilt.ty = Math.sin(t * 0.6) * 16;
+                    tilt.tx = REST_X + Math.sin(t * 0.45) * 4;
+                }
+                tilt.x += (tilt.tx - tilt.x) * 0.07;
+                tilt.y += (tilt.ty - tilt.y) * 0.07;
+                setTilt();
+            })(start);
+        }
+
+        // Press the title = back to the full "All" view
         document.getElementById("pf-title-btn").addEventListener("click", () => {
             if (current !== "all") {
                 render("all");
                 setHash("all");
+                toListTop();
             }
         });
 

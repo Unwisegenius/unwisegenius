@@ -20,7 +20,10 @@
     <link rel="stylesheet" href="https://use.typekit.net/inw8ngx.css">
 
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
+
+    <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
+    <script src="site-tools.js?v=1"></script>
 
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
@@ -366,6 +369,14 @@
 
         .cs-grid--3 { grid-template-columns: repeat(3, 1fr); }
 
+        /* Spray cans: the PNG is transparent, so it sits on burnt orange instead of the purple band.
+           Orange sits opposite the mint and blue on the colour wheel, and keeps the black cans,
+           the white cap and the black and white labels readable (purple made the black ones disappear). */
+        .cs-media--cans {
+            background-color: #C2410C;
+            padding: clamp(10px, 2vw, 28px) clamp(8px, 1.5vw, 20px);
+        }
+
         /* Up close: all three photos in one 4:3 shape, so the row lines up
            (the portrait photo is trimmed at the top and bottom) */
         .cs-closeups .cs-media img {
@@ -545,12 +556,13 @@
         /* --- SCROLL REVEAL --- */
         .fade-up, .fade-in, .fade-right, .fade-left {
             opacity: 0;
-            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        .fade-up    { transform: translateY(40px); }
-        .fade-right { transform: translateX(-40px); }
-        .fade-left  { transform: translateX(40px); }
+        /* Short moves and an early start, so nothing is still invisible when it reaches the screen */
+        .fade-up    { transform: translateY(24px); }
+        .fade-right { transform: translateX(-24px); }
+        .fade-left  { transform: translateX(24px); }
 
         .is-visible { opacity: 1; transform: none; }
 
@@ -626,7 +638,7 @@
         <section id="summary" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Summary of Project</h2>
-                <p class="fade-up observe stagger-1">Bite is a spray painting project where I stole a graffiti artist&rsquo;s alphabet and turned it into the word LUCKY, taking it from sketch to digital plan to finished wall.</p>
+                <p class="fade-up observe stagger-1">Bite is a spray painting project that steals a graffiti artist&rsquo;s alphabet and turns it into the word LUCKY, taking it from sketch to digital plan to finished wall.</p>
                 <p class="fade-up observe stagger-1">The title comes from graffiti slang: to &ldquo;bite&rdquo; is to copy another writer&rsquo;s style, which is exactly what the brief asked for.</p>
 
                 <div class="cs-duo">
@@ -678,7 +690,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link"><strong>none</strong></a>.</p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">none in the artwork; spelling and grammar checks on the write-up</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -690,11 +702,11 @@
         <section id="brief" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
-                <p class="fade-up observe">This project is a fun one! I was given the task of stealing a graffiti artist&rsquo;s alphabet and making it into a chosen word, which in this case was LUCKY. I had to sketch it out, plan it out, and then spray it out.</p>
-                <p class="fade-up observe">The graffiti artist I was given was ESOW, a Japanese artist who doesn&rsquo;t specifically do spray painting but is a jack of all trades when it comes to creating art. His style has big, bold lettering with little characters in the letters, so it was really fun to do.</p>
+                <p class="fade-up observe">This project is a fun one! The task was to steal a graffiti artist&rsquo;s alphabet and turn it into a chosen word, which in this case was LUCKY. Sketch it out, plan it out, then spray it out.</p>
+                <p class="fade-up observe">My assigned artist was ESOW, a Japanese artist who doesn&rsquo;t specifically do spray painting but is a jack of all trades when it comes to creating art. His style has big, bold lettering with little characters in the letters, so it was really fun to do.</p>
 
                 <h3 class="fade-up observe">The concept</h3>
-                <p class="fade-up observe">My idea was to make ESOW&rsquo;s little characters stand out more. I chose mint green and light blue because the characters stand out against them, and the two colours work well together on a gradient.</p>
+                <p class="fade-up observe">The idea was to make ESOW&rsquo;s little characters stand out more. Mint green and light blue made the cut because the characters pop against them, and the two colours work well together on a gradient.</p>
                 <p class="fade-up observe">LUCKY was chosen by a class vote. Each of us was given a different artist&rsquo;s alphabet and had to recreate that artist&rsquo;s lettering, so the class agreed on one neutral word for everyone to paint.</p>
             </div>
         </section>
@@ -703,7 +715,7 @@
         <section id="planning" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Sketching and Planning</h2>
-                <p class="fade-up observe">The first thing I did was find out what his alphabet was. This was the image that was supplied.</p>
+                <p class="fade-up observe">The first step was finding out what his alphabet looked like. This was the image supplied with the brief.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="ESOW alphabet">
                         <img src="assets/esowsalphabet.png" width="3304" height="2158" alt="ESOW&rsquo;s full alphabet: chunky, rounded capital letters with small cartoon characters inside them" loading="lazy" decoding="async">
@@ -712,7 +724,7 @@
                     <figcaption class="cs-caption">ESOW&rsquo;s alphabet: chunky, rounded letters with little characters living inside them. Those characters were the part I most wanted to keep. Lettering by ESOW; image supplied with the brief.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">When I first saw it, I was very excited, as I felt it was a fun and very expressive typeface. With that, I did a sketch of what the word would look like. The chosen word was LUCKY.</p>
+                <p class="fade-up observe">Seeing it for the first time was exciting: it&rsquo;s a fun and very expressive typeface. Next came a sketch of what LUCKY would look like in it.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Sketch of the word LUCKY">
                         <img src="assets/luckysketch.png" width="5100" height="3300" alt="Pencil sketch of LUCKY on grid paper in ESOW&rsquo;s rounded letters, with small faces drawn inside the letters" loading="lazy" decoding="async">
@@ -721,7 +733,7 @@
                     <figcaption class="cs-caption">The first sketch: working out how the five letters lock together before any paint was involved.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">After the sketch was done, I made a digital painting in Photoshop, and then placed it on the wall to get a visual reference of what it should look like.</p>
+                <p class="fade-up observe">From the sketch came a digital painting in Photoshop, placed onto a photo of the wall as a visual reference for the final piece.</p>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="Digital painting of LUCKY on the wall">
                         <img src="assets/digitalpaintingoflucky.png" width="5100" height="3300" alt="The Photoshop plan: LUCKY in mint green and light blue with a black outline, placed on a photo of the graffiti-covered wall" loading="lazy" decoding="async">
@@ -730,7 +742,7 @@
                     <figcaption class="cs-caption">The Photoshop plan on a photo of the wall, so I could check the size and colours before buying a single can.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">Then the project came to a bit of a standstill. The piece was mine, but the wall time was booked for the whole class, so I had to wait a month before I was allowed to spray, which I did from 21st to 28th October.</p>
+                <p class="fade-up observe">Then the project came to a bit of a standstill. The piece was mine, but the wall time was booked for the whole class, so there was a month&rsquo;s wait before spraying could start, from 21st to 28th October.</p>
             </div>
         </section>
 
@@ -738,18 +750,18 @@
         <section id="spraying" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Spraying and Painting</h2>
-                <p class="fade-up observe">On the Saturday, when the weather was good, I woke up around 9am to start spraying my piece. I started by doing a black outline of the shape of the word LUCKY.</p>
+                <p class="fade-up observe">On the Saturday, with good weather, it was up around 9am to start spraying. First came a black outline of the shape of the word LUCKY.</p>
                 <figure class="cs-fig fade-up observe">
-                    <div class="cs-media tilt-card" data-label="Spraying the black outline">
+                    <div class="cs-media" data-label="Spraying the black outline">
                         <video src="assets/blackoutline.mp4" width="1920" height="1080" muted loop playsinline preload="metadata" controls aria-label="Time-lapse video of me spraying the black outline of LUCKY"></video>
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
                     <figcaption class="cs-caption">The black outline went on first, giving me a frame to fill and a guide for every colour after it.</figcaption>
                 </figure>
 
-                <p class="fade-up observe">I then started to paint inside the outline. I chose a mint green and a light blue with a grey gradient in the middle to separate them, as I felt it worked best with the word and the artist&rsquo;s style. I also wanted to challenge myself: instead of using one colour, I wanted to use five. The colours were max green, costa brava blue, black, white and sputnik grey.</p>
+                <p class="fade-up observe">Then the colour went in, inside the outline: mint green and light blue, with a grey gradient in the middle to separate them, which worked best with the word and the artist&rsquo;s style. It was also a chance for a challenge: five colours instead of one. The colours were max green, costa brava blue, black, white and sputnik grey.</p>
                 <figure class="cs-fig fade-up observe">
-                    <div class="cs-media tilt-card" data-label="The spray cans used">
+                    <div class="cs-media cs-media--cans tilt-card" data-label="The spray cans used">
                         <img src="assets/spraycans.png" width="1280" height="590" alt="Five spray cans in a row, labelled Max Green, Costa Brava Blue, Black, White and Sputnik Grey" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
@@ -765,7 +777,7 @@
                     <figcaption class="cs-caption">The black outline on the wall, before any colour went in.</figcaption>
                 </figure>
 
-                <h3 class="fade-up observe">Up close</h3>
+                <h3 class="fade-up observe">In situ: the finished piece</h3>
                 <div class="cs-grid cs-grid--3 cs-closeups">
                     <figure class="fade-up observe">
                         <div class="cs-media tilt-card" data-label="Close-up of a character inside a letter">
@@ -796,7 +808,8 @@
         <section id="ai" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe">I didn&rsquo;t use AI at any stage of Bite. The sketch, the Photoshop plan, the colour choices and the spraying were all done by hand, and so was this write-up.</p>
+                <p class="fade-up observe"><strong>No AI was used to make Bite.</strong> The sketch, the Photoshop plan, the colour choices and the spraying were all done by hand.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
             </div>
         </section>
 
@@ -804,7 +817,7 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <p class="fade-up observe">This was the first time I ever spray painted, and I&rsquo;m proud of what I&rsquo;ve done, but I do have my gripes with it and I know I can do better. For starters, the final piece looks different to the original plan. I would argue it looks better than the original because of the enlarged details in the letters, but it really should look like what I originally planned.</p>
+                <p class="fade-up observe">This was my first ever spray painting, and I&rsquo;m proud of it, but it has its gripes and there&rsquo;s room to do better. For starters, the final piece looks different to the original plan. It arguably looks better, thanks to the enlarged details in the letters, but it really should match the plan.</p>
                 <div class="cs-split cs-compare">
                     <figure class="fade-right observe">
                         <div class="cs-media tilt-card" data-label="The Photoshop plan">
@@ -821,9 +834,9 @@
                         <figcaption class="cs-caption">The wall: what I actually painted. The details inside the letters are bigger and the gradient is harsher.</figcaption>
                     </figure>
                 </div>
-                <p class="fade-up observe">The gradient in the middle doesn&rsquo;t fade in well with the green and the blue. I struggled a lot trying to get it right and I still think it looks okay, but next time I go spray painting, that is something I&rsquo;ll think about while spraying.</p>
-                <p class="fade-up observe">Some feedback I got was that the lines weren&rsquo;t very clean and were a bit rough, so that is something I would definitely think about on my next spray project, which I hope is soon. I think I want to do a mural next time, so that may be something I do in my own time.</p>
-                <p class="fade-up observe">But enough of being hard on myself. I do think I did a good job for someone who had never touched a spray can in his life, and this project shows the potential I have for my next spray piece.</p>
+                <p class="fade-up observe">The gradient in the middle doesn&rsquo;t fade in well with the green and the blue. Getting it right was a real struggle, and it still looks okay, but it&rsquo;s the first thing to think about on the next spray piece.</p>
+                <p class="fade-up observe">Feedback on the piece was that the lines weren&rsquo;t very clean and were a bit rough, so cleaner lines are another goal for the next spray project, hopefully soon. A mural might be next, maybe in my own time.</p>
+                <p class="fade-up observe">But enough of being hard on myself. For someone who had never touched a spray can before, this was a good job, and it shows real potential for the next piece.</p>
             </div>
         </section>
 
@@ -973,7 +986,7 @@
                     obs.unobserve(entry.target);
                 });
             // Reveal slightly before an element reaches the screen, so fast scrolling never shows empty white bands
-            }, { threshold: 0, rootMargin: "0px 0px 15% 0px" });
+            }, { threshold: 0, rootMargin: "0px 0px 25% 0px" });
 
             toAnimate.forEach(el => observer.observe(el));
         } else {
@@ -986,7 +999,8 @@
         if (!reduceMotion && canHover) {
             document.addEventListener("mousemove", (e) => {
                 const card = e.target.closest && e.target.closest(".tilt-card");
-                if (!card) return;
+                // Videos you can play and pause never tilt (the moving frame made the controls hard to use)
+                if (!card || card.querySelector("video[controls]")) return;
                 const rect = card.getBoundingClientRect();
                 const x = e.clientX - rect.left - rect.width / 2;
                 const y = e.clientY - rect.top - rect.height / 2;
