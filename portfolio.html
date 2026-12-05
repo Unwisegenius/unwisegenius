@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Jared Russell | UnwiseGenius</title>
-    <meta name="description" content="Eleven case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University: UI/UX, branding, motion and graphic design.">
+    <meta name="description" content="Twelve case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University: UI/UX, branding, motion and graphic design.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/faviconbrain.png">
     <link rel="apple-touch-icon" href="assets/faviconbrain.png">
@@ -268,6 +268,13 @@
             transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        /* Cards with fit: "contain" show the whole image, smaller, on their tile colour */
+        .pf-thumb--contain img,
+        .pf-thumb--contain video {
+            object-fit: contain;
+            padding: 7%;
+        }
+
         .pf-item:hover .pf-thumb img,
         .pf-item:hover .pf-thumb video { transform: scale(1.05); }
 
@@ -475,8 +482,16 @@
                    Paths must match the real filename, including capitals.
            - tile / ink: fallback tile colour + text colour if the file is missing
            - caseStudy: the page the card + title link to (omit for no link)
+           - fit: "contain" shrinks the image to sit inside the card, with the tile colour around it
+                  (leave it out to fill the card edge to edge, like the others)
            ================================================================== */
         const PROJECTS = {
+            nested: {
+                title: "Nested – #GRRMONDAYS",
+                img: "assets/nested-logo.png", tile: "#FFC9C4", ink: "#111111", fit: "contain",
+                desc: "A typography project in which I turned one phrase, #GRRMONDAYS, into three pieces of nested type: a motion graphic, a 3D printed balloon and a poster. Focused on Typography, Motion &amp; 3D Printing.",
+                caseStudy: "nested.html"
+            },
             artbeaut: {
                 title: "Art Beaut – A Variable Display Typeface",
                 img: "assets/Art%20Beaut%20Portfolio%20Card.png", tile: "#2B4C9B", ink: "#ffffff",
@@ -547,7 +562,7 @@
 
         // "All" view: grouped by year, in this order
         const GROUPS = [
-            { key: "2026", label: "2026",         ids: ["artbeaut", "sugar", "bite", "shining", "mousepad"] },
+            { key: "2026", label: "2026",         ids: ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad"] },
             { key: "2025", label: "2025",         ids: ["orion", "grub", "scran", "ava", "xp", "pioneers"] }
         ];
 
@@ -555,7 +570,7 @@
         // Every project above is a full case study, so every card gets the pink "Case Study" label.
         const FILTERS = {
             "digital-design": ["orion", "grub", "scran", "ava", "xp"],
-            "graphic-design": ["artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"],
+            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"],
             "favourites":     ["xp", "grub", "bite", "shining", "scran"]
         };
 
@@ -655,6 +670,7 @@
 
         function itemHTML(p, id) {
             const url = p.caseStudy;
+            const fitClass = p.fit === "contain" ? " pf-thumb--contain" : "";
 
             const thumbInner = `
                         ${mediaHTML(p)}
@@ -664,8 +680,8 @@
             // Thumbnail + title both link to the project page. The thumbnail link is skipped by
             // keyboard/screen readers because the title link already goes to the same place.
             const thumb = url
-                ? `<a class="pf-thumb" href="${url}" tabindex="-1" aria-hidden="true" style="--tile:${p.tile}; --ink:${p.ink}">${thumbInner}</a>`
-                : `<div class="pf-thumb" style="--tile:${p.tile}; --ink:${p.ink}">${thumbInner}</div>`;
+                ? `<a class="pf-thumb${fitClass}" href="${url}" tabindex="-1" aria-hidden="true" style="--tile:${p.tile}; --ink:${p.ink}">${thumbInner}</a>`
+                : `<div class="pf-thumb${fitClass}" style="--tile:${p.tile}; --ink:${p.ink}">${thumbInner}</div>`;
 
             const heading = url
                 ? `<h3><a class="pf-title-link" href="${url}">${p.title}</a></h3>`

@@ -22,6 +22,9 @@
     <!-- Global CSS (keep this ?v= number in sync with the other pages) -->
     <link rel="stylesheet" href="style.css?v=7">
 
+    <!-- 3D viewer for the printed balloon (Google's model-viewer) -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.4.0/dist/model-viewer.min.js"></script>
+
     <!-- If JavaScript is off, show everything instead of leaving content faded out -->
     <noscript>
         <style>
@@ -893,6 +896,33 @@
         main a.cs-btn:hover,
         main a.cs-btn:focus-visible { background-color: var(--cs-purple); color: #ffffff; transform: translateY(-2px); }
 
+        /* --- 3D VIEWER (Nested): drag to spin the printed balloon --- */
+        .cs-3d {
+            width: min(820px, 100%);
+            margin: clamp(20px, 3vw, 40px) auto;
+        }
+        .cs-3d model-viewer {
+            display: block;
+            width: 100%;
+            height: min(70vh, 640px);
+            border-radius: clamp(8px, 1vw, 14px);
+            background: radial-gradient(circle at 50% 40%, #ffffff 0%, #ececf3 70%, #dcdce8 100%);
+            --poster-color: transparent;
+            --progress-bar-color: var(--cs-purple);
+            outline-offset: 4px;
+        }
+        .cs-3d model-viewer:focus-visible { outline: 3px solid var(--cs-purple); }
+        .cs-3d-hint {
+            display: block;
+            margin-top: 0.6rem;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.9rem, 1.1vw, 1rem);
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            opacity: 0.85;
+        }
+
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     </style>
 </head>
@@ -996,7 +1026,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.8L20 10l-5 3.6L16.8 20 12 16.4 7.2 20 9 13.6 4 10l6.1-1.2z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link">the poster&rsquo;s chrome letters and the write-up</a>.</p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">the poster&rsquo;s chrome letters, the mockups and the write-up</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -1104,10 +1134,32 @@
                 <h3 class="fade-up observe">Modelling it</h3>
                 <p class="fade-up observe">The hardest part was getting the letters to wrap around the balloon while keeping them consistent. They couldn&rsquo;t just sit on the surface. They had to connect to the balloon and bend with its curve, which was tricky to get right.</p>
                 <p class="fade-up observe">I watched some tutorials online on how to wrap shapes around a curved surface. I also made sure every letter had the same extrude and depth, so they&rsquo;d be strong enough to print and none of them would snap or fall off.</p>
-                <!-- TODO (optional): a screenshot of the model in Shapr3D would show the wrapping really well -->
                 <h3 class="fade-up observe">Printing it</h3>
                 <p class="fade-up observe">Printing it went well. I found it funny that it printed from the top down and built a platform for itself to stand on, which ended up hiding the hashtag. Once it finished, taking off all the supports was easy as well.</p>
                 <p class="fade-up observe">The final print came out in a green-to-yellow filament, about 10&nbsp;cm across, small enough to hold in one hand.</p>
+
+                <!-- The model to play with: assets/nested-balloon.glb is a lighter web copy of jaredR321_nested_C.stl
+                     (the 43 MB print file), with the green-to-yellow filament added as a colour fade -->
+                <figure class="cs-3d fade-up observe">
+                    <model-viewer
+                        src="assets/nested-balloon.glb"
+                        poster="assets/nested-balloon-poster.png"
+                        alt="A 3D model of the #GRRMONDAYS balloon: curved letters caged around a hollow balloon, with a knot at the bottom. Drag to rotate it."
+                        camera-controls
+                        disable-zoom
+                        auto-rotate
+                        auto-rotate-delay="0"
+                        rotation-per-second="18deg"
+                        camera-orbit="35deg 78deg auto"
+                        interaction-prompt="auto"
+                        touch-action="pan-y"
+                        shadow-intensity="1"
+                        exposure="1.05"
+                        loading="lazy">
+                    </model-viewer>
+                    <span class="cs-3d-hint">Drag to spin it round</span>
+                    <figcaption class="cs-caption">The 3D model I printed from. Spin it round to read the letters wrapping around the balloon.</figcaption>
+                </figure>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media" data-label="The finished 3D print">
                         <video src="assets/nested-print.mp4#t=0.1" width="1080" height="1920" style="--r: 1080 / 1920" muted loop playsinline preload="metadata" controls aria-label="The finished 3D print being turned in a hand: a green-to-yellow balloon caged in curved letters"></video>
@@ -1138,6 +1190,24 @@
                 <h3 class="fade-up observe">Colour</h3>
                 <p class="fade-up observe">The letters are a teal-blue chrome with warm yellow and orange edges. They sit on a soft coral glow that fades out to a pale background with a fine dot grid, so the balloon looks like it&rsquo;s lit from behind.</p>
                 <p class="fade-up observe">It was set up as a 12 &times; 12 inch print with bleed.</p>
+                <h3 class="fade-up observe">Printed and cut</h3>
+                <p class="fade-up observe">Once it was printed, I cut it down to size.</p>
+                <div class="cs-grid cs-grid--2">
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media tilt-card" data-label="Me holding the printed poster">
+                            <img src="assets/mewiththeposter.jpg" width="2000" height="1500" alt="Me in a university corridor, smiling and holding up the printed #GRRMONDAYS poster" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Me with the printed poster, fresh off the printer.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-2">
+                        <div class="cs-media tilt-card" data-label="The cut poster pinned up">
+                            <img src="assets/postercut.jpg" width="1500" height="2000" alt="The cut #GRRMONDAYS poster pinned to a corkboard" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">The poster cut to size and pinned up on the corkboard.</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -1155,29 +1225,20 @@
                 </ul>
                 <p class="fade-up observe">Together they go from flat and cartoony, to a physical object, to something glossy and almost real.</p>
 
-                <!-- TODO: mockups of all three. Drop the files into assets/ with these names and they'll appear;
-                     until then, each shows a labelled placeholder tile. -->
-                <div class="cs-grid cs-grid--3">
-                    <figure class="fade-up observe stagger-1" data-optional>
-                        <div class="cs-media tilt-card" data-label="Motion graphic mockup">
-                            <img src="assets/nested-mockup-motion.png" alt="Mockup of the #GRRMONDAYS motion graphic playing on a phone" loading="lazy" decoding="async">
+                <div class="cs-grid cs-grid--2">
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media tilt-card" data-label="3D object mockup: a Christmas ornament">
+                            <img src="assets/nested-mockup-object.jpg" width="816" height="1224" alt="Mockup: the #GRRMONDAYS balloon as a glossy red Christmas ornament with GRR in raised white letters, hanging from a gold cap on a Christmas tree with fairy lights" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
-                        <figcaption class="cs-caption">The motion graphic, in the wild.</figcaption>
+                        <figcaption class="cs-caption">The balloon as a Christmas ornament: red, with the letters in white.</figcaption>
                     </figure>
-                    <figure class="fade-up observe stagger-2" data-optional>
-                        <div class="cs-media tilt-card" data-label="3D object mockup">
-                            <img src="assets/nested-mockup-object.png" alt="Mockup of the #GRRMONDAYS 3D printed balloon" loading="lazy" decoding="async">
+                    <figure class="fade-up observe stagger-2">
+                        <div class="cs-media tilt-card" data-label="Poster mockup: a square billboard">
+                            <img src="assets/nested-mockup-poster.jpg" width="816" height="1224" alt="Mockup: the chrome #GRRMONDAYS poster on a huge square roadside billboard, seen from street level against a clear blue sky" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
-                        <figcaption class="cs-caption">The 3D object, in the wild.</figcaption>
-                    </figure>
-                    <figure class="fade-up observe stagger-3" data-optional>
-                        <div class="cs-media tilt-card" data-label="Poster mockup">
-                            <img src="assets/nested-mockup-poster.png" alt="Mockup of the chrome #GRRMONDAYS poster on a wall" loading="lazy" decoding="async">
-                            <span class="cs-scan" aria-hidden="true"></span>
-                        </div>
-                        <figcaption class="cs-caption">The poster, in the wild.</figcaption>
+                        <figcaption class="cs-caption">The poster blown up even bigger, on a huge square billboard above the street.</figcaption>
                     </figure>
                 </div>
             </div>
@@ -1188,8 +1249,8 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>Where AI wasn&rsquo;t used:</strong> the idea, the sketches, the motion graphic and the 3D object were all made by me, with no AI.</p>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> for the poster, I used Claude to generate the chrome lettering, which I then warped and edited in Photoshop.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is based on my own answers about the project. Claude helped turn those answers into a full case study and checked the spelling and grammar, and I edited the final version.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> for the poster, I used Claude to generate the chrome lettering, which I then warped and edited in Photoshop. The mockups in the Outcome section (the Christmas ornament and the billboard) were generated by Claude.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> This was written by me, with a spelling and grammar edit with A.I</p>
             </div>
         </section>
 
@@ -1197,12 +1258,12 @@
         <section id="reflection" class="cs-band cs-band--lime">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Reflection</h2>
-                <h3 class="fade-up observe">What I&rsquo;m proudest of</h3>
+            
                 <p class="fade-up observe">The piece I&rsquo;m proudest of is the 3D print. It took hours of work to get the letters wrapping properly, and actually holding the finished thing in my hand was really satisfying. I found the whole process fun, even the frustrating parts.</p>
-                <h3 class="fade-up observe">What I learned</h3>
+             
                 <p class="fade-up observe">I&rsquo;ve 3D printed before, but this was the first time I&rsquo;d designed and printed something this big, and I learned a lot. Things like keeping the extrude and depth consistent, how the supports work, and the fact that the printer builds things in an order you might not expect.</p>
                 <p class="fade-up observe">The critique also changed how I approached the whole project. Making three different designs instead of one logo in three formats made each piece stronger.</p>
-                <h3 class="fade-up observe">What&rsquo;s next</h3>
+               
                 <p class="fade-up observe">I&rsquo;d love to buy my own 3D printer now and keep making prints. I&rsquo;m thinking of designing figurines and painting them myself.</p>
             </div>
         </section>
@@ -1584,6 +1645,11 @@
                 });
             }, { threshold: 0.4 }).observe(v);
         });
+
+        /* 3D viewer: no auto-spin for visitors who prefer reduced motion */
+        if (reduceMotion) {
+            document.querySelectorAll("model-viewer[auto-rotate]").forEach(mv => mv.removeAttribute("auto-rotate"));
+        }
 
         /* ==================================================================
            8. RISE UP (smooth scroll to top)
