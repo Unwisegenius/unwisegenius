@@ -35,6 +35,7 @@
             const now = new Date(), m = now.getMonth(), d = now.getDate();
             const festive = HOLIDAY === "on" || (HOLIDAY === "auto" && (m === 11 || (m === 0 && d <= 6)));
             if (festive) document.documentElement.classList.add("hp-xmas");
+            document.documentElement.classList.add("hp-js");
         })();
     </script>
 
@@ -149,6 +150,21 @@
             filter: drop-shadow(0 18px 34px rgba(4, 2, 14, 0.55));
         }
 
+        /* The card waits until you scroll a little, so the first view is all city.
+           (Keyboard users: it also appears as soon as a link inside it gets focus.) */
+        .hp-js .hp-intro {
+            opacity: 0;
+            transform: translateY(calc(-100% + 36px));
+            pointer-events: none;          /* not clickable while invisible; Tab can still reach it */
+            transition: opacity 0.5s ease, transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .hp-js .hp-intro.is-shown,
+        .hp-js .hp-intro:focus-within {
+            opacity: 1;
+            transform: translateY(-100%);
+            pointer-events: auto;
+        }
+
         .hp-card {
             padding: clamp(22px, 2.6vw, 34px) clamp(22px, 2.8vw, 38px);
             background-color: #FF3EC7;
@@ -157,32 +173,13 @@
             clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
         }
 
-        .hp-kicker {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.8em;
-            font-family: "Rajdhani", sans-serif;
-            font-weight: 700;
-            font-size: clamp(0.9rem, 1.2vw, 1.1rem);
-            letter-spacing: 0.18em;
-            text-transform: uppercase;
-            margin: 0 0 0.4rem;
-        }
-
-        .hp-kicker::before {
-            content: "";
-            width: 2.4em;
-            height: 3px;
-            background-color: #14082e;
-        }
-
         .hp-name {
             font-family: "Space Grotesk", sans-serif;
             font-weight: 700;
-            font-size: clamp(2rem, 4.2vw, 3.8rem);
+            font-size: clamp(2.6rem, 5.6vw, 5rem);
             line-height: 1;
             letter-spacing: -0.02em;
-            margin: 0 0 0.45rem;
+            margin: 0 0 0.5rem;
             cursor: default;
         }
 
@@ -369,9 +366,20 @@
             .hp-intro { left: 5vw; width: 90vw; top: calc(100vh - 20px); top: calc(100svh - 20px); }
         }
 
-        /* The scroll cue needs room beside the card */
-        @media (max-width: 1100px) {
-            .hp-scroll { display: none; }
+        /* The scroll cue shows on arrival, and fades out once the card comes in */
+        .hp-scroll { transition: opacity 0.4s ease, visibility 0s; }
+        .hp-scroll.is-hidden { opacity: 0; visibility: hidden; transition: opacity 0.4s ease, visibility 0s linear 0.4s; }
+        @media (max-width: 640px) {
+            .hp-scroll {
+                display: inline-flex;
+                left: 50%;
+                right: auto;
+                top: calc(100vh - 28px);
+                top: calc(100svh - 28px);
+                transform: translate(-50%, -100%);
+                white-space: nowrap;
+                font-size: 0.85rem;
+            }
         }
 
         @media (max-width: 768px) {
@@ -385,6 +393,7 @@
             .project-card, .project-img, .project-img img, .hp-card-cta,
             .hp-cta, .hp-cta span[aria-hidden] { transition: none !important; }
             .hp-cta:hover, .hp-cta:hover span[aria-hidden] { transform: none !important; }
+            .hp-js .hp-intro, .hp-js .hp-intro.is-shown { transform: translateY(-100%); transition: opacity 0.2s linear; }
         }
     </style>
 </head>
@@ -422,7 +431,6 @@
         <!-- Who I am, in the first screen -->
         <div class="hp-intro">
             <div class="hp-card">
-                <p class="hp-kicker">Digital Designer</p>
                 <h1 class="hp-name scramble-heading" id="hp-name">Jared Russell</h1>
                 <p class="hp-role">Digital Design student at Ulster University, currently on an exchange year at Colorado Mesa University. Focused on <strong>UI/UX</strong>, <strong>branding</strong>, <strong>research</strong> and <strong>accessible design</strong>.</p>
                 <a href="portfolio.html" class="hp-cta">View my portfolio <span aria-hidden="true">&rarr;</span></a>
@@ -615,6 +623,26 @@
                 card.style.transform = "";
             });
         });
+    </script>
+
+    <!-- Show the pink card once you scroll a little; hide it again back at the very top -->
+    <script>
+        (function () {
+            const intro = document.querySelector(".hp-intro");
+            const cue = document.querySelector(".hp-scroll");
+            if (!intro) return;
+            let ticking = false;
+            function check() {
+                ticking = false;
+                const show = window.scrollY > Math.min(60, window.innerHeight * 0.06);
+                intro.classList.toggle("is-shown", show);
+                if (cue) cue.classList.toggle("is-hidden", show);
+            }
+            window.addEventListener("scroll", () => {
+                if (!ticking) { ticking = true; requestAnimationFrame(check); }
+            }, { passive: true });
+            check();
+        })();
     </script>
 
     <!-- =====================================================================
