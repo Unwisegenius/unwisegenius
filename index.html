@@ -28,6 +28,16 @@
     <!-- External CSS (the ?v= number busts stale caches; bump it whenever you change style.css) -->
     <link rel="stylesheet" href="style.css?v=8">
 
+    <!-- CHRISTMAS MODE. "auto" = on from 1 December to 6 January. Use "on" or "off" to force it. -->
+    <script>
+        (function () {
+            const HOLIDAY = "auto";
+            const now = new Date(), m = now.getMonth(), d = now.getDate();
+            const festive = HOLIDAY === "on" || (HOLIDAY === "auto" && (m === 11 || (m === 0 && d <= 6)));
+            if (festive) document.documentElement.classList.add("hp-xmas");
+        })();
+    </script>
+
     <!-- Text size toggle (bottom left). Loads here so the saved size applies before the page draws -->
     <script src="site-tools.js?v=1"></script>
 
@@ -79,18 +89,73 @@
             border-radius: 4px;
         }
 
-        /* --- HERO: say who I am in the first screen, under the 3D logo --- */
+        /* --- HERO: a 3D city that fills the screen and carries on below the fold --- */
+
+        /* On the home page the nav floats over the city: no colour bar behind it */
+        header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            box-sizing: border-box;
+            background-color: transparent;
+        }
+
+        /* Keeps the white nav links readable over the night sky (well over 7:1) */
+        header .cyber-nav-link {
+            text-shadow: 0 1px 2px rgba(4, 2, 14, 0.9), 0 0 14px rgba(4, 2, 14, 0.7);
+        }
+
+        #hero {
+            position: relative;
+            height: 118vh;
+            height: 118svh;                 /* a bit taller than the screen, so there's clearly more below */
+            min-height: 680px;
+            overflow: hidden;
+            /* Only seen if WebGL / Three.js can't load: the same night sky as the 3D scene */
+            background: linear-gradient(180deg, #070318 0%, #170850 25%, #34107f 45%, #5a2a78 58%, #1b1922 59%);
+        }
+
+        #canvas-container {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        /* Soft shade at the top of the sky, behind the nav */
+        #hero::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 0;
+            height: 200px;
+            z-index: 2;
+            pointer-events: none;
+            background: linear-gradient(180deg, rgba(4, 2, 14, 0.7) 0%, rgba(4, 2, 14, 0) 100%);
+        }
+
+        /* Who I am: a pink card at the bottom of the first screen.
+           Dark text on #FF3EC7 = 6.3:1. The card sits above the text-size toggle. */
         .hp-intro {
             position: absolute;
             left: 6vw;
-            right: 6vw;
-            bottom: clamp(20px, 4vw, 48px);
+            top: calc(100vh - 76px);
+            top: calc(100svh - 76px);
+            transform: translateY(-100%);
             z-index: 3;
-            color: #ffffff;
-            pointer-events: none;           /* clicks still reach the 3D logo (glitch effect) */
+            width: min(40rem, 88vw);
+            filter: drop-shadow(0 18px 34px rgba(4, 2, 14, 0.55));
         }
 
-        .hp-intro a { pointer-events: auto; }
+        .hp-card {
+            padding: clamp(22px, 2.6vw, 34px) clamp(22px, 2.8vw, 38px);
+            background-color: #FF3EC7;
+            color: #14082e;
+            /* chamfered corners: a low-poly cut, top left and bottom right */
+            clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px);
+        }
 
         .hp-kicker {
             display: inline-flex;
@@ -101,61 +166,74 @@
             font-size: clamp(0.9rem, 1.2vw, 1.1rem);
             letter-spacing: 0.18em;
             text-transform: uppercase;
-            margin-bottom: 0.4rem;
+            margin: 0 0 0.4rem;
         }
 
         .hp-kicker::before {
             content: "";
             width: 2.4em;
             height: 3px;
-            background-color: #CFFF04;
+            background-color: #14082e;
         }
 
         .hp-name {
             font-family: "Space Grotesk", sans-serif;
             font-weight: 700;
-            font-size: clamp(2rem, 4.6vw, 4.2rem);
+            font-size: clamp(2rem, 4.2vw, 3.8rem);
             line-height: 1;
             letter-spacing: -0.02em;
-            margin: 0 0 0.35rem;
+            margin: 0 0 0.45rem;
             cursor: default;
         }
 
         .hp-role {
             font-family: "stolzl", sans-serif;
             font-weight: 400;
-            font-size: clamp(1rem, 1.4vw, 1.3rem);
-            line-height: 1.4;
-            max-width: 34em;
-            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(1rem, 1.3vw, 1.2rem);
+            line-height: 1.5;
+            margin: 0;
         }
 
-        .hp-role strong { color: #CFFF04; font-weight: 700; }
+        .hp-role strong { font-weight: 700; }
 
         /* The one primary action in the first screen: go to the work.
-           Lime fill on the purple hero, dark text = 15:1 contrast. */
+           Lime on near-black = 15:1. */
         .hp-cta {
             display: inline-flex;
             align-items: center;
             gap: 0.6em;
-            margin-top: clamp(14px, 1.8vw, 22px);
-            padding: 0.9em 1.7em;
+            margin-top: clamp(14px, 1.6vw, 20px);
+            padding: 0.85em 1.6em;
             border-radius: 999px;
-            background-color: #CFFF04;
-            color: #111111;
+            background-color: #14082e;
+            color: #CFFF04;
             font-family: "Rajdhani", sans-serif;
             font-weight: 700;
-            font-size: clamp(1rem, 1.3vw, 1.2rem);
+            font-size: clamp(1rem, 1.2vw, 1.15rem);
             letter-spacing: 0.12em;
             text-transform: uppercase;
             text-decoration: none;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.25);
-            transition: background-color 0.25s ease, transform 0.25s ease;
+            transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
         }
 
-        .hp-cta:hover { background-color: #ffffff; transform: translateY(-2px); }
+        .hp-cta:hover { background-color: #4D04FF; color: #ffffff; transform: translateY(-2px); }
         .hp-cta span[aria-hidden] { transition: transform 0.25s ease; }
         .hp-cta:hover span[aria-hidden] { transform: translateX(4px); }
+
+        /* Invisible links laid over the 3D billboards, so the adverts are real links:
+           clickable, keyboard-focusable and read out by screen readers */
+        .hp-ad {
+            position: absolute;
+            left: 0;
+            top: 0;
+            z-index: 2;
+            display: block;
+            visibility: hidden;     /* shown once the 3D scene has placed it */
+            border-radius: 2px;
+        }
+
+        /* Inside the pink card a dark focus ring shows up better than lime */
+        .hp-card a:focus-visible { outline-color: #14082e; }
 
         /* No short last lines: browsers rebalance the wrap at any width.
            (Once style.css has this rule site-wide, you can delete it here.) */
@@ -194,15 +272,20 @@
             footer .footer-right:last-child { justify-self: center; justify-content: center; }
         }
 
-        /* Small "scroll" cue in the bottom-right of the hero */
+        /* "Scroll" cue, bottom right of the first screen, on a dark pill so it reads over the city */
         .hp-scroll {
             position: absolute;
             right: 6vw;
-            bottom: clamp(20px, 4vw, 48px);
+            top: calc(100vh - 76px);
+            top: calc(100svh - 76px);
+            transform: translateY(-100%);
             z-index: 3;
             display: inline-flex;
             align-items: center;
             gap: 0.5em;
+            padding: 0.7em 1.2em;
+            border-radius: 999px;
+            background-color: rgba(10, 5, 28, 0.78);
             color: #ffffff;
             font-family: "Rajdhani", sans-serif;
             font-weight: 700;
@@ -283,8 +366,16 @@
         }
 
         @media (max-width: 640px) {
+            .hp-intro { left: 5vw; width: 90vw; top: calc(100vh - 20px); top: calc(100svh - 20px); }
+        }
+
+        /* The scroll cue needs room beside the card */
+        @media (max-width: 1100px) {
             .hp-scroll { display: none; }
-            .hp-intro { bottom: 20px; }
+        }
+
+        @media (max-width: 768px) {
+            #hero { height: 112vh; height: 112svh; min-height: 600px; }
         }
 
         /* --- REDUCED MOTION: no floating, nudging, sliding or tilting --- */
@@ -305,7 +396,8 @@
     <header>
         <div class="top-left">
             <a href="index.html">
-                <img src="assets/brain-180.png" alt="UnwiseGenius home" class="brain-icon" width="38" height="38">
+                <!-- The brain with no background (falls back to the old icon until the new file is uploaded) -->
+                <img src="assets/brainnobackground.png" onerror="this.onerror=null;this.src='assets/brain-180.png'" alt="UnwiseGenius home" class="brain-icon" width="38" height="38">
             </a>
         </div>
         <nav class="top-right">
@@ -319,15 +411,22 @@
 
     <!-- === HERO SECTION (Contains 3D Object) === -->
     <section id="hero" aria-labelledby="hp-name">
-        <!-- The spinning 3D UnwiseGenius logo (click it for a glitch). Decorative, so screen readers skip it. -->
+        <!-- The 3D scene: a low-poly night city, with the UnwiseGenius logo floating in the sky
+             (it follows the cursor; click for a glitch). Decorative, so screen readers skip it. -->
         <div id="canvas-container" aria-hidden="true"></div>
+
+        <!-- Adverts in the city for two case studies. JavaScript keeps each link on top of its billboard. -->
+        <a class="hp-ad" data-ad="xp" href="XPBANK.html" aria-label="Advert: XP Bank, the bank made for young people. View the case study" title="XP Bank case study"></a>
+        <a class="hp-ad" data-ad="grub" href="grub.html" aria-label="Advert: Grub, how microinteractions support the user journey. View the case study" title="Grub case study"></a>
 
         <!-- Who I am, in the first screen -->
         <div class="hp-intro">
-            <p class="hp-kicker">Digital Designer</p>
-            <h1 class="hp-name scramble-heading" id="hp-name">Jared Russell</h1>
-            <p class="hp-role">Digital Design student at Ulster University, currently on an exchange year at Colorado Mesa University. Focused on <strong>UI/UX</strong>, <strong>branding</strong>, <strong>research</strong> and <strong>accessible design</strong>.</p>
-            <a href="portfolio.html" class="hp-cta">View my portfolio <span aria-hidden="true">&rarr;</span></a>
+            <div class="hp-card">
+                <p class="hp-kicker">Digital Designer</p>
+                <h1 class="hp-name scramble-heading" id="hp-name">Jared Russell</h1>
+                <p class="hp-role">Digital Design student at Ulster University, currently on an exchange year at Colorado Mesa University. Focused on <strong>UI/UX</strong>, <strong>branding</strong>, <strong>research</strong> and <strong>accessible design</strong>.</p>
+                <a href="portfolio.html" class="hp-cta">View my portfolio <span aria-hidden="true">&rarr;</span></a>
+            </div>
         </div>
 
         <a href="#about" class="hp-scroll">Want to know a bit more? <span aria-hidden="true">&darr;</span></a>
@@ -519,22 +618,1374 @@
     </script>
 
     <!-- =====================================================================
-         SCRIPT 2: 3D LOGO + CYBERPUNK GLITCH
+         SCRIPT 2: 3D CITY + 3D LOGO + CYBERPUNK GLITCH
+         Each frame:
+           1. the city renders small (chunky pixels) with fog, haze and lights
+           2. a post pass adds glow (bloom), a colour grade and pixel dithering
+           3. that image is scaled up to the screen with hard pixel edges
+           4. the logo is drawn sharp on top, through the glitch pass
          ===================================================================== -->
     <script>
         (function () {
             const heroSection = document.getElementById("hero");
             const container = document.getElementById("canvas-container");
 
-            // Bail out cleanly if a CDN script didn't load
+            // Bail out cleanly if a CDN script didn't load (the CSS sky gradient still shows)
             if (typeof THREE === "undefined" || !THREE.GLTFLoader ||
                 !THREE.EffectComposer || !THREE.RenderPass || !THREE.ShaderPass) {
                 console.warn("Three.js or one of its add-ons failed to load. Skipping 3D hero.");
                 return;
             }
 
+            // =================================================================
+            // SETTINGS YOU CAN PLAY WITH
+            // =================================================================
+            const CITY_SEED  = 20261206;   // any other number = a different city
+            const PIXEL_SIZE = 2;          // size of one city "pixel" in screen pixels (1 = smooth, 3 = chunkier)
+            const BLOOM      = 0.85;       // how much the lights glow
+            const LOGO_POS   = 0.30;       // logo height, as a share of the screen from the top (desktop)
+            const LOGO_POS_PORTRAIT = 0.22;
+            // Christmas mode is switched in the <head> (HOLIDAY = "auto" / "on" / "off")
+            const XMAS = document.documentElement.classList.contains("hp-xmas");
+
+            // A low-poly Santa hat (for Santa himself)
+            function santaHat(size) {
+                const g = new THREE.Group();
+                const red = new THREE.MeshLambertMaterial({ color: 0xC8202E });
+                const white = new THREE.MeshLambertMaterial({ color: 0xF2F0F5 });
+                const cone = new THREE.Mesh(new THREE.ConeGeometry(0.5 * size, 1.1 * size, 7), red);
+                cone.position.y = 0.65 * size;
+                cone.rotation.z = -0.35;                       // the floppy tip
+                g.add(cone);
+                const brim = new THREE.Mesh(new THREE.CylinderGeometry(0.6 * size, 0.6 * size, 0.26 * size, 8), white);
+                brim.position.y = 0.1 * size;
+                g.add(brim);
+                const pom = new THREE.Mesh(new THREE.IcosahedronGeometry(0.17 * size, 0), white);
+                pom.position.set(0.19 * size, 1.17 * size, 0);
+                g.add(pom);
+                return g;
+            }
+
+            // =================================================================
+            // THE CITY. Built in code when the page loads: no model file to download.
+            // =================================================================
+            function buildCity(small, still) {
+                // --- Seeded random numbers, so it's the same city on every visit ---
+                let seed = CITY_SEED;
+                function rnd() {
+                    seed = (seed + 0x6D2B79F5) | 0;
+                    let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+                    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+                }
+                const R = (a, b) => a + (b - a) * rnd();
+                const RI = (a, b) => Math.floor(R(a, b + 1));          // whole numbers, a to b
+                const chance = (p) => rnd() < p;
+                const pick = (list) => list[Math.floor(rnd() * list.length)];
+                const hex = (h) => [((h >> 16) & 255) / 255, ((h >> 8) & 255) / 255, (h & 255) / 255];
+                const mul = (c, k) => [c[0] * k, c[1] * k, c[2] * k];
+
+                const scene = new THREE.Scene();
+
+                // --- Colours of the night ---
+                const HORIZON = 0x3E2C55;    // also the fog colour, so distant towers melt into the sky
+                const FOG_DENSITY = 0.0046;
+                scene.fog = new THREE.FogExp2(HORIZON, FOG_DENSITY);
+                const fogKeep = (dist) => Math.exp(-Math.pow(dist * FOG_DENSITY, 2));   // how much survives the fog
+
+                // --- Camera: hovering over the rooftops, looking down the main avenue ---
+                const cam = new THREE.PerspectiveCamera(45, 1, 0.5, 1500);
+                const CAM_Z = 44;
+                const camBase = new THREE.Vector3(0, 42, CAM_Z);
+                const look = new THREE.Vector3(0, 29.5, -100);
+                cam.position.copy(camBase);
+                cam.lookAt(look);
+
+                // --- Sky dome: night gradient, a warm glow on the horizon, pixel stars ---
+                const sky = new THREE.Mesh(
+                    new THREE.SphereGeometry(1100, 32, 16),
+                    new THREE.ShaderMaterial({
+                        side: THREE.BackSide,
+                        depthWrite: false,
+                        uniforms: {
+                            top:     { value: new THREE.Color(0x070318) },
+                            upper:   { value: new THREE.Color(0x170850) },
+                            mid:     { value: new THREE.Color(0x3A0FA0) },
+                            horizon: { value: new THREE.Color(HORIZON) },
+                            glow:    { value: new THREE.Color(0xB0508A) }
+                        },
+                        vertexShader: `
+                            varying vec3 vDir;
+                            void main() {
+                                vDir = normalize(position);
+                                gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+                            }
+                        `,
+                        fragmentShader: `
+                            uniform vec3 top;
+                            uniform vec3 upper;
+                            uniform vec3 mid;
+                            uniform vec3 horizon;
+                            uniform vec3 glow;
+                            varying vec3 vDir;
+                            float hash(vec3 p) {
+                                return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+                            }
+                            void main() {
+                                vec3 d = normalize(vDir);
+                                float h = d.y;
+                                vec3 c = mix(horizon, mid, smoothstep(0.0, 0.14, h));
+                                c = mix(c, upper, smoothstep(0.14, 0.34, h));
+                                c = mix(c, top, smoothstep(0.34, 0.8, h));
+                                c += glow * (1.0 - smoothstep(0.0, 0.09, abs(h - 0.01))) * 0.35;
+                                float star = step(0.9972, hash(floor(d * 320.0))) * smoothstep(0.2, 0.55, h);
+                                c += vec3(star) * 0.75;
+                                gl_FragColor = vec4(c, 1.0);
+                            }
+                        `
+                    })
+                );
+                sky.renderOrder = -1;
+                scene.add(sky);
+
+                // --- Lighting: cool moonlight from the left, warm city glow from the right ---
+                scene.add(new THREE.HemisphereLight(0x8C9CD0, 0x6A4030, 1.0));
+                const moon = new THREE.DirectionalLight(0xAEBCFF, 0.9);
+                moon.position.set(-50, 70, 60);
+                scene.add(moon);
+                const cityGlow = new THREE.DirectionalLight(0xFF9A5A, 0.4);
+                cityGlow.position.set(70, 12, 30);
+                scene.add(cityGlow);
+
+                // --- Canvas helpers ---
+                function makeCanvas(w, h) {
+                    const c = document.createElement("canvas");
+                    c.width = w;
+                    c.height = h;
+                    return c;
+                }
+                function pixelTexture(canvas) {
+                    const t = new THREE.CanvasTexture(canvas);
+                    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+                    t.magFilter = THREE.NearestFilter;        // crisp pixel windows up close
+                    t.anisotropy = 4;
+                    return t;
+                }
+
+                // --- Wall textures: a diffuse map (walls, dark glass) + a glow map (lit windows).
+                //     One tile = 8 x 8 world units, one window per unit (a unit is about one floor). ---
+                const TEX = 8;
+                const WARM = ["#ffb35c", "#ffc27a", "#ffd08a", "#ffe2b0", "#ffd08a"];
+                const COOL = ["#cfe6ff", "#a8e8ff", "#e8f4ff"];
+                const ACCENT = ["#FF3EC7", "#CFFF04", "#3FF0FF", "#ff5a6e"];
+
+                function wallTextures(style) {
+                    const S = 128, C = 16;
+                    const mc = makeCanvas(S, S), ec = makeCanvas(S, S);
+                    const m = mc.getContext("2d"), e = ec.getContext("2d");
+                    e.fillStyle = "#000";
+                    e.fillRect(0, 0, S, S);
+
+                    // base wall with pixel grit
+                    const img = m.createImageData(S, S);
+                    const base = style === "C" ? 175 : 205;
+                    for (let i = 0; i < S * S; i++) {
+                        const v = base + (rnd() * 24 - 12);
+                        img.data[i * 4] = v;
+                        img.data[i * 4 + 1] = v;
+                        img.data[i * 4 + 2] = v;
+                        img.data[i * 4 + 3] = 255;
+                    }
+                    m.putImageData(img, 0, 0);
+
+                    const litColour = () => chance(0.08) ? pick(ACCENT) : chance(0.2) ? pick(COOL) : pick(WARM);
+
+                    if (style === "A") {               // flats: punched windows, sills, floor lines
+                        for (let y = 0; y < S; y += C) {
+                            m.fillStyle = "#8f8f94";
+                            m.fillRect(0, y + C - 1, S, 1);
+                            for (let x = 0; x < S; x += C) {
+                                m.fillStyle = "#262a36";
+                                m.fillRect(x + 4, y + 3, 8, 9);
+                                m.fillStyle = "#ececec";
+                                m.fillRect(x + 3, y + 12, 10, 1);
+                                if (chance(0.3)) {
+                                    e.globalAlpha = R(0.55, 1);
+                                    e.fillStyle = litColour();
+                                    if (chance(0.3)) e.fillRect(x + 4, y + 8, 8, 4);    // blinds half down
+                                    else e.fillRect(x + 4, y + 3, 8, 9);
+                                }
+                            }
+                        }
+                    } else if (style === "B") {        // offices: glass ribbons with mullions, lit in runs
+                        for (let y = 0; y < S; y += C) {
+                            m.fillStyle = "#1d2431";
+                            m.fillRect(0, y + 5, S, 10);
+                            m.fillStyle = "#3a4252";
+                            for (let x = 0; x < S; x += 8) m.fillRect(x, y + 5, 1, 10);
+                            let lit = chance(0.4), col = pick(COOL);
+                            for (let x = 0; x < S; x += 8) {
+                                if (chance(0.25)) { lit = chance(0.45); col = chance(0.25) ? pick(WARM) : pick(COOL); }
+                                if (lit) {
+                                    e.globalAlpha = R(0.6, 0.95);
+                                    e.fillStyle = col;
+                                    e.fillRect(x + 1, y + 6, 7, 8);
+                                }
+                            }
+                        }
+                    } else {                           // industrial: panel seams, vents, few small windows
+                        m.fillStyle = "#7a7a7e";
+                        for (let i = 0; i < S; i += 32) { m.fillRect(i, 0, 1, S); m.fillRect(0, i, S, 1); }
+                        for (let y = 0; y < S; y += C) {
+                            for (let x = 0; x < S; x += C) {
+                                if (chance(0.4)) {
+                                    m.fillStyle = "#23262e";
+                                    m.fillRect(x + 5, y + 5, 6, 4);
+                                    if (chance(0.35)) {
+                                        e.globalAlpha = R(0.5, 0.9);
+                                        e.fillStyle = chance(0.5) ? pick(WARM) : "#9ff3e8";
+                                        e.fillRect(x + 5, y + 5, 6, 4);
+                                    }
+                                } else if (chance(0.15)) {
+                                    m.fillStyle = "#5c5c62";
+                                    for (let k = 0; k < 4; k++) m.fillRect(x + 3, y + 3 + k * 3, 10, 1);
+                                }
+                            }
+                        }
+                    }
+                    return { map: pixelTexture(mc), emissive: pixelTexture(ec) };
+                }
+
+                // Shopfronts: lit glass, frames and little sign bands (8 units wide, 1.4 units tall)
+                const SHOP_H = 1.4;
+                function shopTextures() {
+                    const W = 128, H = 32;
+                    const mc = makeCanvas(W, H), ec = makeCanvas(W, H);
+                    const m = mc.getContext("2d"), e = ec.getContext("2d");
+                    m.fillStyle = "#4a4a52";
+                    m.fillRect(0, 0, W, H);
+                    e.fillStyle = "#000";
+                    e.fillRect(0, 0, W, H);
+                    let x = 0;
+                    while (x < W) {
+                        const w = Math.min(W - x, RI(18, 34));
+                        m.fillStyle = "#1e222c";
+                        m.fillRect(x + 2, 9, w - 4, H - 11);
+                        m.fillStyle = "#2c2c34";
+                        m.fillRect(x + 2, 2, w - 4, 5);
+                        if (chance(0.75)) {
+                            e.globalAlpha = R(0.65, 1);
+                            e.fillStyle = chance(0.3) ? pick(COOL) : pick(WARM);
+                            e.fillRect(x + 2, 9, w - 4, H - 11);
+                        }
+                        if (chance(0.7)) {
+                            e.globalAlpha = 1;
+                            e.fillStyle = chance(0.5) ? pick(ACCENT) : pick(WARM);
+                            e.fillRect(x + 4, 3, w - 8, 3);
+                        }
+                        x += w;
+                    }
+                    const map = pixelTexture(mc), emissive = pixelTexture(ec);
+                    return { map, emissive };
+                }
+
+                // Signs: one texture holding 8 vertical and 8 horizontal signs (your projects are in there)
+                const V_WORDS = XMAS ? ["UNWISE", "NOEL", "XPBANK", "MERRY", "AVA", "JOY", "SCRAN", "GENIUS"]
+                                     : ["UNWISE", "GENIUS", "XPBANK", "SCRAN", "AVA", "HOTEL", "RAMEN", "24HR"];
+                const H_WORDS = XMAS ? ["XP BANK", "HO HO HO", "SCRAN", "MERRY XMAS", "NOODLES", "AVA", "GIFTS", "BELFAST"]
+                                     : ["XP BANK", "AVA", "SCRAN", "UNWISE", "NOODLES", "ARCADE", "GENIUS", "BELFAST"];
+                const SIGN_COLOURS = [
+                    ["#1a0d2e", "#FF3EC7"], ["#0e1a22", "#3FF0FF"], ["#2a1206", "#FFB347"], ["#CFFF04", "#14082e"],
+                    ["#4D04FF", "#ffffff"], ["#3a0a10", "#ff4a5a"], ["#101418", "#e8f4ff"], ["#FF3EC7", "#ffffff"]
+                ];
+                function signAtlas() {
+                    const c = makeCanvas(256, 512);
+                    const g = c.getContext("2d");
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.magFilter = THREE.NearestFilter;
+                    tex.anisotropy = 4;
+                    const draw = () => {
+                        g.clearRect(0, 0, 256, 512);
+                        g.textAlign = "center";
+                        g.textBaseline = "middle";
+                        V_WORDS.forEach((word, i) => {
+                            const [bg, fg] = SIGN_COLOURS[i % SIGN_COLOURS.length];
+                            const x = i * 32;
+                            g.fillStyle = bg;
+                            g.fillRect(x, 0, 32, 256);
+                            g.strokeStyle = fg;
+                            g.lineWidth = 2;
+                            g.strokeRect(x + 3, 3, 26, 250);
+                            g.fillStyle = fg;
+                            g.font = '700 26px Rajdhani, "Space Grotesk", sans-serif';
+                            const step = 236 / word.length;
+                            word.split("").forEach((ch, k) => g.fillText(ch, x + 16, 12 + step * (k + 0.5)));
+                        });
+                        H_WORDS.forEach((word, j) => {
+                            const [bg, fg] = SIGN_COLOURS[(j + 3) % SIGN_COLOURS.length];
+                            const x = (j % 2) * 128, y = 256 + Math.floor(j / 2) * 64;
+                            g.fillStyle = bg;
+                            g.fillRect(x, y, 128, 64);
+                            g.strokeStyle = fg;
+                            g.lineWidth = 3;
+                            g.strokeRect(x + 4, y + 4, 120, 56);
+                            g.fillStyle = fg;
+                            g.font = '700 36px Rajdhani, "Space Grotesk", sans-serif';
+                            const fit = Math.min(36, Math.floor(36 * 108 / g.measureText(word).width));
+                            g.font = `700 ${fit}px Rajdhani, "Space Grotesk", sans-serif`;
+                            g.fillText(word, x + 64, y + 34);
+                        });
+                        tex.needsUpdate = true;
+                    };
+                    draw();
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);   // redraw in Rajdhani
+                    return tex;
+                }
+                const vSignUV = (i) => ({ u0: i / 8, u1: (i + 1) / 8, v0: 0.5, v1: 1 });
+                const hSignUV = (j) => {
+                    const u0 = (j % 2) * 0.5, top = 1 - (Math.floor(j / 2) * 64) / 512;
+                    return { u0, u1: u0 + 0.5, v0: top - 0.125, v1: top };
+                };
+                const signFg = (i) => hex(parseInt(SIGN_COLOURS[i % SIGN_COLOURS.length][1].slice(1), 16));
+
+                // Soft round glow, and a fade for light beams
+                function glowTexture() {
+                    const c = makeCanvas(64, 64), g = c.getContext("2d");
+                    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+                    grd.addColorStop(0, "rgba(255,255,255,1)");
+                    grd.addColorStop(0.25, "rgba(255,255,255,0.45)");
+                    grd.addColorStop(1, "rgba(255,255,255,0)");
+                    g.fillStyle = grd;
+                    g.fillRect(0, 0, 64, 64);
+                    return new THREE.CanvasTexture(c);
+                }
+                function beamTexture() {
+                    const c = makeCanvas(4, 64), g = c.getContext("2d");
+                    const grd = g.createLinearGradient(0, 0, 0, 64);
+                    grd.addColorStop(0, "rgba(255,255,255,1)");
+                    grd.addColorStop(1, "rgba(255,255,255,0)");
+                    g.fillStyle = grd;
+                    g.fillRect(0, 0, 4, 64);
+                    return new THREE.CanvasTexture(c);
+                }
+                const GLOW_TEX = glowTexture();
+                const BEAM_TEX = beamTexture();
+
+                // =============================================================
+                // GEOMETRY: everything merges into a few big meshes (fast on phones)
+                // =============================================================
+                const bucket = (ao = true) => ({ p: [], n: [], u: [], c: [], ao });
+                const walls = { A: bucket(), B: bucket(), C: bucket() };
+                const shops = bucket();
+                const plain = bucket();         // roofs, ledges, balconies, tanks, poles, pavements
+                const lights = bucket(false);   // things that glow: lamp heads, antenna lights, light strips
+                const signs = bucket(false);
+                const pools = bucket(false);    // pools of lamplight on the ground
+
+                // darker at street level, like ambient occlusion
+                const shade = (y) => 0.6 + 0.4 * Math.min(1, Math.max(0, y) / 16);
+
+                function tri(bk, a, b, c, ua, ub, uc, col) {
+                    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2];
+                    const vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+                    let nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx;
+                    const l = Math.hypot(nx, ny, nz) || 1;
+                    nx /= l; ny /= l; nz /= l;      // one normal per face: the faceted low-poly look
+                    const ps = [a, b, c], us = [ua, ub, uc];
+                    for (let i = 0; i < 3; i++) {
+                        const p = ps[i];
+                        bk.p.push(p[0], p[1], p[2]);
+                        bk.n.push(nx, ny, nz);
+                        bk.u.push(us[i][0], us[i][1]);
+                        const k = bk.ao ? shade(p[1]) : 1;
+                        bk.c.push(col[0] * k, col[1] * k, col[2] * k);
+                    }
+                }
+                const NO_UV = [0, 0];
+
+                function quad(bk, bl, br, tr, tl, col, uv) {
+                    const r = uv || { u0: 0, u1: 0, v0: 0, v1: 0 };
+                    tri(bk, bl, br, tr, [r.u0, r.v0], [r.u1, r.v0], [r.u1, r.v1], col);
+                    tri(bk, bl, tr, tl, [r.u0, r.v0], [r.u1, r.v1], [r.u0, r.v1], col);
+                }
+
+                // Sides from a bottom outline to a top outline (same number of points), plus a lid.
+                // Outlines go round in the same direction as rect() below.
+                function frustum(bk, cx, y0, cz, bot, top, h, col, lidBk, lidCol, tex) {
+                    const y1 = y0 + h;
+                    let u = tex ? tex.off : 0;
+                    for (let i = 0; i < bot.length; i++) {
+                        const j = (i + 1) % bot.length;
+                        const a = bot[i], b = bot[j], at = top[i], bt = top[j];
+                        const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+                        let r = null;
+                        if (tex) {
+                            r = {
+                                u0: u / tex.u, u1: (u + len) / tex.u,
+                                v0: tex.shop ? 0 : y0 / tex.v, v1: tex.shop ? 1 : y1 / tex.v
+                            };
+                        }
+                        quad(bk,
+                            [cx + a[0], y0, cz + a[1]], [cx + b[0], y0, cz + b[1]],
+                            [cx + bt[0], y1, cz + bt[1]], [cx + at[0], y1, cz + at[1]], col, r);
+                        u += len;
+                    }
+                    if (lidBk) {
+                        const c = [cx, y1, cz];
+                        for (let i = 0; i < top.length; i++) {
+                            const a = top[i], b = top[(i + 1) % top.length];
+                            tri(lidBk, c, [cx + a[0], y1, cz + a[1]], [cx + b[0], y1, cz + b[1]], NO_UV, NO_UV, NO_UV, lidCol);
+                        }
+                    }
+                }
+                const prism = (bk, cx, y0, cz, pts, h, col, lidBk, lidCol, tex) =>
+                    frustum(bk, cx, y0, cz, pts, pts, h, col, lidBk, lidCol, tex);
+                const box = (bk, x, y, z, w, h, d, col) => prism(bk, x, y, z, rect(w, d), h, col, bk, col, null);
+                function flat(bk, x, y, z, w, d, col, uv) {     // a flat piece lying on the ground
+                    quad(bk, [x - w / 2, y, z + d / 2], [x + w / 2, y, z + d / 2], [x + w / 2, y, z - d / 2], [x - w / 2, y, z - d / 2], col, uv);
+                }
+
+                // Footprints
+                const rect = (w, d) => [[-w / 2, d / 2], [w / 2, d / 2], [w / 2, -d / 2], [-w / 2, -d / 2]];
+                const chamfer = (w, d, c) => [
+                    [-w / 2 + c, d / 2], [w / 2 - c, d / 2], [w / 2, d / 2 - c], [w / 2, -d / 2 + c],
+                    [w / 2 - c, -d / 2], [-w / 2 + c, -d / 2], [-w / 2, -d / 2 + c], [-w / 2, d / 2 - c]
+                ];
+                const ngon = (r, n, rot) => Array.from({ length: n }, (_, i) => {
+                    const t = rot - (i * 2 * Math.PI) / n;
+                    return [Math.cos(t) * r, Math.sin(t) * r];
+                });
+                const scalePts = (pts, k) => pts.map(p => [p[0] * k, p[1] * k]);
+                const grow = (pts, by) => {
+                    const r = Math.max(...pts.map(p => Math.hypot(p[0], p[1])));
+                    return scalePts(pts, 1 + by / r);
+                };
+
+                // Glowing dots (lamps, signs, aircraft lights), faded by distance like the fog
+                const glowPos = [], glowCol = [];
+                function glow(x, y, z, col, strength) {
+                    const k = fogKeep(Math.hypot(x, y - camBase.y, z - CAM_Z)) * (strength || 1);
+                    if (k < 0.04) return;
+                    glowPos.push(x, y, z);
+                    glowCol.push(col[0] * k, col[1] * k, col[2] * k);
+                }
+
+                // =============================================================
+                // BUILDINGS
+                // =============================================================
+                const PALETTE = {
+                    A: [[0.50, 0.43, 0.40], [0.44, 0.41, 0.44], [0.56, 0.50, 0.44], [0.40, 0.37, 0.42], [0.50, 0.38, 0.34], [0.42, 0.44, 0.46]],
+                    B: [[0.34, 0.39, 0.46], [0.30, 0.34, 0.41], [0.42, 0.44, 0.49], [0.34, 0.32, 0.42], [0.38, 0.42, 0.42]],
+                    C: [[0.40, 0.41, 0.39], [0.34, 0.37, 0.37], [0.45, 0.39, 0.33], [0.37, 0.35, 0.40]]
+                };
+                const SNOW = [0.8, 0.83, 0.92];
+                const ROOF = XMAS ? [SNOW, [0.76, 0.79, 0.88], [0.82, 0.84, 0.9]]
+                                  : [[0.24, 0.23, 0.27], [0.28, 0.26, 0.26], [0.21, 0.22, 0.25]];
+                // Christmas lights: red, green, gold and warm white instead of pink and cyan
+                const FESTIVE = [[1, 0.16, 0.2], [0.2, 0.9, 0.35], [1, 0.78, 0.3], [1, 0.93, 0.8]];
+                const accent = (normal) => XMAS ? pick(FESTIVE) : normal;
+                const AWNINGS = [[0.55, 0.16, 0.18], [0.16, 0.42, 0.44], [0.62, 0.55, 0.42], [0.36, 0.22, 0.52], [0.18, 0.18, 0.22]];
+                const METAL = [0.30, 0.30, 0.33];
+                const PAVEMENT = XMAS ? [0.6, 0.62, 0.7] : [0.30, 0.29, 0.32];
+                const LAMP = [1.0, 0.78, 0.5];
+                const RED = [1.0, 0.18, 0.22];
+
+                let vSign = 0, hSign = 0;
+                const tallRoofs = [];       // for the searchlights
+
+                function verticalSign(x, yb, z, ht, side) {
+                    // a blade sign sticking out from a wall, readable from both sides
+                    const i = vSign++ % 8, uv = vSignUV(i), w = ht / 4;
+                    const white = [1, 1, 1];
+                    if (side === "x") {
+                        quad(signs, [x, yb, z + w / 2], [x, yb, z - w / 2], [x, yb + ht, z - w / 2], [x, yb + ht, z + w / 2], white, uv);
+                        quad(signs, [x, yb, z - w / 2], [x, yb, z + w / 2], [x, yb + ht, z + w / 2], [x, yb + ht, z - w / 2], white, uv);
+                    } else {
+                        quad(signs, [x - w / 2, yb, z], [x + w / 2, yb, z], [x + w / 2, yb + ht, z], [x - w / 2, yb + ht, z], white, uv);
+                    }
+                    glow(x, yb + ht / 2, z, signFg(i), 0.9);
+                }
+                function flatSign(x, yb, z, w) {
+                    // a horizontal sign on a front (+z) wall
+                    const j = hSign++ % 8, uv = hSignUV(j), h = w / 2;
+                    quad(signs, [x - w / 2, yb, z], [x + w / 2, yb, z], [x + w / 2, yb + h, z], [x - w / 2, yb + h, z], [1, 1, 1], uv);
+                    glow(x, yb + h / 2, z + 0.3, signFg(j + 3), 0.8);
+                }
+
+                function building(cx, cz, w, d, h, lod) {
+                    const tall = h > 26;
+                    const style = tall ? (chance(0.65) ? "B" : "C") : (chance(0.55) ? "A" : chance(0.5) ? "C" : "B");
+                    const col = pick(PALETTE[style]);
+                    const roofCol = pick(ROOF);
+                    const ledgeCol = mul(col, 1.15);
+                    const tex = { u: TEX, v: TEX, off: RI(0, 7) };
+                    const front = cz + d / 2;                     // the wall that faces the camera
+
+                    // Pavement around the plot
+                    if (lod > 0) box(plain, cx, 0, cz, w + 1.8, 0.12, d + 1.8, PAVEMENT);
+
+                    // Ground-floor shops
+                    let y = 0;
+                    if (lod > 0 && style !== "B" && chance(0.8)) {
+                        prism(shops, cx, 0, cz, rect(w, d), SHOP_H, [1, 1, 1], null, null, { u: 8, v: SHOP_H, shop: true, off: RI(0, 7) });
+                        y = SHOP_H;
+                        if (lod === 2 && chance(0.6)) {
+                            const aw = Math.min(w - 0.6, R(2.5, 4)), ax = cx + R(-(w - aw) / 2, (w - aw) / 2);
+                            quad(plain,
+                                [ax - aw / 2, SHOP_H - 0.35, front + 0.75], [ax + aw / 2, SHOP_H - 0.35, front + 0.75],
+                                [ax + aw / 2, SHOP_H + 0.05, front], [ax - aw / 2, SHOP_H + 0.05, front], pick(AWNINGS));
+                        }
+                    }
+
+                    // Massing: one block, setbacks, or a hex/oct tower
+                    const tiers = [];
+                    const kind = rnd();
+                    if (tall && kind < 0.3) {
+                        tiers.push({ pts: ngon(Math.min(w, d) * 0.62, chance(0.5) ? 6 : 8, RI(0, 3) * Math.PI / 4), y0: y, h: h - y, rectish: false });
+                    } else if (h > 12 && kind < 0.75) {
+                        const n = h > 34 ? 3 : 2;
+                        const fr = n === 3 ? [R(0.45, 0.55), R(0.25, 0.32)] : [R(0.6, 0.75)];
+                        let yy = y, pw = w, pd = d;
+                        for (let i = 0; i < n; i++) {
+                            const th = i < n - 1 ? Math.max(2, Math.round((h - y) * fr[i])) : h - yy;
+                            if (th < 1) break;
+                            const cut = i === n - 1 && chance(0.35);
+                            tiers.push({ pts: cut ? chamfer(pw, pd, Math.min(pw, pd) * 0.25) : rect(pw, pd), y0: yy, h: th, w: pw, d: pd, rectish: !cut });
+                            yy += th;
+                            pw = Math.max(2, pw - RI(1, 2));
+                            pd = Math.max(2, pd - RI(1, 2));
+                        }
+                    } else {
+                        tiers.push({ pts: rect(w, d), y0: y, h: h - y, w, d, rectish: true });
+                    }
+                    tiers.forEach(t => prism(walls[style], cx, t.y0, cz, t.pts, t.h, col, plain, roofCol, tex));
+
+                    // Cornices on every tier, and floor ledges on older buildings
+                    if (lod > 0) {
+                        tiers.forEach(t => {
+                            prism(plain, cx, t.y0 + t.h - 0.3, cz, grow(t.pts, 0.16), 0.3, ledgeCol, plain, roofCol);
+                            if (lod === 2 && style !== "B" && t.rectish) {
+                                const gap = style === "A" ? 3 : 4;
+                                for (let ly = t.y0 + gap; ly < t.y0 + t.h - 1; ly += gap) {
+                                    prism(plain, cx, ly - 0.07, cz, grow(t.pts, 0.1), 0.14, ledgeCol, plain, XMAS ? SNOW : ledgeCol);
+                                }
+                            }
+                        });
+                    }
+
+                    const t0 = tiers[0];
+                    if (lod === 2 && t0.rectish) {
+                        // Balconies with railings on the front of flats
+                        if (style === "A" && chance(0.4)) {
+                            for (let by = y + 1; by < t0.y0 + t0.h - 1; by += 2) {
+                                for (let bx = 0; bx < t0.w - 0.5; bx += 2) {
+                                    if (!chance(0.45)) continue;
+                                    const x = cx - t0.w / 2 + bx + 0.5;
+                                    box(plain, x, by, front + 0.2, 0.9, 0.08, 0.4, ledgeCol);
+                                    box(plain, x, by + 0.08, front + 0.38, 0.9, 0.32, 0.04, METAL);
+                                }
+                            }
+                        }
+                        // AC units on the side walls
+                        if (style !== "B") {
+                            for (let k = 0, n = RI(1, 4); k < n; k++) {
+                                const s = chance(0.5) ? 1 : -1;
+                                box(plain, cx + s * (t0.w / 2 + 0.15), R(y + 0.5, t0.y0 + t0.h - 1), cz + R(-t0.d / 3, t0.d / 3), 0.3, 0.4, 0.55, METAL);
+                            }
+                        }
+                        // Pipes up the side of industrial blocks
+                        if (style === "C" && chance(0.6)) {
+                            const s = chance(0.5) ? 1 : -1, pz = cz + R(-t0.d / 3, t0.d / 3);
+                            prism(plain, cx + s * (t0.w / 2 + 0.12), 0, pz, rect(0.2, 0.2), t0.y0 + t0.h, METAL, null, null);
+                            prism(plain, cx + s * (t0.w / 2 + 0.12), 0, pz + 0.35, rect(0.14, 0.14), t0.y0 + t0.h, mul(METAL, 0.8), null, null);
+                        }
+                        // Office light strips up the corners
+                        if (style === "B" && chance(0.3)) {
+                            const lc = chance(0.6) ? [0.75, 0.9, 1] : accent(hex(0xFF3EC7));
+                            [-1, 1].forEach(s => prism(lights, cx + s * t0.w / 2, t0.y0, front, rect(0.1, 0.1), t0.h, lc, null, null));
+                        }
+                    }
+
+                    // Signs
+                    if (lod > 0 && h >= 7 && style !== "B" && chance(lod === 2 ? 0.35 : 0.18)) {
+                        const ht = Math.min(4.4, h - y - 1.5);
+                        if (ht > 2) {
+                            const sx = cx + (chance(0.5) ? -1 : 1) * (w / 2 - 0.4);
+                            verticalSign(sx, y + R(0.3, Math.max(0.4, h - y - ht - 1)), front + ht / 8 + 0.05, ht, "x");
+                        }
+                    }
+                    if (lod > 0 && y > 0 && chance(0.35)) flatSign(cx + R(-0.5, 0.5), y + 0.15, front + 0.03, Math.min(w - 1, 2.6));
+
+                    // Rooftops
+                    const top = tiers[tiers.length - 1];
+                    const roofY = top.y0 + top.h;
+                    if (lod > 0 && top.rectish) {
+                        const tw = top.w, td = top.d;
+                        for (let k = 0, n = RI(1, 3); k < n; k++) {
+                            box(plain, cx + R(-tw / 3, tw / 3), roofY, cz + R(-td / 3, td / 3), R(0.6, 1.4), R(0.4, 1), R(0.6, 1.4), METAL);
+                        }
+                        if (style !== "B" && chance(0.35) && tw >= 3) {          // water tank on legs
+                            const tx = cx + R(-tw / 4, tw / 4), tz = cz + R(-td / 4, td / 4);
+                            [[-0.4, -0.4], [0.4, -0.4], [0.4, 0.4], [-0.4, 0.4]].forEach(o => box(plain, tx + o[0], roofY, tz + o[1], 0.1, 1, 0.1, METAL));
+                            const ring = ngon(0.65, 8, Math.PI / 8);
+                            prism(plain, tx, roofY + 1, tz, ring, 1.1, [0.42, 0.33, 0.27], null, null);
+                            frustum(plain, tx, roofY + 2.1, tz, ring, scalePts(ring, 0.05), 0.5, [0.32, 0.26, 0.22], null, null);
+                        } else if (style !== "B" && lod === 2 && chance(0.15) && tw >= 4) {   // rooftop billboard
+                            const bw = Math.min(tw, 4);
+                            box(plain, cx - bw * 0.35, roofY, cz, 0.15, 1.2, 0.15, METAL);
+                            box(plain, cx + bw * 0.35, roofY, cz, 0.15, 1.2, 0.15, METAL);
+                            flatSign(cx, roofY + 1.1, cz + 0.1, bw);
+                        }
+                    }
+                    if (style === "B" && lod > 0 && chance(0.4)) {           // lit crown on office towers
+                        prism(lights, cx, roofY - 0.5, cz, grow(top.pts, 0.08), 0.12, chance(XMAS ? 0.3 : 0.7) ? [0.8, 0.92, 1] : accent(pick([hex(0xFF3EC7), hex(0x3FF0FF)])), null, null);
+                    }
+                    if (h > 18 && chance(0.45)) {                            // antenna with a red light
+                        const ah = R(3, 9), ax = cx + R(-0.5, 0.5);
+                        box(plain, ax, roofY, cz, 0.16, ah, 0.16, METAL);
+                        box(lights, ax, roofY + ah, cz, 0.3, 0.3, 0.3, RED);
+                        glow(ax, roofY + ah, cz, RED, 0.8);
+                    }
+                    if (h > 40) tallRoofs.push({ x: cx, y: roofY, z: cz });
+
+                    // Christmas: fairy lights along the roof edge of nearer buildings
+                    if (XMAS && lod > 0 && top.rectish && chance(lod === 2 ? 0.35 : 0.15)) {
+                        const pts = top.pts;
+                        let k = 0;
+                        for (let i = 0; i < pts.length; i++) {
+                            const a = pts[i], b = pts[(i + 1) % pts.length];
+                            const len = Math.hypot(b[0] - a[0], b[1] - a[1]);
+                            for (let u = 0; u < len; u += 0.8) {
+                                const f = u / len, c = FESTIVE[k++ % 4];
+                                const x = cx + a[0] + (b[0] - a[0]) * f, z = cz + a[1] + (b[1] - a[1]) * f;
+                                box(lights, x, roofY - 0.12, z, 0.14, 0.14, 0.14, c);
+                                if (k % 2 === 0) glow(x, roofY, z, c, 0.45);
+                            }
+                        }
+                    }
+                    return { h, w, d, cx, cz };
+                }
+
+                // =============================================================
+                // ADVERT SPOTS: where the floating billboards hang. Worked out so they sit
+                // right of the logo on wide screens, and side by side under it on phones.
+                // Buildings under them are kept low so nothing pokes through.
+                // =============================================================
+                const AD_SPOTS = {
+                    xp:   { land: { x: 13.5, y: 40, z: -46, s: 1 },   port: { x: -7.3, y: 46.5, z: -27, s: 0.55 } },
+                    grub: { land: { x: 34, y: 32, z: -35.5, s: 0.9 }, port: { x: 7.3, y: 46.5, z: -27, s: 0.55 } }
+                };
+                // Christmas tree plaza: picked to sit in the open gap between the card and the billboards
+                const TREE = { x: 13.5, z: -85 };
+                function adCap(cx, cz) {
+                    let cap = Infinity;
+                    // nothing may stand between the camera and a billboard
+                    Object.values(AD_SPOTS).forEach(a => [a.land, a.port].forEach(p => {
+                        const along = (CAM_Z - cz) / (CAM_Z - p.z);          // 0 at the camera, 1 at the billboard
+                        if (along <= 0 || along >= 1.05) return;
+                        const halfW = 9 * p.s * along + 4;                   // billboard half-width, plus a building
+                        if (Math.abs(cx - p.x * along) < halfW) {
+                            const bottom = p.y - 4.5 * p.s - 2 * p.s;         // underside of the hover pods
+                            cap = Math.min(cap, Math.max(4, camBase.y + (bottom - camBase.y) * along - 1.5));
+                        }
+                    }));
+                    if (XMAS) {
+                        if (Math.hypot(cx - TREE.x, cz - TREE.z) < 8) return 0;            // the plaza itself
+                        // keep the buildings on the line of sight from the camera to the tree below that line
+                        const along = (CAM_Z - cz) / (CAM_Z - TREE.z);
+                        if (along > 0 && along < 1 && Math.abs(cx - TREE.x * along) < 7) cap = Math.max(4, 42 * (1 - along) - 1.5);
+                    }
+                    Object.values(AD_SPOTS).forEach(a => [a.land, a.port].forEach(p => {
+                        if (Math.hypot(cx - p.x, cz - p.z) < 11 * p.s + 5) cap = Math.min(cap, p.y - 5 * p.s - 4);
+                    }));
+                    return cap;
+                }
+
+                // =============================================================
+                // LAYOUT: a central avenue, blocks of 4 plots, side avenues, cross streets
+                // =============================================================
+                const AVE = 7;              // half-width of the main avenue
+                const LOT = 7;              // plot spacing
+                const STREET = 9;           // side avenue width
+                const FAR = -370;
+                const tanH = small ? 0.55 : 0.95;     // how wide the view gets with distance
+
+                const colX = [];
+                for (let c = 0; c < 26; c++) colX.push(AVE + 3.5 + c * LOT + Math.floor(c / 4) * STREET);
+                const sideAves = [1, 2, 3].map(k => (colX[4 * k - 1] + colX[4 * k]) / 2);
+                const isCrossZ = (z) => Math.abs(Math.round(z / LOT)) % 5 === 0;
+                const crossZs = [];
+
+                const deep = new Set();     // plots swallowed by a deeper building
+                const lastInCol = {};       // for skybridges
+
+                for (let zi = 0; ; zi++) {
+                    const z = 18 - zi * LOT;
+                    if (z < FAR) break;
+                    if (isCrossZ(z)) { if (z > -260) crossZs.push(z); continue; }
+                    const dz = CAM_Z - z;
+                    const lod = dz < 115 ? 2 : dz < 230 ? 1 : 0;
+                    const need = dz * tanH + 20;
+
+                    for (const side of [-1, 1]) {
+                        for (let c = 0; c < colX.length && colX[c] - 4 < need; c++) {
+                            const key = side * 100 + c;
+                            if (deep.has(key + ":" + zi)) continue;
+                            if (chance(0.07)) { lastInCol[key] = null; continue; }      // empty plot
+
+                            let w = RI(4, 6), d = RI(4, 6), cz = z + R(-0.4, 0.4);
+                            if (chance(0.12) && !isCrossZ(z - LOT) && z - LOT > FAR) {  // a deeper building over two plots
+                                d = RI(10, 12);
+                                cz = z - LOT / 2;
+                                deep.add(key + ":" + (zi + 1));
+                            }
+                            const cx = side * colX[c] + R(-0.4, 0.4);
+
+                            let h;
+                            if (dz < 60) h = R(4, 13);                     // keep the nearest roofs below the camera
+                            else {
+                                h = R(6, 20);
+                                const towerChance = 0.08 + Math.min(0.14, dz / 1500) + (c < 3 ? 0.04 : 0);
+                                if (chance(towerChance)) h = R(24, dz > 200 ? 60 : 42);
+                            }
+                            const capH = adCap(cx, cz);
+                            if (capH <= 0) { lastInCol[key] = null; continue; }
+                            h = Math.max(4, Math.round(Math.min(h, capH)));
+
+                            const b = building(cx, cz, w, d, h, lod);
+
+                            // Skybridge across a cross street to the previous building in this column
+                            const prev = lastInCol[key];
+                            if (prev && prev.crossed && lod > 0 && Math.min(prev.h, b.h) > 12 && chance(0.3)) {
+                                const by = R(8, Math.min(prev.h, b.h) - 3), bx = (prev.cx + b.cx) / 2;
+                                const z0 = b.cz + b.d / 2, z1 = prev.cz - prev.d / 2;
+                                if (z1 > z0) {
+                                    box(plain, bx, by, (z0 + z1) / 2, 1.6, 1.1, z1 - z0, [0.36, 0.36, 0.4]);
+                                    [-1, 1].forEach(s => prism(lights, bx + s * 0.81, by + 0.5, (z0 + z1) / 2, rect(0.02, z1 - z0), 0.18, LAMP, null, null));
+                                }
+                            }
+                            lastInCol[key] = { h: b.h, cx: b.cx, cz: b.cz, d: b.d, crossed: false };
+                        }
+                    }
+                    if (isCrossZ(z - LOT)) Object.keys(lastInCol).forEach(k => { if (lastInCol[k]) lastInCol[k].crossed = true; });
+                }
+
+                // Megastructures on the horizon, a few right behind the logo
+                const megas = [];
+                for (let i = 0; i < (small ? 16 : 26); i++) {
+                    const behindLogo = i < 4;
+                    const cx = behindLogo ? R(-40, 40) : (chance(0.5) ? -1 : 1) * R(30, 280);
+                    const cz = R(-220, -340);
+                    const s = RI(12, 22);
+                    const h = Math.round(behindLogo ? R(72, 95) : R(45, 85));
+                    const style = chance(0.6) ? "B" : "C";
+                    const col = pick(PALETTE[style]);
+                    const tex = { u: TEX, v: TEX, off: RI(0, 7) };
+                    let yy = 0, sw = s, sd = Math.round(s * R(0.7, 1.1));
+                    const front0 = cz + sd / 2;
+                    let th0 = 0;
+                    const n = RI(3, 4);
+                    for (let k = 0; k < n; k++) {
+                        const th = k < n - 1 ? Math.round(h * R(0.25, 0.4)) : Math.max(4, h - yy);
+                        const pts = k === n - 1 && chance(0.5) ? ngon(Math.min(sw, sd) * 0.6, 8, Math.PI / 8) : rect(sw, sd);
+                        prism(walls[style], cx, yy, cz, pts, th, col, plain, pick(ROOF), tex);
+                        if (k === 0) th0 = th;
+                        prism(lights, cx, yy + th - 0.4, cz, grow(pts, 0.2), 0.3, chance(0.6) ? [0.75, 0.85, 1] : accent(hex(0xFF3EC7)), null, null);
+                        yy += th;
+                        sw = Math.max(4, sw - RI(2, 5));
+                        sd = Math.max(4, sd - RI(2, 5));
+                    }
+                    const sh = R(6, 16);
+                    frustum(plain, cx, yy, cz, rect(2, 2), rect(0.2, 0.2), sh, METAL, null, null);
+                    box(lights, cx, yy + sh, cz, 0.8, 0.8, 0.8, RED);
+                    glow(cx, yy + sh, cz, RED, 2.2);
+                    megas.push({ x: cx, y: yy, z: cz, front: cz + sd / 2 });
+                    // Giant screens on a few
+                    if (i >= 4 && i < 8) flatSign(cx, th0 * 0.3, front0 + 0.2, Math.min(s - 2, 14));
+                }
+
+                // =============================================================
+                // STREETS: lane markings, crossings, lamps and their pools of light
+                // =============================================================
+                const MARK = [0.5, 0.5, 0.46];
+                for (let z = 30; z > -320; z -= 5) {
+                    if (isCrossZ(z) || isCrossZ(z + 2)) continue;
+                    flat(plain, -0.15, 0.02, z, 0.12, 2.6, [0.62, 0.52, 0.25]);
+                    flat(plain, 0.15, 0.02, z, 0.12, 2.6, [0.62, 0.52, 0.25]);
+                    [-3.4, 3.4].forEach(x => flat(plain, x, 0.02, z, 0.12, 1.6, MARK));
+                }
+                crossZs.forEach(z => {
+                    if (z < -230) return;
+                    for (let x = -5.5; x <= 5.5; x += 1) flat(plain, x, 0.02, z + 2.6, 0.5, 1.4, MARK);
+                });
+
+                function lamp(x, z, towards) {
+                    box(plain, x, 0, z, 0.15, 3.3, 0.15, METAL);
+                    box(plain, x + towards * 0.45, 3.2, z, 0.9, 0.08, 0.1, METAL);
+                    box(lights, x + towards * 0.85, 3.12, z, 0.45, 0.08, 0.22, LAMP);
+                    glow(x + towards * 0.85, 3.1, z, LAMP, 1.1);
+                    if (CAM_Z - z < 190) flat(pools, x + towards * 0.85, 0.06, z, 6, 6, mul(LAMP, 0.55), { u0: 0, u1: 1, v0: 0, v1: 1 });
+                }
+                for (let z = 26; z > -320; z -= 12) [-1, 1].forEach(s => lamp(s * (AVE - 0.7), z + (s > 0 ? 6 : 0), -s));
+                crossZs.forEach(z => {
+                    if (z < -200) return;
+                    for (let x = 14; x < (CAM_Z - z) * tanH + 10; x += 16) [-1, 1].forEach(s => lamp(s * x, z + 3.2, 0));
+                });
+
+                // =============================================================
+                // CHRISTMAS: a giant tree at the end of the avenue, and lights strung across it
+                // =============================================================
+                if (XMAS) {
+                    box(plain, TREE.x, 0, TREE.z, 15, 0.14, 15, PAVEMENT);                 // snowy plaza
+                    const greens = [[0.12, 0.32, 0.2], [0.1, 0.27, 0.17], [0.14, 0.36, 0.22]];
+                    box(plain, TREE.x, 0, TREE.z, 1.4, 3, 1.4, [0.3, 0.2, 0.14]);           // trunk
+                    box(plain, TREE.x, 0, TREE.z, 6, 0.6, 6, [0.5, 0.12, 0.14]);            // red planter
+                    const tiers = [[4.4, 0, 9], [3.6, 6, 8], [2.8, 11.5, 7], [2, 16.5, 6], [1.2, 21, 5]];
+                    tiers.forEach(([r, y0, ht], i) => {
+                        const ring = ngon(r, 8, i * 0.3);
+                        frustum(plain, TREE.x, y0 + 2.4, TREE.z, ring, scalePts(ring, 0.06), ht, greens[i % 3], null, null);
+                        // snow on the lower edge of each tier
+                        frustum(plain, TREE.x, y0 + 2.4, TREE.z, grow(ring, 0.05), scalePts(ring, 0.8), 0.5, SNOW, null, null);
+                    });
+                    // a spiral of lights and baubles
+                    for (let k = 0; k < 140; k++) {
+                        const f = k / 140, y = 3 + f * 22, r = 4.4 * (1 - f) + 0.3;
+                        const ang = k * 0.55;
+                        const c = FESTIVE[k % 4];
+                        const x = TREE.x + Math.cos(ang) * r, z = TREE.z + Math.sin(ang) * r;
+                        box(lights, x, y, z, 0.22, 0.22, 0.22, c);
+                        if (k % 2 === 0) glow(x, y, z, c, 0.7);
+                    }
+                    // gold star
+                    const star = ngon(1.1, 5, Math.PI / 2);
+                    const starIn = ngon(0.45, 5, Math.PI / 2 + Math.PI / 5);
+                    const starPts = [];
+                    for (let k = 0; k < 5; k++) { starPts.push(star[k]); starPts.push(starIn[k]); }
+                    // stand the star up: flat in x/y, facing the camera
+                    const sy = 27.4, sz = TREE.z + 0.3;
+                    for (let k = 0; k < 10; k++) {
+                        const a = starPts[k], b = starPts[(k + 1) % 10];
+                        tri(lights, [TREE.x, sy, sz], [TREE.x + a[0], sy - a[1], sz], [TREE.x + b[0], sy - b[1], sz], NO_UV, NO_UV, NO_UV, [1, 0.85, 0.35]);
+                        tri(lights, [TREE.x, sy, sz], [TREE.x + b[0], sy - b[1], sz], [TREE.x + a[0], sy - a[1], sz], NO_UV, NO_UV, NO_UV, [1, 0.85, 0.35]);
+                    }
+                    glow(TREE.x, sy, sz, [1, 0.85, 0.4], 3);
+                    glow(TREE.x, sy, sz, [1, 0.85, 0.4], 3);
+
+                    // fairy lights strung across the avenue between the lamp posts
+                    for (let z = 20; z > -125; z -= 12) {
+                        for (let k = 0; k <= 18; k++) {
+                            const f = k / 18, x = -6.3 + 12.6 * f;
+                            const y = 5.6 - Math.sin(f * Math.PI) * 1.2;     // a little sag
+                            const c = FESTIVE[k % 4];
+                            box(lights, x, y, z, 0.16, 0.16, 0.16, c);
+                            if (k % 2 === 0) glow(x, y, z, c, 0.5);
+                        }
+                    }
+                }
+
+                // =============================================================
+                // MESHES
+                // =============================================================
+                function toGeometry(bk) {
+                    const g = new THREE.BufferGeometry();
+                    g.setAttribute("position", new THREE.Float32BufferAttribute(bk.p, 3));
+                    g.setAttribute("normal", new THREE.Float32BufferAttribute(bk.n, 3));
+                    g.setAttribute("uv", new THREE.Float32BufferAttribute(bk.u, 2));
+                    g.setAttribute("color", new THREE.Float32BufferAttribute(bk.c, 3));
+                    g.computeBoundingSphere();
+                    return g;
+                }
+                function addMesh(bk, mat) {
+                    if (!bk.p.length) return null;
+                    const m = new THREE.Mesh(toGeometry(bk), mat);
+                    scene.add(m);
+                    return m;
+                }
+
+                ["A", "B", "C"].forEach(s => {
+                    const t = wallTextures(s);
+                    addMesh(walls[s], new THREE.MeshLambertMaterial({ map: t.map, emissive: 0xffffff, emissiveMap: t.emissive, vertexColors: true }));
+                });
+                const st = shopTextures();
+                addMesh(shops, new THREE.MeshLambertMaterial({ map: st.map, emissive: 0xffffff, emissiveMap: st.emissive, vertexColors: true }));
+                addMesh(plain, new THREE.MeshLambertMaterial({ vertexColors: true }));
+                addMesh(lights, new THREE.MeshBasicMaterial({ vertexColors: true }));
+                addMesh(signs, new THREE.MeshBasicMaterial({ map: signAtlas() }));
+                addMesh(pools, new THREE.MeshBasicMaterial({
+                    map: GLOW_TEX, vertexColors: true, transparent: true,
+                    blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+                }));
+
+                // Ground
+                const ground = new THREE.Mesh(new THREE.PlaneGeometry(3000, 3000), new THREE.MeshLambertMaterial({ color: XMAS ? 0x2A2B36 : 0x1B1922 }));
+                ground.rotation.x = -Math.PI / 2;
+                scene.add(ground);
+
+                // Layers of low haze: the lower the street, the foggier it gets
+                [1.5, 4, 7, 11, 16].forEach((hy, i) => {
+                    const haze = new THREE.Mesh(
+                        new THREE.PlaneGeometry(3000, 3000),
+                        new THREE.MeshBasicMaterial({ color: 0x4A4466, transparent: true, opacity: 0.035 - i * 0.004, depthWrite: false })
+                    );
+                    haze.rotation.x = -Math.PI / 2;
+                    haze.position.y = hy;
+                    scene.add(haze);
+                });
+
+                // Glow dots
+                const glowGeo = new THREE.BufferGeometry();
+                glowGeo.setAttribute("position", new THREE.Float32BufferAttribute(glowPos, 3));
+                glowGeo.setAttribute("color", new THREE.Float32BufferAttribute(glowCol, 3));
+                const glowMat = new THREE.PointsMaterial({
+                    size: 1, map: GLOW_TEX, vertexColors: true, transparent: true,
+                    blending: THREE.AdditiveBlending, depthWrite: false, sizeAttenuation: true, fog: false
+                });
+                scene.add(new THREE.Points(glowGeo, glowMat));
+                const GLOW_WORLD_SIZE = 2.4;
+
+                // Searchlights sweeping the clouds from the tallest roofs
+                const beams = [];
+                const beamSources = megas.filter(m => Math.abs(m.x) > 50).slice(0, small ? 1 : 2);
+                beamSources.forEach((m, i) => {
+                    const geo = new THREE.CylinderGeometry(0.8, 26, 300, 16, 1, true);
+                    geo.rotateX(Math.PI);           // narrow, bright end at the bottom
+                    geo.translate(0, 150, 0);
+                    const beam = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+                        map: BEAM_TEX, color: 0x15141C, transparent: true, blending: THREE.AdditiveBlending,
+                        depthWrite: false, side: THREE.DoubleSide, fog: false
+                    }));
+                    beam.position.set(m.x, m.y, m.z);
+                    beam.userData = { phase: i * 1.7, tilt: (m.x < 0 ? 1 : -1) * 0.35 };
+                    beam.rotation.z = beam.userData.tilt;
+                    beam.rotation.x = -0.2;
+                    scene.add(beam);
+                    beams.push(beam);
+                });
+
+                // =============================================================
+                // ADVERTS: floating billboards for portfolio projects, held up by hover pods
+                // =============================================================
+                function adTexture(draw, imgSrc) {
+                    const c = makeCanvas(512, 256), g = c.getContext("2d");
+                    const tex = new THREE.CanvasTexture(c);
+                    tex.magFilter = THREE.NearestFilter;
+                    tex.anisotropy = 4;
+                    let img = null;
+                    const redraw = () => { g.clearRect(0, 0, 512, 256); draw(g, img); tex.needsUpdate = true; };
+                    redraw();
+                    if (imgSrc) {
+                        const im = new Image();
+                        im.onload = () => { img = im; redraw(); };
+                        im.src = imgSrc;
+                    }
+                    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+                    return tex;
+                }
+                // Each billboard is just the project's logo on its own background colour
+                const AD_DESIGNS = {
+                    xp: {
+                        light: 0xCFFF04,
+                        texture: adTexture((g, img) => {
+                            g.fillStyle = "#763cff";
+                            g.fillRect(0, 0, 512, 256);
+                            if (img) {
+                                const h = 250, w = (h * img.naturalWidth) / img.naturalHeight;
+                                g.drawImage(img, (512 - w) / 2, (256 - h) / 2, w, h);
+                            } else {
+                                g.fillStyle = "#fff";
+                                g.font = '700 150px "Space Grotesk", sans-serif';
+                                g.textAlign = "center";
+                                g.textBaseline = "middle";
+                                g.fillText("XP", 256, 134);
+                            }
+                        }, "assets/xp-bank-cover.jpg")
+                    },
+                    grub: {
+                        light: 0xFF5A62,
+                        texture: adTexture((g, img) => {
+                            g.fillStyle = "#f7ede5";
+                            g.fillRect(0, 0, 512, 256);
+                            if (img) {
+                                const h = 230, w = (h * img.naturalWidth) / img.naturalHeight;
+                                g.drawImage(img, (512 - w) / 2, (256 - h) / 2, w, h);
+                            } else {
+                                g.fillStyle = "#c3343b";
+                                g.font = '700 120px "Space Grotesk", sans-serif';
+                                g.textAlign = "center";
+                                g.textBaseline = "middle";
+                                g.fillText("GRUB", 256, 134);
+                            }
+                        }, "assets/grublogo.png")
+                    }
+                };
+
+                const downBeamGeo = new THREE.ConeGeometry(1.4, 6, 10, 1, true);
+                downBeamGeo.translate(0, -3, 0);        // bright tip at the pod, widening downwards
+                const downBeamMat = new THREE.MeshBasicMaterial({
+                    map: BEAM_TEX, color: 0x1D4A55, transparent: true, blending: THREE.AdditiveBlending,
+                    depthWrite: false, side: THREE.DoubleSide, fog: false
+                });
+                const podMat = new THREE.MeshLambertMaterial({ color: 0x2C2B34 });
+                const jetMat = new THREE.MeshBasicMaterial({ color: 0x7FEFFF });
+
+                const ads = [];
+                Object.keys(AD_SPOTS).forEach(key => {
+                    const design = AD_DESIGNS[key];
+                    ["land", "port"].forEach((mode, mi) => {
+                        const p = AD_SPOTS[key][mode];
+                        const W = 18 * p.s, H = 9 * p.s;
+                        const grp = new THREE.Group();
+                        const screenMat = new THREE.MeshBasicMaterial({ map: design.texture });
+                        const screen = new THREE.Mesh(new THREE.PlaneGeometry(W, H), screenMat);
+                        screen.position.z = 0.05;
+                        grp.add(screen);
+                        const frame = new THREE.Mesh(new THREE.BoxGeometry(W + 0.8 * p.s, H + 0.8 * p.s, 0.6 * p.s), podMat);
+                        frame.position.z = -0.3 * p.s;
+                        grp.add(frame);
+                        const stripMat = new THREE.MeshBasicMaterial({ color: design.light });
+                        const strip = new THREE.Mesh(new THREE.BoxGeometry(W + 0.8 * p.s, 0.2 * p.s, 0.3 * p.s), stripMat);
+                        strip.position.set(0, H / 2 + 0.5 * p.s, 0);
+                        grp.add(strip);
+                        [-1, 1].forEach(sx => {
+                            const pod = new THREE.Mesh(new THREE.BoxGeometry(1.6 * p.s, 0.9 * p.s, 1.4 * p.s), podMat);
+                            pod.position.set(sx * W * 0.32, -H / 2 - 0.85 * p.s, -0.3 * p.s);
+                            grp.add(pod);
+                            const jet = new THREE.Mesh(new THREE.BoxGeometry(1.1 * p.s, 0.12 * p.s, 0.9 * p.s), jetMat);
+                            jet.position.set(sx * W * 0.32, -H / 2 - 1.36 * p.s, -0.3 * p.s);
+                            grp.add(jet);
+                            const cone = new THREE.Mesh(downBeamGeo, downBeamMat);
+                            cone.scale.setScalar(p.s);
+                            cone.position.copy(jet.position);
+                            grp.add(cone);
+                        });
+                        grp.position.set(p.x, p.y, p.z);
+                        grp.lookAt(camBase);
+                        grp.visible = mode === "land";
+                        scene.add(grp);
+                        grp.updateMatrixWorld(true);
+                        ads.push({ key, mode, grp, screenMat, stripMat, base: design.light, W, H, p, phase: mi * 1.3 + key.length });
+                    });
+                });
+
+                let portrait = false;
+                const _v = new THREE.Vector3();
+                // Where each visible billboard's screen sits on the canvas, in CSS pixels
+                function adRects(w, h) {
+                    return ads.filter(a => a.grp.visible).map(a => {
+                        let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity, behind = false;
+                        [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([cx, cy]) => {
+                            _v.set((cx * a.W) / 2, (cy * a.H) / 2, 0.05).applyMatrix4(a.grp.matrixWorld).project(cam);
+                            if (_v.z > 1) behind = true;
+                            const sx = ((_v.x + 1) / 2) * w, sy = ((1 - _v.y) / 2) * h;
+                            x0 = Math.min(x0, sx); x1 = Math.max(x1, sx);
+                            y0 = Math.min(y0, sy); y1 = Math.max(y1, sy);
+                        });
+                        return { key: a.key, x: x0, y: y0, w: x1 - x0, h: y1 - y0, hidden: behind };
+                    });
+                }
+                function setAdHover(key, on) {
+                    ads.filter(a => a.key === key).forEach(a => {
+                        a.screenMat.color.setScalar(on ? 1.3 : 1);
+                        a.stripMat.color.setHex(on ? 0xFFFFFF : a.base);
+                        a.grp.scale.setScalar(on ? 1.05 : 1);
+                        a.grp.updateMatrixWorld(true);
+                    });
+                }
+
+                // =============================================================
+                // FLYING CARS: a small low-poly hover car, instanced in their hundreds
+                // =============================================================
+                const carBody = bucket(false), carLights = bucket(false);
+                const PAINT = [1, 1, 1], GLASS = [0.16, 0.2, 0.3], POD = [0.3, 0.3, 0.34];
+                const bodyPts = [[-0.34, 0.55], [-0.2, 0.78], [0.2, 0.78], [0.34, 0.55], [0.34, -0.7], [-0.34, -0.7]];
+                frustum(carBody, 0, 0, 0, scalePts(bodyPts, 0.92), bodyPts, 0.1, mul(PAINT, 0.55), null, null);    // skirt
+                frustum(carBody, 0, 0.1, 0, bodyPts, scalePts(bodyPts, 0.9), 0.16, PAINT, carBody, PAINT);       // body
+                const cabBot = [[-0.26, 0.2], [0.26, 0.2], [0.27, -0.45], [-0.27, -0.45]];
+                const cabTop = [[-0.2, 0.0], [0.2, 0.0], [0.22, -0.38], [-0.22, -0.38]];
+                frustum(carBody, 0, 0.26, 0, cabBot, cabTop, 0.17, GLASS, carBody, mul(PAINT, 0.8));            // cabin
+                [-1, 1].forEach(s => {
+                    prism(carBody, s * 0.44, 0.03, -0.05, rect(0.16, 0.8), 0.16, POD, carBody, POD);            // hover pods
+                    box(carLights, s * 0.44, 0.07, 0.36, 0.12, 0.08, 0.04, [0.45, 0.95, 1]);                    // pod intakes
+                    box(carLights, s * 0.2, 0.17, 0.78, 0.12, 0.06, 0.03, [1, 0.97, 0.86]);                     // headlights
+                });
+                box(carBody, 0, 0.42, -0.62, 0.62, 0.05, 0.08, POD);                                               // spoiler
+                box(carLights, 0, 0.18, -0.72, 0.56, 0.05, 0.03, RED);                                             // tail light bar
+
+                const CAR_COUNT = small ? 55 : 130;
+                const carMeshBody = new THREE.InstancedMesh(toGeometry(carBody), new THREE.MeshLambertMaterial({ vertexColors: true }), CAR_COUNT);
+                const carMeshLights = new THREE.InstancedMesh(toGeometry(carLights), new THREE.MeshBasicMaterial({ vertexColors: true }), CAR_COUNT);
+                const beamGeo = new THREE.ConeGeometry(0.9, 6, 10, 1, true);
+                beamGeo.rotateX(-Math.PI / 2);      // tip at the headlights, opening forward
+                beamGeo.translate(0, 0.17, 0.8 + 3);
+                const carMeshBeams = new THREE.InstancedMesh(beamGeo, new THREE.MeshBasicMaterial({
+                    map: BEAM_TEX, color: 0x6E6550, transparent: true, blending: THREE.AdditiveBlending,
+                    depthWrite: false, side: THREE.DoubleSide, fog: false
+                }), CAR_COUNT);
+                [carMeshBody, carMeshLights, carMeshBeams].forEach(m => { m.frustumCulled = false; scene.add(m); });
+
+                const PAINTS = [0xE8B83A, 0xE8B83A, 0xD8D8DE, 0x2E8A94, 0xA83038, 0x7050C0, 0x2A2A32, 0x8A8E96, 0xFF3EC7, 0xCFFF04];
+                const tmpColour = new THREE.Color();
+
+                // Traffic lanes: [axis, fixed coordinate, height, direction]
+                const lanes = [];
+                [9, 14, 20].forEach(y => {
+                    [[-4.5, 1], [-1.8, 1], [1.8, -1], [4.5, -1]].forEach(([x, dir]) => lanes.push({ axis: "z", a: x, y, dir, w: 3 }));
+                });
+                [[-4.5, 1], [-1.8, 1], [1.8, -1], [4.5, -1]].forEach(([x, dir]) => lanes.push({ axis: "z", a: x, y: 0.35, dir, w: 2, ground: true }));
+                sideAves.forEach(sx => [-1, 1].forEach(s => [10, 16, 23].forEach(y => {
+                    lanes.push({ axis: "z", a: s * sx - 2, y, dir: 1, w: 1 });
+                    lanes.push({ axis: "z", a: s * sx + 2, y, dir: -1, w: 1 });
+                })));
+                crossZs.forEach(z => [8, 13, 19].forEach(y => {
+                    lanes.push({ axis: "x", a: z - 1.6, y, dir: 1, w: 1 });
+                    lanes.push({ axis: "x", a: z + 1.6, y, dir: -1, w: 1 });
+                }));
+                const laneBag = [];
+                lanes.forEach(l => { for (let k = 0; k < l.w; k++) laneBag.push(l); });
+
+                const Z_MIN = -340, Z_MAX = 34, X_MAX = 220;
+                const cars = [];
+                for (let i = 0; i < CAR_COUNT; i++) {
+                    const lane = pick(laneBag);
+                    cars.push({
+                        lane,
+                        pos: lane.axis === "z" ? R(Z_MIN, Z_MAX) : R(-X_MAX, X_MAX),
+                        v: (lane.ground ? R(4, 8) : R(8, 20)) * lane.dir,
+                        bob: R(0, 6.28)
+                    });
+                    carMeshBody.setColorAt(i, tmpColour.setHex(pick(PAINTS)));
+                }
+                const dummy = new THREE.Object3D();
+                function placeCars(t) {
+                    cars.forEach((c, i) => {
+                        const L = c.lane;
+                        const bob = L.ground ? 0 : Math.sin(t * 1.3 + c.bob) * 0.08;
+                        if (L.axis === "z") {
+                            dummy.position.set(L.a, L.y + bob, c.pos);
+                            dummy.rotation.set(0, c.v > 0 ? 0 : Math.PI, 0);
+                        } else {
+                            dummy.position.set(c.pos, L.y + bob, L.a);
+                            dummy.rotation.set(0, c.v > 0 ? Math.PI / 2 : -Math.PI / 2, 0);
+                        }
+                        dummy.updateMatrix();
+                        carMeshBody.setMatrixAt(i, dummy.matrix);
+                        carMeshLights.setMatrixAt(i, dummy.matrix);
+                        carMeshBeams.setMatrixAt(i, dummy.matrix);
+                    });
+                    carMeshBody.instanceMatrix.needsUpdate = true;
+                    carMeshLights.instanceMatrix.needsUpdate = true;
+                    carMeshBeams.instanceMatrix.needsUpdate = true;
+                }
+                placeCars(0);
+
+                // =============================================================
+                // CHRISTMAS: falling pixel snow
+                // =============================================================
+                let snowMat = null;
+                if (XMAS) {
+                    const N = small ? 3500 : 8000;
+                    const pos = new Float32Array(N * 3), speed = new Float32Array(N), phase = new Float32Array(N);
+                    for (let i = 0; i < N; i++) {
+                        pos[i * 3] = R(-140, 140);
+                        pos[i * 3 + 1] = R(0, 90);
+                        pos[i * 3 + 2] = R(-230, 40);
+                        speed[i] = R(2.5, 6);
+                        phase[i] = R(0, 6.28);
+                    }
+                    const snowGeo = new THREE.BufferGeometry();
+                    snowGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+                    snowGeo.setAttribute("aSpeed", new THREE.BufferAttribute(speed, 1));
+                    snowGeo.setAttribute("aPhase", new THREE.BufferAttribute(phase, 1));
+                    snowMat = new THREE.ShaderMaterial({
+                        transparent: true,
+                        depthWrite: false,
+                        uniforms: { time: { value: 0 } },
+                        vertexShader: `
+                            uniform float time;
+                            attribute float aSpeed;
+                            attribute float aPhase;
+                            varying float vAlpha;
+                            void main() {
+                                vec3 p = position;
+                                p.y = mod(p.y - time * aSpeed, 90.0);
+                                p.x += sin(time * 0.6 + aPhase) * 1.5;
+                                p.z += cos(time * 0.5 + aPhase) * 1.0;
+                                vec4 mv = modelViewMatrix * vec4(p, 1.0);
+                                float dist = -mv.z;
+                                gl_PointSize = clamp(130.0 / dist, 1.0, 4.0);   // square flakes: pixel snow
+                                vAlpha = clamp(1.0 - dist / 260.0, 0.0, 1.0) * 0.9;
+                                gl_Position = projectionMatrix * mv;
+                            }
+                        `,
+                        fragmentShader: `
+                            varying float vAlpha;
+                            void main() { gl_FragColor = vec4(0.92, 0.94, 1.0, vAlpha); }
+                        `
+                    });
+                    const snow = new THREE.Points(snowGeo, snowMat);
+                    snow.frustumCulled = false;
+                    scene.add(snow);
+                }
+
+                // =============================================================
+                // CHRISTMAS: Santa's sleigh and six reindeer, looping through the sky
+                // =============================================================
+                let sleigh = null;
+                const reindeerLegs = [];
+                if (XMAS) {
+                    sleigh = new THREE.Group();
+                    const mat = (c) => new THREE.MeshLambertMaterial({ color: c });
+                    const RED = mat(0xB0202A), GOLD = mat(0xD8A838), BROWN = mat(0x7A5232), DARK = mat(0x2A1A14),
+                          WHITE = mat(0xF2F0F5), SKIN = mat(0xF0C8A8), TAN = mat(0xD8C8A0), BLACK = mat(0x1A1A1E), SACK = mat(0x7A4A2A);
+                    const add = (parent, geo, m, x, y, z, rx, ry, rz) => {
+                        const o = new THREE.Mesh(geo, m);
+                        o.position.set(x, y, z);
+                        o.rotation.set(rx || 0, ry || 0, rz || 0);
+                        parent.add(o);
+                        return o;
+                    };
+                    const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
+
+                    // sleigh (it faces +z)
+                    add(sleigh, B(2, 1, 3), RED, 0, 0.6, 0);
+                    add(sleigh, B(2, 1.3, 0.4), RED, 0, 1.2, -1.4, -0.2);            // seat back
+                    add(sleigh, B(2, 0.9, 0.5), RED, 0, 1.0, 1.55, 0.5);             // curled front
+                    add(sleigh, B(2.1, 0.12, 0.12), GOLD, 0, 1.12, 0);                // gold trim
+                    [-0.85, 0.85].forEach(x => {
+                        add(sleigh, B(0.14, 0.14, 3.8), GOLD, x, -0.05, 0.1);          // runners
+                        add(sleigh, B(0.14, 0.6, 0.14), GOLD, x, 0.2, 2.0, 0.6);
+                        add(sleigh, B(0.12, 0.5, 0.12), GOLD, x, 0.2, -1, 0);
+                    });
+                    add(sleigh, new THREE.IcosahedronGeometry(0.8, 0), SACK, 0, 1.6, -0.8);   // sack of presents
+                    add(sleigh, B(0.4, 0.4, 0.4), mat(0x2E8A44), 0.5, 2.2, -1.0, 0.3, 0.4);
+                    add(sleigh, B(0.35, 0.35, 0.35), mat(0xD8A838), -0.4, 2.15, -0.7, 0.2, 0.8);
+                    // Santa
+                    add(sleigh, B(0.95, 1.0, 0.8), RED, 0, 1.5, 0.3);
+                    add(sleigh, B(1.0, 0.16, 0.84), BLACK, 0, 1.35, 0.3);
+                    add(sleigh, B(0.5, 0.5, 0.5), SKIN, 0, 2.25, 0.35);
+                    add(sleigh, B(0.56, 0.42, 0.3), WHITE, 0, 2.02, 0.55);           // beard
+                    const sHat = santaHat(0.75);
+                    sHat.position.set(0, 2.45, 0.35);
+                    sleigh.add(sHat);
+
+                    // reindeer: three pairs
+                    for (let pair = 0; pair < 3; pair++) {
+                        [-0.8, 0.8].forEach((x, side) => {
+                            const deer = new THREE.Group();
+                            deer.position.set(x, 0.9, 4 + pair * 2.5);
+                            add(deer, B(0.6, 0.6, 1.4), BROWN, 0, 0, 0);
+                            add(deer, B(0.3, 0.7, 0.3), BROWN, 0, 0.45, 0.65, 0.4);       // neck
+                            add(deer, B(0.36, 0.36, 0.62), BROWN, 0, 0.85, 0.95);         // head
+                            add(deer, B(0.14, 0.12, 0.08), WHITE, 0, -0.05, -0.74);       // tail
+                            [-1, 1].forEach(sx => {
+                                add(deer, B(0.08, 0.5, 0.08), TAN, sx * 0.14, 1.25, 0.85, 0, 0, sx * -0.4);   // antlers
+                                add(deer, B(0.08, 0.3, 0.08), TAN, sx * 0.26, 1.42, 0.95, 0.5, 0, sx * -0.9);
+                            });
+                            const rudolph = pair === 2 && side === 0;
+                            if (rudolph) {
+                                add(deer, B(0.16, 0.16, 0.12), new THREE.MeshBasicMaterial({ color: 0xFF2030 }), 0, 0.85, 1.3);
+                                const noseGlow = new THREE.Sprite(new THREE.SpriteMaterial({
+                                    map: GLOW_TEX, color: 0xFF3040, blending: THREE.AdditiveBlending, depthWrite: false, fog: false
+                                }));
+                                noseGlow.scale.setScalar(2.4);
+                                noseGlow.position.set(0, 0.85, 1.35);
+                                deer.add(noseGlow);
+                            } else {
+                                add(deer, B(0.12, 0.12, 0.1), DARK, 0, 0.85, 1.28);
+                            }
+                            // legs swing from the hip
+                            [[-0.2, 0.5], [0.2, 0.5], [-0.2, -0.5], [0.2, -0.5]].forEach(([lx, lz], li) => {
+                                const hip = new THREE.Group();
+                                hip.position.set(lx, -0.25, lz);
+                                add(hip, B(0.14, 0.7, 0.14), BROWN, 0, -0.35, 0);
+                                deer.add(hip);
+                                reindeerLegs.push({ hip, phase: pair * 0.9 + li * (li < 2 ? 0 : Math.PI) + side * 0.4 });
+                            });
+                            sleigh.add(deer);
+                        });
+                    }
+                    // gold reins from the sleigh to the front pair
+                    [-0.8, 0.8].forEach(x => add(sleigh, B(0.06, 0.06, 7.2), GOLD, x, 1.1, 5.1));
+                    sleigh.scale.setScalar(1.7);
+                    scene.add(sleigh);
+                }
+                // The loop: across the sky in front, then back past the skyline
+                const SLEIGH_PERIOD = 36;     // seconds per loop
+                function sleighAt(t, out) {
+                    const a = (t / SLEIGH_PERIOD) * Math.PI * 2;
+                    return out.set(150 * Math.sin(a), 65 + 4 * Math.sin(2 * a), -150 + 90 * Math.cos(a));
+                }
+                const _s0 = new THREE.Vector3(), _s1 = new THREE.Vector3();
+                function placeSleigh(t) {
+                    if (!sleigh) return;
+                    sleighAt(t, _s0);
+                    sleighAt(t + 0.3, _s1);
+                    sleigh.position.copy(_s0);
+                    sleigh.lookAt(_s1);
+                    sleigh.position.y += Math.sin(t * 2.4) * 0.4;
+                    reindeerLegs.forEach(l => { l.hip.rotation.x = Math.sin(t * 9 + l.phase) * 0.7; });
+                }
+                const SLEIGH_START = -3.5;    // first fly-past a few seconds after the page opens
+                placeSleigh(0);      // parked mid-sky for reduced motion
+
+                // =============================================================
+                // PER FRAME
+                // =============================================================
+                const camOff = { x: 0, y: 0 };
+                function update(t, dt, mouse) {
+                    if (still) return;
+                    if (snowMat) snowMat.uniforms.time.value = t;
+                    placeSleigh(t + SLEIGH_START);
+                    const step = Math.min(dt, 0.1);
+
+                    // Gentle hover and a little parallax with the cursor
+                    camOff.x += (mouse.x - camOff.x) * 0.03;
+                    camOff.y += (mouse.y - camOff.y) * 0.03;
+                    cam.position.set(
+                        camBase.x + camOff.x * 3.5 + Math.sin(t * 0.12) * 1.2,
+                        camBase.y + camOff.y * 1.5 + Math.sin(t * 0.4) * 0.25,
+                        camBase.z
+                    );
+                    cam.lookAt(look.x + camOff.x * 8, look.y + camOff.y * 4, look.z);
+                    sky.position.copy(cam.position);
+
+                    cars.forEach(c => {
+                        c.pos += c.v * step;
+                        if (c.lane.axis === "z") {
+                            if (c.pos > Z_MAX) c.pos = Z_MIN;
+                            if (c.pos < Z_MIN) c.pos = Z_MAX;
+                        } else {
+                            if (c.pos > X_MAX) c.pos = -X_MAX;
+                            if (c.pos < -X_MAX) c.pos = X_MAX;
+                        }
+                    });
+                    placeCars(t);
+
+                    ads.forEach(a => {
+                        a.grp.position.y = a.p.y + Math.sin(t * 0.8 + a.phase) * 0.25 * a.p.s;
+                    });
+
+                    beams.forEach(b => {
+                        b.rotation.z = b.userData.tilt + Math.sin(t * 0.18 + b.userData.phase) * 0.3;
+                        b.rotation.x = -0.2 + Math.sin(t * 0.13 + b.userData.phase) * 0.12;
+                    });
+                }
+
+                function resize(w, h, pixelRatio, pixelSize) {
+                    cam.aspect = w / h;
+                    cam.fov = w < h ? 60 : 45;          // phones: a wider view
+                    portrait = w < h;
+                    ads.forEach(a => { a.grp.visible = (a.mode === "port") === portrait; });
+                    cam.updateProjectionMatrix();
+                    // keep the glow dots the same size in the world, whatever the screen
+                    glowMat.size = GLOW_WORLD_SIZE / (Math.tan((cam.fov * Math.PI) / 360) * pixelRatio * pixelSize);
+                }
+
+                return { scene, camera: cam, update, resize, adRects, setAdHover };
+            }
+
             try {
-                // --- 1. Glitch shader ---
+                // --- 1. Glitch shader (unchanged) ---
                 const CyberpunkGlitchShader = {
                     uniforms: {
                         tDiffuse: { value: null },
@@ -619,35 +2070,148 @@
                     `
                 };
 
-                // --- 2. Scene, camera, renderer (sized to the hero container) ---
+                // --- 2. Sizes, logo scene, logo camera, renderer ---
                 let width = container.clientWidth || window.innerWidth;
                 let height = container.clientHeight || window.innerHeight;
+                const isSmall = Math.min(window.innerWidth, window.innerHeight) < 700;
+                const pixelRatio = Math.min(window.devicePixelRatio, 2);
 
                 const scene = new THREE.Scene();
                 const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
                 camera.position.set(0, 0, 5);
 
                 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+                renderer.setPixelRatio(pixelRatio);
                 renderer.setSize(width, height);
-                renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+                renderer.setClearColor(0x000000, 0);
+                renderer.autoClear = false;     // we clear each layer ourselves
                 container.appendChild(renderer.domElement);
 
-                // --- 3. Post-processing ---
+                // --- 3. Post-processing for the logo (glitch), blended over the city ---
                 const composer = new THREE.EffectComposer(renderer);
                 composer.addPass(new THREE.RenderPass(scene, camera));
                 const glitchPass = new THREE.ShaderPass(CyberpunkGlitchShader);
+                glitchPass.material.transparent = true;
+                glitchPass.material.depthTest = false;
+                glitchPass.material.depthWrite = false;
                 composer.addPass(glitchPass);
+                // Draw the logo at the city's pixel size too, with hard pixel edges
+                if (typeof composer.setPixelRatio === "function") composer.setPixelRatio(1 / PIXEL_SIZE);
+                [composer.renderTarget1, composer.renderTarget2].forEach(rt => {
+                    if (rt) { rt.texture.minFilter = THREE.NearestFilter; rt.texture.magFilter = THREE.NearestFilter; }
+                });
 
-                // --- 4. Lights ---
-                scene.add(new THREE.AmbientLight(0xffffff, 1.3));
+                // --- 3b. The city, its low-res render target and the pixel post pass ---
+                const city = buildCity(isSmall, reduceMotion);
 
-                const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.2);
-                dirLight1.position.set(5, 5, 5);
-                scene.add(dirLight1);
+                const rtOptions = { minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, format: THREE.RGBAFormat };
+                const cityRT = new THREE.WebGLRenderTarget(1, 1, rtOptions);
+                const postRT = new THREE.WebGLRenderTarget(1, 1, Object.assign({ depthBuffer: false }, rtOptions));
 
-                const dirLight2 = new THREE.DirectionalLight(0x9a88ff, 1.5);
-                dirLight2.position.set(-5, -5, -2);
-                scene.add(dirLight2);
+                const quadCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+                const quadVert = `
+                    varying vec2 vUv;
+                    void main() {
+                        vUv = uv;
+                        gl_Position = vec4(position.xy, 0.0, 1.0);
+                    }
+                `;
+                const postScene = new THREE.Scene();
+                const postMat = new THREE.ShaderMaterial({
+                    depthTest: false,
+                    depthWrite: false,
+                    uniforms: {
+                        tCity: { value: cityRT.texture },
+                        res: { value: new THREE.Vector2(1, 1) },
+                        bloom: { value: BLOOM }
+                    },
+                    vertexShader: quadVert,
+                    fragmentShader: `
+                        uniform sampler2D tCity;
+                        uniform vec2 res;
+                        uniform float bloom;
+                        varying vec2 vUv;
+
+                        float b2(vec2 q) { return mod(2.0 * q.x + 3.0 * q.y, 4.0); }
+                        float bayer4(vec2 p) {
+                            vec2 q = mod(floor(p), 4.0);
+                            return (4.0 * b2(mod(q, 2.0)) + b2(floor(q / 2.0))) / 16.0;
+                        }
+                        vec3 bright(vec2 uv) {
+                            vec3 s = texture2D(tCity, uv).rgb;
+                            float l = max(max(s.r, s.g), s.b);
+                            return s * smoothstep(0.55, 1.0, l);
+                        }
+
+                        void main() {
+                            vec2 px = 1.0 / res;
+                            vec3 c = texture2D(tCity, vUv).rgb;
+
+                            // Glow around the lights (cheap bloom)
+                            vec3 g = vec3(0.0);
+                            for (int i = 0; i < 8; i++) {
+                                float a = float(i) * 0.7854 + 0.39;
+                                vec2 o = vec2(cos(a), sin(a)) * px;
+                                g += bright(vUv + o * 2.0) * 0.5 + bright(vUv + o * 5.0) * 0.35 + bright(vUv + o * 10.0) * 0.15;
+                            }
+                            c += g / 8.0 * bloom;
+
+                            // Grade: greyer, cooler darks; richer lights; more contrast
+                            float l = dot(c, vec3(0.299, 0.587, 0.114));
+                            c = mix(vec3(l), c, mix(0.75, 1.2, smoothstep(0.15, 0.7, l)));
+                            c = mix(c * vec3(0.94, 0.97, 1.08), c, smoothstep(0.0, 0.5, l));
+                            c = (c - 0.5) * 1.12 + 0.5;
+
+                            // Vignette
+                            vec2 v = vUv - 0.5;
+                            c *= 1.0 - dot(v, v) * 0.45;
+
+                            // Ordered dither + fewer colour steps: the pixel-art finish
+                            c += (bayer4(gl_FragCoord.xy) - 0.47) / 40.0;
+                            c = floor(clamp(c, 0.0, 1.0) * 40.0 + 0.5) / 40.0;
+
+                            gl_FragColor = vec4(c, 1.0);
+                        }
+                    `
+                });
+                postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), postMat));
+
+                const blitScene = new THREE.Scene();
+                blitScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+                    depthTest: false,
+                    depthWrite: false,
+                    uniforms: { tPost: { value: postRT.texture } },
+                    vertexShader: quadVert,
+                    fragmentShader: `
+                        uniform sampler2D tPost;
+                        varying vec2 vUv;
+                        void main() { gl_FragColor = vec4(texture2D(tPost, vUv).rgb, 1.0); }
+                    `
+                })));
+
+                // --- 4. Lights (logo): the same moonlight and warm city glow as the city,
+                //        softer than before so the logo isn't pure white ---
+                scene.add(new THREE.HemisphereLight(0x8C9CD0, 0x6A4030, 0.62));
+
+                const logoMoon = new THREE.DirectionalLight(0xAEBCFF, 0.95);
+                logoMoon.position.set(-5, 4, 5);
+                scene.add(logoMoon);
+
+                const logoGlow = new THREE.DirectionalLight(0xFF9A5A, 0.55);
+                logoGlow.position.set(6, -2, 3);
+                scene.add(logoGlow);
+
+                const logoRim = new THREE.DirectionalLight(0xFF3EC7, 0.6);
+                logoRim.position.set(0, 3, -5);
+                scene.add(logoRim);
+
+                // Matte, faceted, off-white: the logo looks built from the same stuff as the city
+                const LOGO_MATERIAL = new THREE.MeshStandardMaterial({
+                    color: 0xE2DCEC,
+                    roughness: 0.8,
+                    metalness: 0.15,
+                    flatShading: true
+                });
 
                 // --- 5. Pivot & model management ---
                 const pivotGroup = new THREE.Group();
@@ -655,16 +2219,13 @@
 
                 let targetObject = null;
                 let modelWidth = 1;
-
-                // How far the logo sits above the centre of the hero, as a share of the visible height.
-                // Raise for higher, 0 = dead centre.
-                const LOGO_LIFT = 0.12;
-                const LOGO_LIFT_PORTRAIT = 0.02;   // phones: raise this if the logo touches the text
+                let modelHeight = 1;
                 let liftY = 0;
 
                 const targetRotation = { x: 0, y: 0 };
                 const mouse = { x: 0, y: 0 };
 
+                // The logo floats in the sky of the first screen (the hero is taller than the screen)
                 function updateResponsiveScale() {
                     if (!targetObject || !modelWidth) return;
 
@@ -672,15 +2233,20 @@
                     const visibleHeight = 2 * Math.tan(vFovRad / 2) * camera.position.z;
                     const visibleWidth = visibleHeight * camera.aspect;
 
-                    // On a phone (portrait) the logo sits lower, closing the gap above the name
-                    liftY = visibleHeight * (camera.aspect < 1.0 ? LOGO_LIFT_PORTRAIT : LOGO_LIFT);
+                    const viewFrac = Math.min(1, window.innerHeight / height);   // share of the hero you see before scrolling
+                    const portrait = window.innerWidth < window.innerHeight;
 
-                    const fillPercentage = camera.aspect < 1.0 ? 0.82 : 0.65;
-                    const targetWidth = Math.min(visibleWidth * fillPercentage, 4.2);
+                    liftY = visibleHeight * (0.5 - (portrait ? LOGO_POS_PORTRAIT : LOGO_POS) * viewFrac);
 
-                    const finalScale = targetWidth / modelWidth;
+                    const byWidth = Math.min(visibleWidth * (portrait ? 0.86 : 0.58), 4.2) / modelWidth;
+                    const byHeight = (visibleHeight * viewFrac * (portrait ? 0.18 : 0.26)) / modelHeight;
+                    const finalScale = Math.min(byWidth, byHeight);
                     targetObject.scale.set(finalScale, finalScale, finalScale);
                 }
+
+                let isGlitching = false;
+                let glitchProgress = 0;
+                const glitchDuration = 0.85;
 
                 function setupModel(model) {
                     const box = new THREE.Box3().setFromObject(model);
@@ -689,6 +2255,7 @@
 
                     model.position.sub(center);
                     modelWidth = size.x || 1;
+                    modelHeight = size.y || 1;
                     pivotGroup.add(model);
                     targetObject = pivotGroup;
 
@@ -705,12 +2272,7 @@
 
                 function useFallback() {
                     const fallbackGeo = new THREE.IcosahedronGeometry(1.2, 0);
-                    const fallbackMat = new THREE.MeshStandardMaterial({
-                        color: 0xffffff,
-                        roughness: 0.3,
-                        metalness: 0.7
-                    });
-                    setupModel(new THREE.Mesh(fallbackGeo, fallbackMat));
+                    setupModel(new THREE.Mesh(fallbackGeo, LOGO_MATERIAL));
                 }
 
                 // --- 6. Load the model (tries both filename casings; GitHub Pages is case-sensitive) ---
@@ -728,14 +2290,17 @@
                     }
                     loader.load(
                         modelPaths[index],
-                        (gltf) => setupModel(gltf.scene),
+                        (gltf) => {
+                            gltf.scene.traverse(o => { if (o.isMesh) o.material = LOGO_MATERIAL; });
+                            setupModel(gltf.scene);
+                        },
                         undefined,
                         () => tryLoad(index + 1)
                     );
                 }
                 tryLoad(0);
 
-                // --- 7. Pointer movement ---
+                // --- 7. Pointer movement (the logo follows the cursor; the city shifts a little) ---
                 function onPointerMove(event) {
                     const touch = event.touches ? event.touches[0] : null;
                     const clientX = touch ? touch.clientX : event.clientX;
@@ -752,26 +2317,76 @@
                 window.addEventListener("touchmove", onPointerMove, { passive: true });
 
                 // --- 8. Glitch trigger (hero only) ---
-                let isGlitching = false;
-                let glitchProgress = 0;
-                const glitchDuration = 0.85;
-
                 heroSection.addEventListener("click", (e) => {
                     if (reduceMotion || e.target.closest("a")) return;   // no flashing for reduced motion, or when clicking a link
                     isGlitching = true;
                     glitchProgress = 0;
                 });
 
-                // --- 9. Resize based on the hero container ---
-                window.addEventListener("resize", () => {
+                // --- 9. Layout ---
+                function layout() {
                     width = container.clientWidth || window.innerWidth;
                     height = container.clientHeight || window.innerHeight;
                     camera.aspect = width / height;
                     camera.updateProjectionMatrix();
                     renderer.setSize(width, height);
                     composer.setSize(width, height);
+
+                    const rw = Math.max(1, Math.round(width / PIXEL_SIZE));
+                    const rh = Math.max(1, Math.round(height / PIXEL_SIZE));
+                    cityRT.setSize(rw, rh);
+                    postRT.setSize(rw, rh);
+                    postMat.uniforms.res.value.set(rw, rh);
+                    city.resize(width, height, pixelRatio, PIXEL_SIZE);
+
                     updateResponsiveScale();
+                }
+                layout();
+                window.addEventListener("resize", layout);
+
+                // --- 9b. Advert links: keep each invisible link on top of its billboard ---
+                const adLinks = {};
+                document.querySelectorAll(".hp-ad").forEach(el => {
+                    const key = el.dataset.ad;
+                    adLinks[key] = el;
+                    const on = () => city.setAdHover(key, true);
+                    const off = () => city.setAdHover(key, false);
+                    el.addEventListener("mouseenter", on);
+                    el.addEventListener("mouseleave", off);
+                    el.addEventListener("focus", on);
+                    el.addEventListener("blur", off);
                 });
+                function placeAdLinks() {
+                    const seen = {};
+                    city.adRects(width, height).forEach(r => {
+                        const el = adLinks[r.key];
+                        if (!el) return;
+                        seen[r.key] = true;
+                        el.style.visibility = r.hidden ? "hidden" : "visible";
+                        el.style.transform = `translate(${r.x.toFixed(1)}px, ${r.y.toFixed(1)}px)`;
+                        el.style.width = r.w.toFixed(1) + "px";
+                        el.style.height = r.h.toFixed(1) + "px";
+                    });
+                    Object.keys(adLinks).forEach(k => { if (!seen[k]) adLinks[k].style.visibility = "hidden"; });
+                }
+
+                // Draw one frame
+                function renderFrame() {
+                    // 1. the city, small
+                    renderer.setRenderTarget(cityRT);
+                    renderer.clear();
+                    renderer.render(city.scene, city.camera);
+                    // 2. glow, grade and dither, still small
+                    renderer.setRenderTarget(postRT);
+                    renderer.clear();
+                    renderer.render(postScene, quadCam);
+                    // 3. scale it up to the screen with hard pixel edges
+                    renderer.setRenderTarget(null);
+                    renderer.clear();
+                    renderer.render(blitScene, quadCam);
+                    // 4. the sharp logo (and its glitch) on top
+                    composer.render();
+                }
 
                 // --- 10. Animation loop ---
                 const clock = new THREE.Clock();
@@ -790,6 +2405,8 @@
 
                     const delta = clock.getDelta();
                     const elapsedTime = clock.getElapsedTime();
+
+                    city.update(elapsedTime, delta, mouse);
 
                     if (targetObject) {
                         targetObject.rotation.y += (targetRotation.y - targetObject.rotation.y) * 0.055;
@@ -810,8 +2427,7 @@
                             isGlitching = false;
                             glitchPass.uniforms.amount.value = 0.0;
                         } else {
-                            // Two strong pulses, not nine: keeps the glitch under 3 flashes a second (WCAG 2.3.1),
-                            // which matters because the logo fills most of the screen
+                            // Two strong pulses, not nine: keeps the glitch under 3 flashes a second (WCAG 2.3.1)
                             const flicker = Math.sin(normTime * Math.PI * 4) + 1;
                             const fadeOut = Math.pow(1.0 - normTime, 1.2);
 
@@ -821,7 +2437,8 @@
                         }
                     }
 
-                    composer.render();
+                    renderFrame();
+                    placeAdLinks();
                 }
 
                 animate();
