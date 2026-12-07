@@ -368,6 +368,10 @@
         .cs-grid--3 { grid-template-columns: repeat(3, 1fr); }
         .cs-grid--2 { grid-template-columns: repeat(2, 1fr); }
 
+        /* Brand in use: every image in a grid is cropped to the same shape, so the rows and captions line up */
+        .cs-grid--16x9 .cs-media img { aspect-ratio: 16 / 9; object-fit: cover; }
+        .cs-grid--4x3  .cs-media img { aspect-ratio: 4 / 3;  object-fit: cover; }
+
         /* --- LISTS --- */
         .cs-bullets {
             list-style: none;
@@ -1218,9 +1222,12 @@
                 <p class="fade-up observe stagger-1">The final outcome included a 56-page brand guideline, a structured component library, 11 mobile app screens, a multi-page landing website, and a fully prototyped design system.</p>
                 <p class="fade-up observe stagger-2">The identity was applied across physical and digital touchpoints, from cards and billboards to tablet screens and stationery.</p>
 
-                <h3 class="fade-up observe">Brand in use</h3>
-                <div class="cs-grid cs-grid--2">
-                    <figure class="fade-up observe stagger-2">
+                <!-- Brand in use, in two groups. Each grid crops its images to one shape, so the rows line up:
+                     off screen = 16:9 photos, on screen = 4:3 device mockups (click any image to see it uncropped) -->
+                <h3 class="fade-up observe">Brand in use: off screen</h3>
+                <p class="fade-up observe">Off screen, the identity had to work at every size, from a card in your hand to a billboard across the street.</p>
+                <div class="cs-grid cs-grid--2 cs-grid--16x9">
+                    <figure class="fade-up observe">
                         <div class="cs-media tilt-card" data-label="Credit and debit cards">
                             <img src="assets/xpcredit%26debitcards.png" width="3306" height="1860" alt="XP Bank credit and debit cards" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
@@ -1228,47 +1235,52 @@
                         <figcaption class="cs-caption">The cards: the brand at its most physical. It has to work at the size of your thumb.</figcaption>
                     </figure>
                     <figure class="fade-up observe stagger-1">
-                      <div class="cs-media tilt-card" data-label="Billboards">
-                          <img src="assets/Billboards.png" width="1310" height="742" alt="XP Bank billboard campaign" loading="lazy" decoding="async">
-                          <span class="cs-scan" aria-hidden="true"></span>
-                      </div>
-                      <figcaption class="cs-caption">The billboard campaign: big, blunt type that reads from across the street.</figcaption>
-                  </figure>
-                    <figure class="fade-up observe stagger-1">
-                      <div class="cs-media tilt-card" data-label="Marketing landing page">
-                          <img src="assets/xplandingpagecard.png" width="2376" height="1749" alt="The XP Bank marketing landing page on a screen" loading="lazy" decoding="async">
-                          <span class="cs-scan" aria-hidden="true"></span>
-                      </div>
-                      <figcaption class="cs-caption">The landing page on screen, carrying the same identity as the cards and billboards.</figcaption>
-                  </figure>
-                    <figure class="fade-up observe stagger-3">
-                        <div class="cs-media tilt-card" data-label="Tablet app">
-                            <img src="assets/XPipadmockup.png" width="1000" height="747" alt="XP Bank app on a tablet" loading="lazy" decoding="async">
+                        <div class="cs-media tilt-card" data-label="Billboards">
+                            <img src="assets/Billboards.png" width="1310" height="742" alt="XP Bank billboard campaign" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
-                        <figcaption class="cs-caption">The app on a tablet: the components scale up without being redesigned.</figcaption>
+                        <figcaption class="cs-caption">The billboard campaign: big, blunt type that reads from across the street.</figcaption>
                     </figure>
-                    <figure class="fade-up observe stagger-2">
+                    <figure class="fade-up observe">
                         <div class="cs-media tilt-card" data-label="XP Merch">
                             <img src="assets/personwearingXPmerch.png" width="3306" height="1860" alt="Person wearing XP Bank merchandise" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption">Merch: a bank brand young people might actually want to wear.</figcaption>
                     </figure>
-                    <figure class="fade-up observe stagger-3">
+                    <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="Brand guidelines file binder">
                             <img src="assets/xpfilebinder.png" width="3306" height="1860" alt="An XP Bank-branded file binder" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption">Stationery: proof the identity holds up on everyday, unglamorous items.</figcaption>
                     </figure>
-                    <figure class="fade-up observe stagger-3">
-                      <div class="cs-media tilt-card" data-label="Someone using the XP Bank Portal">
-                          <img src="assets/manusingxpsite.png" width="3306" height="1860" alt="Someone using the XP Bank portal on a computer" loading="lazy" decoding="async">
-                          <span class="cs-scan" aria-hidden="true"></span>
-                      </div>
-                      <figcaption class="cs-caption">The XP Bank portal in use, showing the brand in a real setting.</figcaption>
-                  </figure>
+                </div>
+
+                <h3 class="fade-up observe">Brand in use: on screen</h3>
+                <p class="fade-up observe">On screen, the same components carry the brand from a full website down to a phone.</p>
+                <div class="cs-grid cs-grid--2 cs-grid--4x3">
+                    <figure class="fade-up observe">
+                        <div class="cs-media tilt-card" data-label="Marketing landing page">
+                            <img src="assets/xplandingpagecard.png" width="2376" height="1749" alt="The XP Bank marketing landing page on a screen" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">The landing page on screen, carrying the same identity as the cards and billboards.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media tilt-card" data-label="Someone using the XP Bank Portal">
+                            <img src="assets/manusingxpsite.png" width="3306" height="1860" alt="Someone using the XP Bank portal on a computer" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">The XP Bank portal in use, showing the brand in a real setting.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe">
+                        <div class="cs-media tilt-card" data-label="Tablet app">
+                            <img src="assets/XPipadmockup.png" width="1000" height="747" alt="XP Bank app on a tablet" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">The app on a tablet: the components scale up without being redesigned.</figcaption>
+                    </figure>
                     <figure class="fade-up observe stagger-1">
                         <div class="cs-media tilt-card" data-label="App on device">
                             <img src="assets/xp-bank-1.jpg" width="681" height="510" alt="XP Bank app on a phone" loading="lazy" decoding="async">
@@ -1403,7 +1415,7 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>No AI was used to make XP Bank.</strong> The research, personas, logo, 56-page brand guidelines, component library, app screens, landing page, design system and motion were all made by hand in Figma, Blender and After Effects.</p>
-                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar, and to suggest edits that cut down on sentences starting with &ldquo;I&rdquo;.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar.</p>
             </div>
         </section>
 

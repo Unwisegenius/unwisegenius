@@ -229,6 +229,21 @@
             border-radius: 2px;
         }
 
+        /* Purple glow that pulses until the billboard has been hovered (or focused) once.
+           After that it stays off for the rest of the visit. */
+        @keyframes hp-ad-pulse {
+            0%, 100% { box-shadow: 0 0 0 2px rgba(170, 110, 255, 0.85), 0 0 16px 4px rgba(124, 58, 255, 0.5); }
+            50%      { box-shadow: 0 0 0 3px rgba(200, 160, 255, 1),    0 0 36px 12px rgba(124, 58, 255, 0.85); }
+        }
+        .hp-ad:not(.is-seen) { animation: hp-ad-pulse 1.8s ease-in-out infinite; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .hp-ad:not(.is-seen) {
+                animation: none;
+                box-shadow: 0 0 0 3px rgba(200, 160, 255, 1), 0 0 26px 8px rgba(124, 58, 255, 0.75);
+            }
+        }
+
         /* Inside the pink card a dark focus ring shows up better than lime */
         .hp-card a:focus-visible { outline-color: #14082e; }
 
@@ -424,9 +439,10 @@
              (it follows the cursor; click for a glitch). Decorative, so screen readers skip it. -->
         <div id="canvas-container" aria-hidden="true"></div>
 
-        <!-- Adverts in the city for two case studies. JavaScript keeps each link on top of its billboard. -->
+        <!-- Adverts in the city for three case studies. JavaScript keeps each link on top of its billboard. -->
         <a class="hp-ad" data-ad="xp" href="XPBANK.html" aria-label="Advert: XP Bank, the bank made for young people. View the case study" title="XP Bank case study"></a>
         <a class="hp-ad" data-ad="grub" href="grub.html" aria-label="Advert: Grub, how microinteractions support the user journey. View the case study" title="Grub case study"></a>
+        <a class="hp-ad" data-ad="artbeaut" href="artbeaut.html" aria-label="Advert: Art Beaut, a variable display typeface. View the case study" title="Art Beaut case study"></a>
 
         <!-- Who I am, in the first screen -->
         <div class="hp-intro">
@@ -1301,7 +1317,8 @@
                 // =============================================================
                 const AD_SPOTS = {
                     xp:   { land: { x: 13.5, y: 40, z: -46, s: 1 },   port: { x: -7.3, y: 46.5, z: -27, s: 0.55 } },
-                    grub: { land: { x: 34, y: 32, z: -35.5, s: 0.9 }, port: { x: 7.3, y: 46.5, z: -27, s: 0.55 } }
+                    grub: { land: { x: 34, y: 32, z: -35.5, s: 0.9 }, port: { x: 7.3, y: 46.5, z: -27, s: 0.55 } },
+                    artbeaut: { land: { x: -30, y: 37, z: -50, s: 0.9 }, port: { x: 0, y: 38, z: -27, s: 0.55 } }
                 };
                 // Christmas tree plaza: picked to sit in the open gap between the card and the billboards
                 const TREE = { x: 13.5, z: -85 };
@@ -1609,6 +1626,31 @@
                     if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
                     return tex;
                 }
+                // "CASE STUDY" in chunky pixels along the bottom band of a billboard (y 196 to 256).
+                // It's drawn tiny, snapped to solid pixels, then blown up 4x with no smoothing,
+                // so it matches the low-poly, pixelated look of the rest of the city.
+                function pixelLabel(g, text, ink) {
+                    const SC = 4, lw = 128, lh = 13;
+                    const c = makeCanvas(lw, lh), x = c.getContext("2d");
+                    x.fillStyle = ink;
+                    x.font = '700 12px "Rajdhani", sans-serif';
+                    x.textAlign = "center";
+                    x.textBaseline = "middle";
+                    if ("letterSpacing" in x) x.letterSpacing = "1.5px";
+                    x.fillText(text, lw / 2, lh / 2 + 1);
+                    // Every pixel is either fully on or fully off (no soft edges), and each stroke is
+                    // thickened by one pixel so the letters survive on small phone billboards
+                    const d = x.getImageData(0, 0, lw, lh), on = new Uint8Array(lw * lh);
+                    for (let i = 0; i < lw * lh; i++) on[i] = d.data[i * 4 + 3] > 100 ? 1 : 0;
+                    x.clearRect(0, 0, lw, lh);
+                    for (let y = 0; y < lh; y++) for (let xx = 0; xx < lw; xx++) {
+                        const i = y * lw + xx;
+                        if (on[i] || (xx > 0 && on[i - 1]) || (y > 0 && on[i - lw])) x.fillRect(xx, y, 1, 1);
+                    }
+                    g.imageSmoothingEnabled = false;
+                    g.drawImage(c, (512 - lw * SC) / 2, 196 + (60 - lh * SC) / 2, lw * SC, lh * SC);
+                }
+
                 // Each billboard is just the project's logo on its own background colour
                 const AD_DESIGNS = {
                     xp: {
@@ -1617,8 +1659,9 @@
                             g.fillStyle = "#763cff";
                             g.fillRect(0, 0, 512, 256);
                             if (img) {
-                                const h = 250, w = (h * img.naturalWidth) / img.naturalHeight;
-                                g.drawImage(img, (512 - w) / 2, (256 - h) / 2, w, h);
+                                // Logo in the top part, leaving a band at the bottom for "CASE STUDY"
+                                const h = 190, w = (h * img.naturalWidth) / img.naturalHeight;
+                                g.drawImage(img, (512 - w) / 2, 3, w, h);
                             } else {
                                 g.fillStyle = "#fff";
                                 g.font = '700 150px "Space Grotesk", sans-serif';
@@ -1626,6 +1669,7 @@
                                 g.textBaseline = "middle";
                                 g.fillText("XP", 256, 134);
                             }
+                            pixelLabel(g, "CASE STUDY", "#ffffff");
                         }, "assets/xp-bank-cover.jpg")
                     },
                     grub: {
@@ -1634,8 +1678,9 @@
                             g.fillStyle = "#f7ede5";
                             g.fillRect(0, 0, 512, 256);
                             if (img) {
-                                const h = 230, w = (h * img.naturalWidth) / img.naturalHeight;
-                                g.drawImage(img, (512 - w) / 2, (256 - h) / 2, w, h);
+                                // Logo in the top part, leaving a band at the bottom for "CASE STUDY"
+                                const h = 176, w = (h * img.naturalWidth) / img.naturalHeight;
+                                g.drawImage(img, (512 - w) / 2, 10, w, h);
                             } else {
                                 g.fillStyle = "#c3343b";
                                 g.font = '700 120px "Space Grotesk", sans-serif';
@@ -1643,7 +1688,28 @@
                                 g.textBaseline = "middle";
                                 g.fillText("GRUB", 256, 134);
                             }
+                            pixelLabel(g, "CASE STUDY", "#b0161f");
                         }, "assets/grublogo.png")
+                    },
+                    artbeaut: {
+                        light: 0xF2C14E,
+                        texture: adTexture((g, img) => {
+                            g.fillStyle = "#2a3b67";
+                            g.fillRect(0, 0, 512, 256);
+                            if (img) {
+                                // The card is 3:2, so crop the band with the ART BEAUT lettering to fill the top
+                                const sw = img.naturalWidth, sh = sw * (196 / 512);
+                                const sy = img.naturalHeight * 0.3;
+                                g.drawImage(img, 0, sy, sw, sh, 0, 0, 512, 196);
+                            } else {
+                                g.fillStyle = "#f2c14e";
+                                g.font = '700 90px "Space Grotesk", sans-serif';
+                                g.textAlign = "center";
+                                g.textBaseline = "middle";
+                                g.fillText("ART BEAUT", 256, 100);
+                            }
+                            pixelLabel(g, "CASE STUDY", "#f2c14e");
+                        }, "assets/Art%20Beaut%20Portfolio%20Card.png")
                     }
                 };
 
@@ -2377,7 +2443,8 @@
                 document.querySelectorAll(".hp-ad").forEach(el => {
                     const key = el.dataset.ad;
                     adLinks[key] = el;
-                    const on = () => city.setAdHover(key, true);
+                    // The first hover or keyboard focus switches the pulsing glow off for good
+                    const on = () => { city.setAdHover(key, true); el.classList.add("is-seen"); };
                     const off = () => city.setAdHover(key, false);
                     el.addEventListener("mouseenter", on);
                     el.addEventListener("mouseleave", off);
