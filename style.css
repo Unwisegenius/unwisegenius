@@ -1134,3 +1134,27 @@ html.iv-open { overflow: hidden; }
 
 .iv-close:hover { background-color: #ffffff; }
 .iv-close:focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; }
+/* ==========================================================================
+   CUT-OFF TEXT FIX (site-wide)
+   Paste this at the very END of style.css.
+
+   Why: on laptop-sized screens (around 1024px wide) the Project Specifications
+   were forced onto one line each, so the specs column grew wider than the page
+   and the text ran off the edge on XP Bank, Scran, Orion and Art Beaut.
+   The 5-card "Process at a Glance" row did the same on Mousepad and Art Beaut.
+
+   These selectors are slightly more specific than the rules inside each page's
+   own <style>, so they win without editing every page.
+   ========================================================================== */
+
+/* Let the two Summary columns shrink to fit, instead of stretching to their longest line */
+.cs-band .cs-duo > * { min-width: 0; }
+
+/* Specs wrap onto a second line when there isn't room, instead of running off the page */
+.cs-band .cs-specs .cs-spec p { white-space: normal; }
+
+/* Process at a Glance: five cards that always fit the row */
+.cs-band .cs-steps { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .cs-band .cs-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 760px)  { .cs-band .cs-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 480px)  { .cs-band .cs-steps { grid-template-columns: 1fr; } }

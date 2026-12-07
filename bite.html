@@ -648,8 +648,9 @@
                             <li class="fade-right observe stagger-1"><a href="#brief"><span class="cs-num">01</span>The Brief</a></li>
                             <li class="fade-right observe stagger-2"><a href="#planning"><span class="cs-num">02</span>Sketching and Planning</a></li>
                             <li class="fade-right observe stagger-3"><a href="#spraying"><span class="cs-num">03</span>Spraying and Painting</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">04</span>AI Transparency</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">05</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#mockups"><span class="cs-num">04</span>Mockups</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">05</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">06</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -690,7 +691,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
                                 </span>
-                                <p>AI use: <a href="#ai" class="cs-inline-link">none in the artwork; spelling and grammar checks on the write-up</a>.</p>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">none in the artwork; the mockups and writing checks</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -804,11 +805,49 @@
             </div>
         </section>
 
+        <!-- === MOCKUPS === -->
+        <!-- Filenames have spaces, so they're written with %20 in the src -->
+        <section id="mockups" class="cs-band cs-band--pink">
+            <div class="cs-wrap">
+                <h2 class="scramble-heading fade-up observe">Mockups</h2>
+                <p class="fade-up observe">To see how LUCKY works away from the wall, the piece was cut out of the final photo and used as a logo. LUCKY suits dice, so the first mockup is packaging for a pair of them.</p>
+
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="LUCKY dice box mockup">
+                        <img src="assets/Bite%20mockup%20-%20LUCKY%20dice%20box%20v3.png" width="2400" height="1600" style="--r: 2400 / 1600" alt="A square black felt box with the LUCKY piece on the lid and PAIR OF DICE underneath, its sides printed with graffiti from the wall, beside two translucent dice and a ring of playing cards on a sunlit wooden table" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">The dice box: black felt, LUCKY on the lid, and the sides wrapped in graffiti from around the piece on the wall.</figcaption>
+                </figure>
+
+                <p class="fade-up observe">The dice are translucent and match the two main colours of the piece: max green and costa brava blue, a little brighter than the paint.</p>
+
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="Close-up of the dice">
+                        <img src="assets/Bite%20mockup%20-%20dice%20close-up.png" width="1160" height="880" style="--r: 1160 / 880" alt="Close-up of a translucent green die and a translucent blue die in the middle of a ring of playing cards" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">Up close: the two dice in max green and costa brava blue.</figcaption>
+                </figure>
+
+                <p class="fade-up observe">Graffiti and streetwear go hand in hand, so LUCKY also went onto the back of a black hoodie as a screen print.</p>
+
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media tilt-card" data-label="LUCKY hoodie mockup">
+                        <img src="assets/LUCKY%20hoodie%20back.png" width="1340" height="2008" style="--r: 1340 / 2008" alt="A person seen from behind in a black hoodie with the LUCKY piece printed across the upper back, standing outside in the snow" loading="lazy" decoding="async">
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">LUCKY as a back print on a black hoodie.</figcaption>
+                </figure>
+            </div>
+        </section>
+
         <!-- === AI TRANSPARENCY === -->
         <section id="ai" class="cs-band cs-band--white">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>No AI was used to make Bite.</strong> The sketch, the Photoshop plan, the colour choices and the spraying were all done by hand.</p>
+                <p class="fade-up observe"><strong>Where AI wasn&rsquo;t used:</strong> the sketch, the Photoshop plan, the colour choices and the spraying were all done by hand, with no AI.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> the mockups. Claude cut LUCKY out of my photo of the finished wall and built the dice box and hoodie mockups from it. The dice box scene was put together with code from my own photos of the wall and a wooden table, with the dice, cards and box rendered digitally. On the hoodie, LUCKY was placed onto an existing photo and the photo was enlarged.</p>
                 <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar.</p>
             </div>
         </section>
@@ -1054,6 +1093,8 @@
             });
         }
     </script>
+    <!-- Sticky Contents sidebar on the left (reads the Contents list in the Summary) -->
+    <script src="case-study-nav.js?v=1"></script>
     <!-- Keeps at least three words on the last line of each paragraph -->
     <script src="no-widows.js?v=1"></script>
 </body>

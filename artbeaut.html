@@ -669,7 +669,7 @@
         .cs-steps {
             list-style: none;
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));   /* minmax(0, ...) stops the 5th card running off the page */
             gap: clamp(12px, 1.6vw, 20px);
             margin: clamp(24px, 3vw, 40px) 0 0;
             padding: 0;
@@ -697,10 +697,10 @@
 
         .cs-steps strong { display: block; margin-bottom: 0.2em; }
 
-        /* Project specifications: one line each (they can wrap on narrow phones) */
-        @media (min-width: 641px) {
-            .cs-band .cs-spec p { white-space: nowrap; }
-        }
+        /* Project specifications: allowed to wrap. (They used to be forced onto one line,
+           which pushed the specs column past the edge of the page on laptops and cut the text off.)
+           min-width: 0 lets both columns shrink to fit instead of stretching to their longest line. */
+        .cs-duo > * { min-width: 0; }
 
         @media (max-width: 900px) { .cs-steps { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .cs-steps { grid-template-columns: 1fr; } }
@@ -952,16 +952,18 @@
                     <div id="contents">
                         <h2 class="cs-sub scramble-heading fade-up observe">Contents</h2>
                         <ul class="cs-contents">
+                            <!-- Same order as the sections on the page -->
                             <li class="fade-right observe stagger-1"><a href="#brief"><span class="cs-num">01</span>The Brief</a></li>
-                            <li class="fade-right observe stagger-1"><a href="#concept"><span class="cs-num">02</span>The Concept</a></li>
+                            <li class="fade-right observe stagger-1"><a href="#process"><span class="cs-num">02</span>The Process at a Glance</a></li>
                             <li class="fade-right observe stagger-2"><a href="#ideation"><span class="cs-num">03</span>Ideation</a></li>
-                            <li class="fade-right observe stagger-2"><a href="#first-draft"><span class="cs-num">04</span>The First Draft</a></li>
-                            <li class="fade-right observe stagger-2"><a href="#illustrator"><span class="cs-num">05</span>A New Method: Illustrator</a></li>
-                            <li class="fade-right observe stagger-3"><a href="#glyphs"><span class="cs-num">06</span>Development in Glyphs</a></li>
-                            <li class="fade-right observe stagger-3"><a href="#masters"><span class="cs-num">07</span>Masters and Variables</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#in-use"><span class="cs-num">08</span>Art Beaut in Use</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">09</span>AI Transparency</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">10</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-2"><a href="#concept"><span class="cs-num">04</span>The Concept</a></li>
+                            <li class="fade-right observe stagger-2"><a href="#first-draft"><span class="cs-num">05</span>The First Draft</a></li>
+                            <li class="fade-right observe stagger-3"><a href="#illustrator"><span class="cs-num">06</span>A New Method: Illustrator</a></li>
+                            <li class="fade-right observe stagger-3"><a href="#glyphs"><span class="cs-num">07</span>Development in Glyphs</a></li>
+                            <li class="fade-right observe stagger-3"><a href="#masters"><span class="cs-num">08</span>Masters and Variables</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#in-use"><span class="cs-num">09</span>Art Beaut in Use</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">10</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">11</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -1015,15 +1017,62 @@
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Brief</h2>
                 <p class="fade-up observe">This was a project for my Advanced Typography class at Colorado Mesa University: design a variable display typeface. It had to cover all 256 characters on the Mac Roman checklist, and include two variable sliders that could be adjusted in Illustrator.</p>
-                <!-- TODO (optional): one line on what "Mac Roman" and "variable" mean, for a reader who isn't a type designer -->
+                <p class="fade-up observe">Making an entire typeface was a first, I had done something a lot smaller in calligraphr. But this was an entirely different can of worms, using and learning a new software called glyphs, and even harder. Designing 256 characters, with two different variable options. Daunting? Yes. Tedious? Absolutely...</p>
             </div>
         </section>
+ <!-- === PROCESS AT A GLANCE === -->
+ <section id="process" class="cs-band cs-band--lime">
+    <div class="cs-wrap">
+        <h2 class="scramble-heading fade-up observe">The Process at a Glance</h2>
+        <ol class="cs-steps fade-up observe">
+            <li><strong>Pitch</strong>Three ideas, sketched and voted on by the class.</li>
+            <li><strong>First draft</strong>3D drawn by hand. It didn&rsquo;t hold together.</li>
+            <li><strong>Rebuild</strong>Flat letters in Illustrator, extruded with one set of 3D settings.</li>
+            <li><strong>Trace</strong>Each 3D letter redrawn in Glyphs.</li>
+            <li><strong>Master</strong>Weight and oblique masters, then export.</li>
+        </ol>
+    </div>
+</section>
+
+<!-- === IDEATION === -->
+<section id="ideation" class="cs-band cs-band--pink">
+    <div class="cs-wrap">
+        <h2 class="scramble-heading fade-up observe">Ideation</h2>
+        <p class="fade-up observe">First, each of us had to pitch a typeface to the class. We drew three sketches of our ideas, and the class voted on which one we would build. My three were refined in Illustrator to test how the letters would work:</p>
+
+        <div class="cs-grid cs-grid--3">
+            <figure class="fade-up observe stagger-1">
+                <div class="cs-media tilt-card" data-label="Circuitry typeface idea">
+                    <img src="assets/Circuitry.png" alt="Circuitry: letters drawn like a circuit board, with wire-like strokes ending in solder points" loading="lazy" decoding="async">
+                    <span class="cs-scan" aria-hidden="true"></span>
+                </div>
+                <figcaption class="cs-caption"><strong>Circuitry:</strong> a cyberpunk, circuit-board display face. The variable axis would have made the wires longer.</figcaption>
+            </figure>
+            <figure class="fade-up observe stagger-2">
+                <div class="cs-media tilt-card" data-label="Kokomo typeface idea">
+                    <img src="assets/kokomo.png" alt="Kokomo: big, chunky letters filled with a Hawaiian shirt flower pattern" loading="lazy" decoding="async">
+                    <span class="cs-scan" aria-hidden="true"></span>
+                </div>
+                <figcaption class="cs-caption"><strong>Kokomo:</strong> a Hawaiian display face, with a Hawaiian shirt pattern on big, chunky letters. The axes would have made the petals longer and the letters taller.</figcaption>
+            </figure>
+            <figure class="fade-up observe stagger-3">
+                <div class="cs-media tilt-card" data-label="Art Beaut typeface sketch">
+                    <img src="assets/ArtBeautSketch.png" alt="Art Beaut: geometric art deco letters with an inline and a sense of depth" loading="lazy" decoding="async">
+                    <span class="cs-scan" aria-hidden="true"></span>
+                </div>
+                <figcaption class="cs-caption"><strong>Art Beaut:</strong> art deco, with depth and an inline in every letter. Being geometric, its variables were simple to plan.</figcaption>
+            </figure>
+        </div>
+
+        <p class="fade-up observe">Any of these would have been fun to make, and after this project, that&rsquo;s a serious consideration! But the class voted, Art Beaut won, and that was a happy result. It probably won because it was geometric, which made it easier to understand and appreciate than the more complicated options.</p>
+    </div>
+</section>
 
         <!-- === THE CONCEPT === -->
         <section id="concept" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The Concept</h2>
-                <p class="fade-up observe">My response was Art Beaut: an art deco display face, with an inline running through every letter and a 3D extrusion that gives it depth. Because the letters are built from simple geometric shapes, they can grow heavier and lean without falling apart, so its two variable axes are Weight and Oblique.</p>
+                <p class="fade-up observe">I then took to designing an art deco display face, with an inline running through every letter and a 3D extrusion that gives it depth. Because the letters are built from simple geometric shapes, they can grow heavier and lean without falling apart, so its two variable axes are Weight and Oblique.</p>
                 <h3 class="fade-up observe">Inspiration</h3>
                 <p class="fade-up observe">The inspiration was the way art deco typefaces are used on posters and book covers, especially the ones with an inline and a 3D element to the letters, and that combination became the starting point for mine.</p>
 
@@ -1071,56 +1120,10 @@
             </div>
         </section>
 
-        <!-- === PROCESS AT A GLANCE === -->
-        <section id="process" class="cs-band cs-band--lime">
-            <div class="cs-wrap">
-                <h2 class="scramble-heading fade-up observe">The Process at a Glance</h2>
-                <ol class="cs-steps fade-up observe">
-                    <li><strong>Pitch</strong>Three ideas, sketched and voted on by the class.</li>
-                    <li><strong>First draft</strong>3D drawn by hand. It didn&rsquo;t hold together.</li>
-                    <li><strong>Rebuild</strong>Flat letters in Illustrator, extruded with one set of 3D settings.</li>
-                    <li><strong>Trace</strong>Each 3D letter redrawn in Glyphs.</li>
-                    <li><strong>Master</strong>Weight and oblique masters, then export.</li>
-                </ol>
-            </div>
-        </section>
-
-        <!-- === IDEATION === -->
-        <section id="ideation" class="cs-band cs-band--pink">
-            <div class="cs-wrap">
-                <h2 class="scramble-heading fade-up observe">Ideation</h2>
-                <p class="fade-up observe">First, each of us had to pitch a typeface to the class. We drew three sketches of our ideas, and the class voted on which one we would build. My three were refined in Illustrator to test how the letters would work:</p>
-
-                <div class="cs-grid cs-grid--3">
-                    <figure class="fade-up observe stagger-1">
-                        <div class="cs-media tilt-card" data-label="Circuitry typeface idea">
-                            <img src="assets/Circuitry.png" alt="Circuitry: letters drawn like a circuit board, with wire-like strokes ending in solder points" loading="lazy" decoding="async">
-                            <span class="cs-scan" aria-hidden="true"></span>
-                        </div>
-                        <figcaption class="cs-caption"><strong>Circuitry:</strong> a cyberpunk, circuit-board display face. The variable axis would have made the wires longer.</figcaption>
-                    </figure>
-                    <figure class="fade-up observe stagger-2">
-                        <div class="cs-media tilt-card" data-label="Kokomo typeface idea">
-                            <img src="assets/kokomo.png" alt="Kokomo: big, chunky letters filled with a Hawaiian shirt flower pattern" loading="lazy" decoding="async">
-                            <span class="cs-scan" aria-hidden="true"></span>
-                        </div>
-                        <figcaption class="cs-caption"><strong>Kokomo:</strong> a Hawaiian display face, with a Hawaiian shirt pattern on big, chunky letters. The axes would have made the petals longer and the letters taller.</figcaption>
-                    </figure>
-                    <figure class="fade-up observe stagger-3">
-                        <div class="cs-media tilt-card" data-label="Art Beaut typeface sketch">
-                            <img src="assets/ArtBeautSketch.png" alt="Art Beaut: geometric art deco letters with an inline and a sense of depth" loading="lazy" decoding="async">
-                            <span class="cs-scan" aria-hidden="true"></span>
-                        </div>
-                        <figcaption class="cs-caption"><strong>Art Beaut:</strong> art deco, with depth and an inline in every letter. Being geometric, its variables were simple to plan.</figcaption>
-                    </figure>
-                </div>
-
-                <p class="fade-up observe">Any of these would have been fun to make, and after this project, that&rsquo;s a serious consideration! But the class voted, Art Beaut won, and that was a happy result. It probably won because it was geometric, which made it easier to understand and appreciate than the more complicated options.</p>
-            </div>
-        </section>
-
+       
         <!-- === THE FIRST DRAFT === -->
-        <section id="first-draft" class="cs-band cs-band--purple">
+        <!-- Pink, so it doesn't sit purple-on-purple straight after The Concept -->
+        <section id="first-draft" class="cs-band cs-band--pink">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">The First Draft</h2>
                 <p class="fade-up observe">The first attempt didn&rsquo;t work. It tried to build the 3D effect straight into the letters in Glyphs, drawing each one&rsquo;s depth by hand as a solid black side. A five-hour tutorial came first, but this was my first time actually using the software, with no plan for the typeface.</p>
@@ -1198,7 +1201,7 @@
         <section id="glyphs" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">Development in Glyphs</h2>
-                <p class="fade-up observe">Before the second attempt, it was back to basics: the five-hour tutorial again, plus other videos on YouTube, until the software properly made sense. It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first-time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
+                <p class="fade-up observe">Before the second attempt, it was back to basics. Watching the five-hour tutorial, again,. As well as other videos on YouTube, until the software properly made sense. It was worth it, for this project and for my skills overall. Glyphs can be daunting for a first time user like me, but as long as you keep your nodes clean, and your horizontal and vertical nodes straight where possible, there&rsquo;s generally no issue.</p>
                 <p class="fade-up observe">Each 3D letter from Illustrator went into Glyphs to be traced over, matching the design as closely as possible.</p>
 
             
@@ -1733,6 +1736,8 @@
             });
         }
     </script>
+    <!-- Sticky Contents sidebar on the left (reads the Contents list in the Summary) -->
+    <script src="case-study-nav.js?v=1"></script>
     <!-- Keeps at least three words on the last line of each paragraph -->
     <script src="no-widows.js?v=1"></script>
 </body>

@@ -680,6 +680,17 @@
 
         .cs-timing td:last-child { font-weight: 700; width: 45%; }
 
+        /* --- GRUB ON MOBILE --- */
+        /* The three mobile stills sit side by side. Each one is trimmed to the phone,
+           cutting only the plain red background at the sides, never the screen itself */
+        .cs-phones { margin-top: clamp(20px, 3vw, 40px); }
+        .cs-phones figure { margin: 0; }
+        .cs-media--phone img {
+            aspect-ratio: 3 / 4;
+            object-fit: cover;
+            object-position: center;
+        }
+
         .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     </style>
 </head>
@@ -748,8 +759,9 @@
                             <li class="fade-right observe stagger-3"><a href="#development"><span class="cs-num">03</span>Development</a></li>
                             <li class="fade-right observe stagger-4"><a href="#timing"><span class="cs-num">04</span>Timing and Easing</a></li>
                             <li class="fade-right observe stagger-4"><a href="#prototype"><span class="cs-num">05</span>Prototype</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">06</span>AI Transparency</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">07</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#mobile"><span class="cs-num">06</span>Grub Goes Mobile</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">07</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">08</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -1009,11 +1021,53 @@
             </div>
         </section>
 
+        <!-- === GRUB GOES MOBILE (added later, in Brand Design) === -->
+        <section id="mobile" class="cs-band cs-band--pink">
+            <div class="cs-wrap">
+                <h2 class="scramble-heading fade-up observe">Grub Goes Mobile</h2>
+                <p class="fade-up observe">Grub always felt like it was missing something to make it legit. So when a brief in a different class, Brand Design, asked for a desktop screen and three mobile screens with motion, Grub was the obvious pick.</p>
+                <p class="fade-up observe">Taking it to mobile pushed the brand further: from a single checkout page to an app you could picture on your own phone, with a loading screen, a home screen full of restaurants, and a restaurant page to order from.</p>
+                <figure class="cs-fig fade-up observe">
+                    <div class="cs-media" data-label="The Grub mobile motion piece">
+                        <video src="assets/jaredR327_digital_experience_A.mp4#t=0.1" width="1920" height="1080" muted loop playsinline preload="metadata" controls aria-label="The Grub app on a phone: the loading screen, the home screen of restaurants, a close-up scroll, Boojum's restaurant page, then the Grub logo"></video>
+                        <span class="cs-scan" aria-hidden="true"></span>
+                    </div>
+                    <figcaption class="cs-caption">The motion piece: Grub loads, opens on the home screen, then heads into Boojum&rsquo;s page before ending on the logo.</figcaption>
+                </figure>
+                <!-- More Grub mobile videos go here -->
+
+                <h3 class="fade-up observe">The three screens</h3>
+                <div class="cs-grid cs-grid--3 cs-phones">
+                    <figure class="fade-up observe stagger-1">
+                        <div class="cs-media cs-media--phone" data-label="The Grub loading screen">
+                            <img src="assets/loadingstatemobilegrub.png" width="2766" height="1908" alt="The Grub loading screen on a phone: the burger icon and GRUB logo in cream on red, three dots and the word Loading, with checked borders at the top and bottom" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Loading: the checked borders and the logo, so the brand is there from the first second.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-2">
+                        <div class="cs-media cs-media--phone" data-label="The Grub home screen">
+                            <img src="assets/menuscreengrub.png" width="2766" height="1908" alt="The Grub home screen on a phone: food categories with red icons, Pick Up, Offers and Delivery Fee filters, Your Favourites with Boojum and Subway, Open 24/7 with McDonald&rsquo;s and Tesco, and a red navigation bar with a search button" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Home: categories, quick filters and your favourite restaurants, with search one tap away.</figcaption>
+                    </figure>
+                    <figure class="fade-up observe stagger-3">
+                        <div class="cs-media cs-media--phone" data-label="Boojum&rsquo;s restaurant page on Grub">
+                            <img src="assets/boojumscreen.png" width="2766" height="1908" alt="Boojum&rsquo;s restaurant page on Grub: a burrito photo across the top, the rating, delivery fee and distance, a Delivery and Pick-up toggle, the scheduled time, and an Order again row of dishes" loading="lazy" decoding="async">
+                            <span class="cs-scan" aria-hidden="true"></span>
+                        </div>
+                        <figcaption class="cs-caption">Restaurant: Boojum&rsquo;s page, where the delivery and pickup toggle from the microinteractions makes it into the app.</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
         <!-- === AI TRANSPARENCY === -->
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
-                <p class="fade-up observe"><strong>No AI was used to make Grub.</strong> The research, the Grub brand, the Figma screens, all four microinteractions and the essay are my own work.</p>
+                <p class="fade-up observe"><strong>No AI was used to make Grub.</strong> The research, the Grub brand, the Figma screens, all four microinteractions, the essay, and the mobile screens and motion piece are my own work.</p>
                 <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar.</p>
             </div>
         </section>
@@ -1245,6 +1299,8 @@
             });
         }
     </script>
+    <!-- Sticky Contents sidebar on the left (reads the Contents list in the Summary) -->
+    <script src="case-study-nav.js?v=2"></script>
     <!-- Keeps at least three words on the last line of each paragraph -->
     <script src="no-widows.js?v=1"></script>
 </body>
