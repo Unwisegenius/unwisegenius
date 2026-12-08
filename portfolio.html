@@ -4,10 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Jared Russell | UnwiseGenius</title>
-    <meta name="description" content="Twelve case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on exchange at Colorado Mesa University: UI/UX, branding, motion and graphic design.">
+    <meta name="description" content="Ten case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on exchange at Colorado Mesa University: UI/UX, branding, motion and graphic design.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
-    <link rel="icon" type="image/png" href="assets/faviconbrain.png">
-    <link rel="apple-touch-icon" href="assets/faviconbrain.png">
+    <link rel="icon" type="image/png" href="assets/pinkbrainfavicon.png?v=2">
+    <link rel="apple-touch-icon" href="assets/pinkbrainfavicon.png?v=2">
 
     <meta name="theme-color" content="#4D04FF">
 
@@ -349,7 +349,7 @@
 
         .pf-thumb.is-missing .pf-thumb-label { display: block; }
 
-        .pf-item h3 {
+        .pf-item h2 {
             font-family: "stolzl", sans-serif;
             font-weight: 700;
             font-size: clamp(1.05rem, 1.9vw, 1.95rem);
@@ -457,7 +457,7 @@
         @media (max-width: 640px) {
             .pf-item { grid-template-columns: 1fr; row-gap: 14px; }
             .pf-tab { font-size: 1rem; }
-            .pf-item h3 { font-size: 1.3rem; }
+            .pf-item h2 { font-size: 1.3rem; }
             .pf-item p  { font-size: 1rem; }
             .pf-pill    { font-size: 1rem; }
         }
@@ -566,12 +566,6 @@
                 desc: "A spray-painting project at Colorado Mesa University (CMU), in which we had to steal an artist’s alphabet and replicate their style in a word of our choosing: in my case, <strong>LUCKY</strong>.",
                 caseStudy: "bite.html"
             },
-            shining: {
-                title: "Title Sequence Refresh for The Shining",
-                img: "assets/TheShiningPreview.mp4", tile: "#2F6FB2", ink: "#ffffff",
-                desc: "A Colorado Mesa University project: refresh the title sequence of a movie or show so it appeals to a younger audience. The film chosen was The Shining.",
-                caseStudy: "theshining.html"
-            },
             mousepad: {
                 title: "Mousepad Competition for CMU",
                 img: "assets/johnmousemockup.png", tile: "#0AA7D6", ink: "#ffffff",
@@ -607,24 +601,18 @@
                 img: "assets/ava-app.jpg", tile: "#111111", ink: "#ffffff",
                 desc: "A smartwatch assistant designed within the constraint of a small screen. Focused on Prototyping, Products &amp; Motion.",
                 caseStudy: "AVA.html"
-            },
-            pioneers: {
-                title: "The Pioneers of Web Design",
-                img: "assets/macicon.png", tile: "#0000E6", ink: "#ffffff",
-                desc: "A group talk on the people who helped build the World Wide Web and its design system. Focused on Research, Presentation &amp; Design Systems.",
-                caseStudy: "pioneersofwebdesign.html"
             }
         };
 
         // "All" view: every project, in this order (newest first)
-        const ALL = ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "orion", "grub", "scran", "ava", "xp", "pioneers"];
+        const ALL = ["nested", "artbeaut", "sugar", "bite", "mousepad", "orion", "grub", "scran", "ava", "xp"];
 
         // Filtered views: which projects show, and in what order.
         // Every project above is a full case study, so every card gets the pink "Case Study" label.
         const FILTERS = {
             "all":            ALL,
             "digital-design": ["orion", "grub", "scran", "ava", "xp"],
-            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "shining", "mousepad", "pioneers"]
+            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "mousepad"]
         };
 
         /* ==================================================================
@@ -735,8 +723,8 @@
                 : `<div class="pf-thumb${fitClass}" style="--tile:${p.tile}; --ink:${p.ink}">${thumbInner}</div>`;
 
             const heading = url
-                ? `<h3><a class="pf-title-link" href="${url}">${p.title}</a></h3>`
-                : `<h3>${p.title}</h3>`;
+                ? `<h2><a class="pf-title-link" href="${url}">${p.title}</a></h2>`
+                : `<h2>${p.title}</h2>`;
 
             // Pink "Case Study" button on every project with a case study page.
             // It links to the case study too. Like the thumbnail, keyboard and screen-reader users
@@ -819,7 +807,7 @@
             list.addEventListener("mouseover", (e) => {
                 const item = e.target.closest(".pf-item");
                 if (item && !item.contains(e.relatedTarget)) {
-                    scrambleElement(item.querySelector("h3 a") || item.querySelector("h3"));
+                    scrambleElement(item.querySelector("h2 a") || item.querySelector("h2"));
                 }
             });
 

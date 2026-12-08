@@ -6,8 +6,8 @@
     <title>Mousepad Competition: John Mouse | Case Study | Jared Russell</title>
     <meta name="description" content="Case study: designing John Mouse, the winning mousepad for the Colorado Mesa University art building, from sketches to printed pads. By Jared Russell.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
-    <link rel="icon" type="image/png" href="assets/faviconbrain.png">
-    <link rel="apple-touch-icon" href="assets/faviconbrain.png">
+    <link rel="icon" type="image/png" href="assets/pinkbrainfavicon.png?v=2">
+    <link rel="apple-touch-icon" href="assets/pinkbrainfavicon.png?v=2">
 
     <meta name="theme-color" content="#4D04FF">
 
@@ -705,6 +705,64 @@
         @media (max-width: 900px) { .cs-steps { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 480px) { .cs-steps { grid-template-columns: 1fr; } }
 
+        /* --- MOTION: the screen recording sits in a little browser window --- */
+        .cs-browser {
+            width: min(100%, 980px);
+            margin: clamp(24px, 3vw, 40px) auto 0;
+            border-radius: clamp(10px, 1.2vw, 16px);
+            overflow: hidden;
+            background-color: #1b1b1f;
+            box-shadow: 0 30px 70px rgba(17, 17, 17, 0.28), 0 0 0 1px rgba(17, 17, 17, 0.08);
+        }
+
+        .cs-browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 10px 14px;
+            background-color: #2a2a30;
+        }
+
+        .cs-browser-dots { display: flex; gap: 7px; flex-shrink: 0; }
+        .cs-browser-dots span { width: 11px; height: 11px; border-radius: 50%; background-color: #5a5a63; }
+        .cs-browser-dots span:nth-child(1) { background-color: #ff5f57; }
+        .cs-browser-dots span:nth-child(2) { background-color: #febc2e; }
+        .cs-browser-dots span:nth-child(3) { background-color: #28c840; }
+
+        .cs-browser-url {
+            flex: 1;
+            min-width: 0;
+            max-width: 420px;
+            margin: 0 auto;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background-color: #1b1b1f;
+            color: rgba(255, 255, 255, 0.75);
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.85rem;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .cs-browser video {
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1920 / 1150;
+            display: block;
+            background-color: #f5f5f7;
+        }
+
+        .cs-browser-fig { margin: 0; }
+        .cs-browser-fig .cs-caption { max-width: 980px; margin: 0.9rem auto 0; text-align: center; }
+
+        @media (max-width: 640px) {
+            .cs-browser-bar { padding: 8px 10px; gap: 10px; }
+            .cs-browser-dots span { width: 9px; height: 9px; }
+            .cs-browser-url { font-size: 0.75rem; }
+        }
+
         @media (max-width: 640px) {
             .cs-proto-frame--site  { aspect-ratio: 4 / 3; }
             .cs-proto-frame--essay { height: 75vh; }
@@ -774,8 +832,9 @@
                             <li class="fade-right observe stagger-3"><a href="#development"><span class="cs-num">04</span>Development</a></li>
                             <li class="fade-right observe stagger-4"><a href="#winner"><span class="cs-num">05</span>The Winner</a></li>
                             <li class="fade-right observe stagger-4"><a href="#more"><span class="cs-num">06</span>John Mouse Deserves More</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">07</span>AI Transparency</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">08</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#motion"><span class="cs-num">07</span>Motion</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">08</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">09</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -816,7 +875,7 @@
                                 <span class="cs-spec-icon" aria-hidden="true">
                                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
                                 </span>
-                                <p>Role: <strong>solo entry</strong>. AI use: <a href="#ai" class="cs-inline-link">mockups and writing checks</a>.</p>
+                                <p>Role: <strong>solo entry</strong>. AI use: <a href="#ai" class="cs-inline-link">mockups, motion and writing checks</a>.</p>
                             </li>
                         </ul>
                     </div>
@@ -972,12 +1031,32 @@
             </div>
         </section>
 
+        <!-- === MOTION: John Mouse as a working cursor === -->
+        <section id="motion" class="cs-band cs-band--white">
+            <div class="cs-wrap">
+                <h2 class="scramble-heading fade-up observe">Motion</h2>
+                <p class="fade-up observe">A cursor only really comes alive when it moves. So here is John Mouse doing his job on my own contact page: scrolling down, clicking into the message box and hovering while I type a very important request.</p>
+                <figure class="cs-browser-fig fade-up observe">
+                    <div class="cs-browser">
+                        <div class="cs-browser-bar" aria-hidden="true">
+                            <div class="cs-browser-dots"><span></span><span></span><span></span></div>
+                            <div class="cs-browser-url">unwisegenius.com/contact</div>
+                        </div>
+                        <div class="cs-media" data-label="John Mouse moving as a cursor on the contact page">
+                            <video src="assets/johnmouse-cursor.mp4#t=0.1" width="1920" height="1150" muted loop playsinline preload="metadata" controls aria-label="Screen recording of the UnwiseGenius contact page with John Mouse as the cursor: he scrolls down to the form, clicks into the message box and hovers while &ldquo;Please Hire Me!&rdquo; is typed"></video>
+                        </div>
+                    </div>
+                    <figcaption class="cs-caption">John Mouse on the job: scrolling, clicking and hovering over the message box while &ldquo;Please Hire Me!&rdquo; gets typed.</figcaption>
+                </figure>
+            </div>
+        </section>
+
         <!-- === AI TRANSPARENCY === -->
         <section id="ai" class="cs-band cs-band--purple">
             <div class="cs-wrap">
                 <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
                 <p class="fade-up observe"><strong>No AI was used to make the designs.</strong> The sketches, the three designs in InDesign and Photoshop, and the final polish on John Mouse are all my own work.</p>
-                <p class="fade-up observe"><strong>Where AI was used:</strong> the mockups. Claude placed my John Mouse artwork into two screenshots in place of the cursor, sized him up slightly and added a cursor&rsquo;s soft drop shadow. For the T-shirt, Claude turned the artwork into simulated embroidery with code and stitched it onto the pocket in an existing photo. For Karl Marx&rsquo;s collar, Claude removed the bell from the photo, rendered a steel charm from the artwork in its place, and upscaled the photo so the detail shows.</p>
+                <p class="fade-up observe"><strong>Where AI was used:</strong> the mockups. Claude placed my John Mouse artwork into two screenshots in place of the cursor, sized him up slightly and added a cursor&rsquo;s soft drop shadow. For the T-shirt, Claude turned the artwork into simulated embroidery with code and stitched it onto the pocket in an existing photo. For Karl Marx&rsquo;s collar, Claude removed the bell from the photo, rendered a steel charm from the artwork in its place, and upscaled the photo so the detail shows. For the Motion video, Claude tracked my cursor through my own screen recording and replaced it with John Mouse, frame by frame.</p>
                 <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar.</p>
             </div>
         </section>
