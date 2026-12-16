@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portfolio | Jared Russell | UnwiseGenius</title>
-    <meta name="description" content="Ten case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on exchange at Colorado Mesa University: UI/UX, branding, motion and graphic design.">
+    <meta name="description" content="Seven case studies by Jared Russell (UnwiseGenius), a Digital Design student at Ulster University, currently on exchange at Colorado Mesa University: UI/UX, branding, motion and graphic design.">
     <!-- Favicon: the brain with no background (assets/faviconbrain.png) -->
     <link rel="icon" type="image/png" href="assets/pinkbrainfavicon.png?v=2">
     <link rel="apple-touch-icon" href="assets/pinkbrainfavicon.png?v=2">
@@ -542,12 +542,6 @@
                   (leave it out to fill the card edge to edge, like the others)
            ================================================================== */
         const PROJECTS = {
-            nested: {
-                title: "Nested – #GRRMONDAYS",
-                img: "assets/nested-logo.png", tile: "#FFC9C4", ink: "#111111", fit: "contain",
-                desc: "A typography project that turns one phrase, #GRRMONDAYS, into three pieces of nested type: a motion graphic, a 3D printed balloon and a poster. Focused on Typography, Motion &amp; 3D Printing.",
-                caseStudy: "Nested.html"   // capital N: must match the filename exactly (GitHub Pages is case-sensitive)
-            },
             artbeaut: {
                 title: "Art Beaut – A Variable Display Typeface",
                 img: "assets/Art%20Beaut%20Portfolio%20Card.png", tile: "#2B4C9B", ink: "#ffffff",
@@ -560,23 +554,11 @@
                 desc: "A catalogue built to sell a product: more than 30 kinds of sweets, photographed and then presented in Saul Bass&rsquo;s design style.",
                 caseStudy: "anatomyofsugar.html"
             },
-            bite: {
-                title: "Bite – Spray Painting Project",
-                img: "assets/blackoutline.mp4", tile: "#6F93C4", ink: "#111111",
-                desc: "A spray-painting project at Colorado Mesa University (CMU), in which we had to steal an artist’s alphabet and replicate their style in a word of our choosing: in my case, <strong>LUCKY</strong>.",
-                caseStudy: "bite.html"
-            },
             mousepad: {
                 title: "Mousepad Competition for CMU",
                 img: "assets/johnmousemockup.png", tile: "#0AA7D6", ink: "#ffffff",
                 desc: "A design competition held in the first few weeks of my study abroad programme at Colorado Mesa University (CMU). Students voted, my design won, and it is now printed on desks across the building.",
                 caseStudy: "mousepad.html"
-            },
-            orion: {
-                title: "Orion – A VR System Without the Headset",
-                img: "assets/OrionCard.png", tile: "#FFFFFF", ink: "#0A84FF",
-                desc: "A conceptual 3D projector for the smart home that you can interact with and do everyday tasks with, no headset needed. Focused on Research, Prototyping, Motion, Products &amp; Design Systems.",
-                caseStudy: "orion.html"
             },
             grub: {
                 title: "Grub – How Microinteractions Support the User Journey",
@@ -605,14 +587,14 @@
         };
 
         // "All" view: every project, in this order (newest first)
-        const ALL = ["nested", "artbeaut", "sugar", "bite", "mousepad", "orion", "grub", "scran", "ava", "xp"];
+        const ALL = ["artbeaut", "sugar", "mousepad", "grub", "scran", "ava", "xp"];
 
         // Filtered views: which projects show, and in what order.
         // Every project above is a full case study, so every card gets the pink "Case Study" label.
         const FILTERS = {
             "all":            ALL,
-            "digital-design": ["orion", "grub", "scran", "ava", "xp"],
-            "graphic-design": ["nested", "artbeaut", "sugar", "bite", "mousepad"]
+            "digital-design": ["grub", "scran", "ava", "xp"],
+            "graphic-design": ["artbeaut", "sugar", "mousepad"]
         };
 
         /* ==================================================================
@@ -834,7 +816,7 @@
             }
         }
 
-        // Show how many projects are in each filter, e.g. "Digital Design 5"
+        // Show how many projects are in each filter, e.g. "Digital Design 4"
         tabs.forEach(btn => {
             const n = FILTERS[btn.dataset.filter].length;
             const label = btn.querySelector(".pf-tab-label").textContent;
