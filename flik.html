@@ -404,6 +404,7 @@
         }
 
         .cs-grid--2 { grid-template-columns: repeat(2, 1fr); }
+        .cs-grid--2 > figure:only-child { grid-column: 1 / -1; width: min(100%, 640px); margin: 0 auto; }
 
         /* A figure that sits under a paragraph at full width */
         .cs-fig {
@@ -1022,7 +1023,8 @@
                             <li class="fade-right observe stagger-3"><a href="#design"><span class="cs-num">03</span>The Design</a></li>
                             <li class="fade-right observe stagger-4"><a href="#website"><span class="cs-num">04</span>The Website</a></li>
                             <li class="fade-right observe stagger-4"><a href="#merch"><span class="cs-num">05</span>Merch &amp; Posters</a></li>
-                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">06</span>Reflection</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#ai"><span class="cs-num">06</span>AI Transparency</a></li>
+                            <li class="fade-right observe stagger-4"><a href="#reflection"><span class="cs-num">07</span>Reflection</a></li>
                         </ul>
                     </div>
 
@@ -1054,6 +1056,12 @@
                                 </span>
                                 <p>Branding, a <strong>website</strong>, merch and posters.</p>
                             </li>
+                            <li class="cs-spec fade-left observe stagger-4">
+                                <span class="cs-spec-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4L12 3z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15z"/></svg>
+                                </span>
+                                <p>AI use: <a href="#ai" class="cs-inline-link">writing checks only</a>.</p>
+                            </li>
                         </ul>
                     </div>
                 </div>
@@ -1078,12 +1086,13 @@
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe">
                         <div class="cs-media tilt-card" data-label="The Flik website on a phone lying on red curtains">
-                            <img src="assets/Flik phone.jpg" alt="The Flik website on a phone lying on red curtains" loading="lazy" decoding="async">
+                            <img src="assets/Flik phone.jpg?v=2" alt="The Flik website on a phone lying on red curtains" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption">The site on mobile, set against red curtains.</figcaption>
                     </figure>
-                    <figure class="fade-up observe">
+                    <!-- data-optional: hidden completely until Flik.jpg is uploaded -->
+                    <figure class="fade-up observe" data-optional>
                         <div class="cs-media tilt-card" data-label="Someone browsing the Flik website on a laptop, with a Flik cup and nachos">
                             <img src="assets/Flik.jpg" alt="Someone browsing the Flik website on a laptop, with a Flik cup and nachos" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
@@ -1145,15 +1154,15 @@
                 <p class="fade-up observe">Merch and posters extend the identity beyond screens. My favourite is the movie-quote poster.</p>
                 <div class="cs-grid cs-grid--2">
                     <figure class="fade-up observe">
-                        <div class="cs-media tilt-card" data-label="Two Flik movie-quote posters">
-                            <img src="assets/Poster.jpg" alt="Two Flik movie-quote posters" loading="lazy" decoding="async">
+                        <div class="cs-media tilt-card" data-label="A Flik movie-quote poster that reads Keep the change">
+                            <img src="assets/poster.jpg" alt="A Flik movie-quote poster that reads Keep the change" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
-                        <figcaption class="cs-caption">The movie-quote posters, my favourite part of the project.</figcaption>
+                        <figcaption class="cs-caption">The movie-quote poster, my favourite part of the project.</figcaption>
                     </figure>
                     <figure class="fade-up observe">
-                        <div class="cs-media tilt-card" data-label="A Flik branded bucket hat">
-                            <img src="assets/Hat FLIK.jpg" alt="A Flik branded bucket hat" loading="lazy" decoding="async">
+                        <div class="cs-media tilt-card" data-label="A Flik branded cap">
+                            <img src="assets/Hat FLIK.jpg?v=2" alt="A Flik branded cap" loading="lazy" decoding="async">
                             <span class="cs-scan" aria-hidden="true"></span>
                         </div>
                         <figcaption class="cs-caption">Flik merch.</figcaption>
@@ -1161,11 +1170,20 @@
                 </div>
                 <figure class="cs-fig fade-up observe">
                     <div class="cs-media tilt-card" data-label="The Flik website on a laptop in a desert landscape">
-                        <img src="assets/Flik Badlands.jpg" alt="The Flik website on a laptop in a desert landscape" loading="lazy" decoding="async">
+                        <img src="assets/Flik Badlands.jpg?v=2" alt="The Flik website on a laptop in a desert landscape" loading="lazy" decoding="async">
                         <span class="cs-scan" aria-hidden="true"></span>
                     </div>
                     <figcaption class="cs-caption">Flik out in the Badlands.</figcaption>
                 </figure>
+            </div>
+        </section>
+
+        <!-- === AI TRANSPARENCY === -->
+        <section id="ai" class="cs-band cs-band--lime">
+            <div class="cs-wrap">
+                <h2 class="scramble-heading fade-up observe">AI Transparency</h2>
+                <p class="fade-up observe"><strong>No AI was used to make Flik.</strong> The branding, website, merch and posters were all my own work.</p>
+                <p class="fade-up observe"><strong>The writing:</strong> this write-up is in my own words. AI was used to check the spelling and grammar.</p>
             </div>
         </section>
 
