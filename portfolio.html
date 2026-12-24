@@ -408,6 +408,134 @@
         @media (prefers-reduced-motion: reduce) { .pf-pill { transition: none; } .pf-pill:hover { transform: none; } }
 
 
+        /* --- MISC PROJECTS FOLDER (closed at first; press it to open) ---
+           Older and smaller projects live here, so the main list stays focused. */
+        .pf-folder { margin-top: clamp(20px, 3vw, 48px); scroll-margin-top: 90px; }
+        .pf-folder h2 { margin: 0; font-size: inherit; line-height: inherit; }
+
+        .pf-folder-btn {
+            position: relative;
+            display: block;
+            width: 100%;
+            padding: clamp(52px, 6vw, 78px) 0 0;      /* room for the tab and the sheets of paper */
+            border: 0;
+            background: none;
+            font: inherit;
+            color: #111111;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        /* The back of the folder, with its tab */
+        .pf-folder-tab {
+            position: absolute;
+            left: 0;
+            top: clamp(14px, 1.8vw, 24px);
+            width: 38%;
+            height: 60%;
+            border-radius: 14px 14px 0 0;
+            background-color: #a8d400;
+        }
+
+        /* Sheets of paper that lift when you hover, and rise when the folder is open */
+        .pf-sheet {
+            position: absolute;
+            top: clamp(26px, 3vw, 40px);
+            height: 60%;
+            border-radius: 8px 8px 0 0;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .pf-sheet--1 { left: 5%;  width: 42%; background-color: #ffffff; transform: rotate(-1.5deg); }
+        .pf-sheet--2 { left: 34%; width: 38%; background-color: var(--pf-pink); transform: translateY(6px) rotate(1.2deg); }
+        .pf-sheet--3 { left: 60%; width: 35%; background-color: #111111; transform: translateY(2px) rotate(-0.8deg); }
+
+        /* The front of the folder */
+        .pf-folder-front {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            padding: clamp(20px, 2.6vw, 34px) clamp(18px, 2.6vw, 34px);
+            border-radius: 0 14px 14px 14px;
+            background-color: var(--pf-lime);
+            box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.18);
+        }
+
+        .pf-folder-name {
+            display: block;
+            font-family: "stolzl", sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.3rem, 2.3vw, 2.3rem);
+            line-height: 1.15;
+        }
+
+        .pf-folder-note {
+            display: block;
+            margin-top: 0.35em;
+            font-family: "stolzl", sans-serif;
+            font-weight: 400;
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+            line-height: 1.35;
+        }
+
+        .pf-folder-state {
+            flex-shrink: 0;
+            padding: 0.6em 1.3em;
+            border-radius: 14px;
+            background-color: #111111;
+            color: var(--pf-lime);
+            font-family: "stolzl", sans-serif;
+            font-weight: 700;
+            font-size: clamp(0.95rem, 1.2vw, 1.15rem);
+        }
+
+        .pf-folder-btn[aria-expanded="true"] .pf-sheet--1 { transform: translateY(-10px) rotate(-1.5deg); }
+        .pf-folder-btn[aria-expanded="true"] .pf-sheet--2 { transform: translateY(-4px) rotate(1.2deg); }
+        .pf-folder-btn[aria-expanded="true"] .pf-sheet--3 { transform: translateY(-8px) rotate(-0.8deg); }
+
+        @media (hover: hover) {
+            .pf-folder-btn:hover .pf-sheet--1 { transform: translateY(-12px) rotate(-2.5deg); }
+            .pf-folder-btn:hover .pf-sheet--2 { transform: translateY(-6px) rotate(2deg); }
+            .pf-folder-btn:hover .pf-sheet--3 { transform: translateY(-10px) rotate(-1.5deg); }
+        }
+
+        .pf-folder-btn:focus-visible {
+            outline: 3px solid #ffffff;
+            outline-offset: 6px;
+            border-radius: 14px;
+        }
+
+        /* What's inside: smaller cards, two across */
+        .pf-misc {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: clamp(26px, 3vw, 44px) clamp(18px, 2.4vw, 32px);
+            padding-top: clamp(24px, 3vw, 40px);
+        }
+        .pf-misc[hidden] { display: none; }
+
+        .pf-misc-card h3 {
+            margin: 14px 0 6px;
+            font-family: "stolzl", sans-serif;
+            font-weight: 700;
+            font-size: clamp(1.1rem, 1.5vw, 1.5rem);
+            line-height: 1.2;
+        }
+
+        .pf-misc-card p {
+            font-family: "stolzl", sans-serif;
+            font-size: clamp(0.95rem, 1.1vw, 1.1rem);
+            line-height: 1.35;
+        }
+
+        @media (max-width: 640px) {
+            .pf-misc { grid-template-columns: 1fr; }
+            .pf-folder-front { gap: 12px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) { .pf-sheet { transition: none; } }
+
         /* Footer: logo left, page links dead centre, socials right.
            Three columns (1fr auto 1fr) keep the middle group centred on the page
            whatever the widths of the logo and the socials.
@@ -598,6 +726,45 @@
         };
 
         /* ==================================================================
+           MISC PROJECTS — the folder at the bottom of the list.
+           To add one: copy a block, change the details, then add its name to MISC_FILTERS below.
+           (Same img / tile / ink / fit options as the projects above.)
+           ================================================================== */
+        const MISC = {
+            roasters: {
+                title: "Roasters – A Belfast Coffee Brand",
+                img: "assets/r5.jpg", tile: "#F3E9DE", ink: "#111111",
+                desc: "A brand identity for a fictional coffee company, across cups, packaging, menus, signage and merch.",
+                caseStudy: "roasters.html"
+            },
+            flik: {
+                title: "Flik Multiplex – A Cinema Brand",
+                img: "assets/flikbanner.png", tile: "#A80B26", ink: "#ffffff", fit: "contain",
+                desc: "A conceptual cinema inspired by Twin Peaks, with a website, merch and posters.",
+                caseStudy: "flik.html"
+            },
+            shining: {
+                title: "The Shining – Title Sequence Refresh",
+                img: "assets/collageoftheshining.png", tile: "#111111", ink: "#ffffff",
+                desc: "Three minutes cut down to a thirty-second title sequence for a younger audience.",
+                caseStudy: "theshining.html"
+            },
+            pioneers: {
+                title: "The Pioneers of Web Design",
+                img: "assets/pioneers-mac-slide.png", tile: "#8A8AC4", ink: "#111111",
+                desc: "A five-minute group talk by a team of four, styled like a classic Mac desktop.",
+                caseStudy: "pioneersofwebdesign.html"
+            }
+        };
+
+        // Which misc projects are in the folder for each filter, and in what order
+        const MISC_FILTERS = {
+            "all":            ["roasters", "flik", "shining", "pioneers"],
+            "digital-design": ["flik", "pioneers"],
+            "graphic-design": ["roasters", "shining"]
+        };
+
+        /* ==================================================================
            SETUP
            ================================================================== */
         const main   = document.getElementById("pf-main");
@@ -609,6 +776,7 @@
         const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         const canHover     = window.matchMedia("(hover: hover)").matches;
         let current = "all";
+        let miscOpen = location.hash === "#misc";   // portfolio.html#misc opens the folder straight away
 
         const VIDEO_RE = /\.(mp4|mov|webm|m4v)(\?.*)?$/i;
 
@@ -726,6 +894,67 @@
                 </article>`;
         }
 
+        // A smaller card for the Misc Projects folder
+        function miscHTML(p) {
+            const fitClass = p.fit === "contain" ? " pf-thumb--contain" : "";
+            return `
+                <article class="pf-misc-card">
+                    <a class="pf-thumb${fitClass}" href="${p.caseStudy}" tabindex="-1" aria-hidden="true" style="--tile:${p.tile}; --ink:${p.ink}">
+                        ${mediaHTML(p)}
+                        <span class="pf-thumb-label">${p.title}</span>
+                        <span class="pf-scan" aria-hidden="true"></span>
+                    </a>
+                    <h3><a class="pf-title-link" href="${p.caseStudy}">${p.title}</a></h3>
+                    <p>${p.desc}</p>
+                </article>`;
+        }
+
+        function folderHTML(filter) {
+            const ids = MISC_FILTERS[filter];
+            if (!ids.length) return "";
+            return `
+                    <section class="pf-folder" id="misc">
+                        <h2><button type="button" class="pf-folder-btn" aria-expanded="${miscOpen}" aria-controls="pf-misc">
+                            <span class="pf-folder-tab" aria-hidden="true"></span>
+                            <span class="pf-sheet pf-sheet--1" aria-hidden="true"></span>
+                            <span class="pf-sheet pf-sheet--2" aria-hidden="true"></span>
+                            <span class="pf-sheet pf-sheet--3" aria-hidden="true"></span>
+                            <span class="pf-folder-front">
+                                <span>
+                                    <span class="pf-folder-name">Misc Projects</span>
+                                    <span class="pf-folder-note">${ids.length} more projects, from mini briefs to group work</span>
+                                </span>
+                                <span class="pf-folder-state" aria-hidden="true">${miscOpen ? "Close" : "Open"}</span>
+                            </span>
+                        </button></h2>
+                        <div class="pf-misc" id="pf-misc"${miscOpen ? "" : " hidden"}>
+                            ${ids.map(id => miscHTML(MISC[id])).join("")}
+                        </div>
+                    </section>`;
+        }
+
+        function setFolder(open) {
+            miscOpen = open;
+            const btn = list.querySelector(".pf-folder-btn");
+            if (!btn) return;
+            btn.setAttribute("aria-expanded", String(open));
+            btn.querySelector(".pf-folder-state").textContent = open ? "Close" : "Open";
+            document.getElementById("pf-misc").hidden = !open;
+        }
+
+        // The list is redrawn when the filter changes, so listen on the list itself
+        list.addEventListener("click", (e) => {
+            if (e.target.closest(".pf-folder-btn")) setFolder(!miscOpen);
+        });
+
+        // Coming back from a misc project (portfolio.html#misc): open the folder and scroll to it
+        function showFolderFromHash() {
+            if (location.hash !== "#misc") return;
+            setFolder(true);
+            const folder = document.getElementById("misc");
+            if (folder) folder.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+
         function render(filter) {
             current = filter;
             main.dataset.filter = filter;
@@ -737,6 +966,7 @@
             list.innerHTML = `
                     <div class="pf-list-inner">
                         ${ids.map(id => itemHTML(PROJECTS[id], id)).join("")}
+                        ${folderHTML(filter)}
                     </div>`;
 
             status.textContent = count + (count === 1 ? " project shown" : " projects shown");
@@ -843,6 +1073,7 @@
 
         window.addEventListener("hashchange", () => {
             render(filterFromHash());
+            showFolderFromHash();
         });
 
         /* ==================================================================
@@ -948,6 +1179,8 @@
            ================================================================== */
         render(filterFromHash());
         fitTitle();
+        showFolderFromHash();
+        window.addEventListener("load", showFolderFromHash);   // again once the title font has settled
         window.addEventListener("resize", queueFit);
 
         if (document.fonts) {
